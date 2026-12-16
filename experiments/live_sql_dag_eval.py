@@ -12,11 +12,15 @@ Every workflow executes 4 genuine LLM steps end-to-end (ZERO toy arithmetic):
   - n3_action   : Synthesize grounded final backend action from REAL SQLite rows + dispatch
 
 Supports two independent providers (keys loaded in-memory from --env-file, never logged):
-  - `--provider cloudflare` (REST API):
+  - `--provider cloudflare` (REST API — Ladder A):
       T0: @cf/meta/llama-3.2-3b-instruct          (Meta Llama 3B)
       T1: @cf/qwen/qwen2.5-coder-32b-instruct     (Alibaba Qwen 2.5 Coder 32B)
-      T2: @cf/meta/llama-3.3-70b-instruct-fp8-fast (Meta Llama 3.3 70B FP8)
-  - `--provider groq` (OpenAI-compatible LPU):
+      T2: @cf/deepseek-ai/deepseek-v4.1-flash-1214 (DeepSeek V4.1 Flash)
+  - `--provider cloudflare_mistral` (REST API — Ladder B):
+      T0: @cf/mistral/mistral-7b-instruct-v0.2-lora
+      T1: @cf/mistralai/mistral-small-3.1-24b-instruct
+      T2: @cf/deepseek-ai/deepseek-v4.1-flash-1214
+  - `--provider groq` (OpenAI-compatible LPU — Ladder C):
       T0: allam-2-7b                              (Allam 7B Economy)
       T1: qwen/qwen3.8-27b                        (Alibaba Qwen 3.8 27B)
       T2: openai/gpt-oss-120b                     (OpenAI 120B OSS Frontier)
@@ -194,6 +198,46 @@ def get_provider_setup(provider: str, env: Dict[str, str]):
         ]
         return inner, catalog, 0.25
 
+    if provider == "cloudflare_mistral":
+        aid = env.get("CLOUDFLARE_WORKERS_AI_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+        tok = env.get("CLOUDFLARE_WORKERS_AI_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN", "")
+        if not (aid and tok):
+            raise RuntimeError("Missing Cloudflare REST credentials in env.")
+        inner = CloudflareWorkersAIAdapter(mode="rest", account_id=aid, api_token=tok, max_retries=4, timeout_sec=60.0)
+        catalog = [
+            ModelSpec(
+                name="cf-mistral-7b",
+                tier=0,
+                model_id="@cf/mistral/mistral-7b-instruct-v0.2-lora",
+                cost_per_1k_input=0.000110,
+                cost_per_1k_output=0.000190,
+                base_latency_sec=0.80,
+                latency_std_sec=0.25,
+                base_reliability=0.58,
+            ),
+            ModelSpec(
+                name="cf-mistral-small-24b",
+                tier=1,
+                model_id="@cf/mistralai/mistral-small-3.1-24b-instruct",
+                cost_per_1k_input=0.000351,
+                cost_per_1k_output=0.000555,
+                base_latency_sec=1.05,
+                latency_std_sec=0.30,
+                base_reliability=0.82,
+            ),
+            ModelSpec(
+                name="cf-deepseek-v4.1-flash",
+                tier=2,
+                model_id="@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+                cost_per_1k_input=0.000280,
+                cost_per_1k_output=0.000840,
+                base_latency_sec=1.60,
+                latency_std_sec=0.45,
+                base_reliability=0.92,
+            ),
+        ]
+        return inner, catalog, 0.25
+
     if provider == "groq":
         gkey = env.get("GROQ_API_KEY") or os.environ.get("GROQ_API_KEY", "")
         if not gkey:
@@ -254,7 +298,7 @@ def get_provider_setup(provider: str, env: Dict[str, str]):
     raise ValueError(f"Unknown provider: {provider}")
 
 
-def build_dag(sc: SQLCommerceScenario, fnr_sem: float, fnr_disp: float) -> WorkflowDAG:
+def build_dag(sc: SQLCommerceScenario, fnr_sem: float, fnr_disp: float, fnr_sql: float = 0.0) -> WorkflowDAG:
     """Observable-metadata DAG (no hand-labeled difficulty prior)."""
     nodes = [
         TaskNode(
@@ -270,7 +314,7 @@ def build_dag(sc: SQLCommerceScenario, fnr_sem: float, fnr_disp: float) -> Workf
             "Text-to-SQL over SQLite",
             dependencies=("n1_intent",),
             verifier_type=VerifierType.DETERMINISTIC,
-            verifier_fnr=0.0,  # Live sqlite3 execution checks syntax + schema!
+            verifier_fnr=fnr_sql,  # Learned online by OnlineReliabilityTracker (catches semantic SQL omissions!)
             error_penalty_usd=5.0,
         ),
         TaskNode(
@@ -530,9 +574,9 @@ def grade_step_for_online_audit(sc: SQLCommerceScenario, node_id: str, payload: 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", choices=["cloudflare", "groq"], required=True)
+    ap.add_argument("--provider", choices=["cloudflare", "cloudflare_mistral", "groq"], required=True)
     ap.add_argument("--n", type=int, default=100)
-    ap.add_argument("--env-file", type=str, default=r"C:\Users\adefo\Desktop\useMarket\.env")
+    ap.add_argument("--env-file", type=str, default=".env")
     ap.add_argument("--sleep", type=float, default=-1.0)
     args = ap.parse_args()
 
@@ -542,7 +586,9 @@ def main() -> None:
 
     results_dir = ROOT / "experiments" / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
-    cache_path = results_dir / f"live_sql_cache_{args.provider}.json"
+    # Share Cloudflare REST prompt cache across Cloudflare ladders so cached DeepSeek calls are reused
+    cache_key = "cloudflare" if args.provider.startswith("cloudflare") else args.provider
+    cache_path = results_dir / f"live_sql_cache_{cache_key}.json"
     adapter = CachedProviderAdapter(inner, cache_path=cache_path, sleep_sec=sleep_s)
 
     conn = create_commerce_db(seed=2026)
@@ -596,7 +642,8 @@ def main() -> None:
                 else:
                     cal_cat = tracker.calibrated_catalog(catalog)
                     fnr_sem_hat = tracker.estimated_fnr(VerifierType.SELF_CONFIDENCE, conservative=True)
-                    dag = build_dag(sc, fnr_sem=fnr_sem_hat, fnr_disp=fnr_sem_hat * 0.7)
+                    fnr_sql_hat = tracker.estimated_fnr(VerifierType.DETERMINISTIC, conservative=True)
+                    dag = build_dag(sc, fnr_sem=fnr_sem_hat, fnr_disp=fnr_sem_hat * 0.7, fnr_sql=fnr_sql_hat)
                     chosen_tiers = None
                     router_use = SlackAwareRouter(cal_cat, use_difficulty_prior=False)
             else:

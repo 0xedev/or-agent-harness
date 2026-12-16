@@ -1,0 +1,226 @@
+{
+  "provider": "groq",
+  "n_workflows": 15,
+  "catalog": [
+    {
+      "tier": 0,
+      "name": "groq-allam-2-7b",
+      "model_id": "allam-2-7b"
+    },
+    {
+      "tier": 1,
+      "name": "groq-qwen3.8-27b",
+      "model_id": "qwen/qwen3.8-27b"
+    },
+    {
+      "tier": 2,
+      "name": "groq-gpt-oss-120b",
+      "model_id": "openai/gpt-oss-120b"
+    }
+  ],
+  "fresh_live_calls": 3,
+  "api_errors": 2,
+  "summary": {
+    "FrugalGPT_SelfConf": {
+      "provider": "groq",
+      "n_workflows": 15,
+      "e2e_success_pct": 0.0,
+      "e2e_ci95": [
+        0.0,
+        20.4
+      ],
+      "silent_errors": 15,
+      "silent_error_pct": 100.0,
+      "human_handoffs": 0,
+      "mean_dag_latency_sec": 1.36,
+      "p95_dag_latency_sec": 1.53,
+      "total_cost_usd": 0.002196,
+      "total_neurons": 0.0,
+      "total_llm_calls": 60,
+      "elapsed_wall_sec": 0.0
+    },
+    "FrugalGPT_SameVerif": {
+      "provider": "groq",
+      "n_workflows": 15,
+      "e2e_success_pct": 0.0,
+      "e2e_ci95": [
+        0.0,
+        20.4
+      ],
+      "silent_errors": 15,
+      "silent_error_pct": 100.0,
+      "human_handoffs": 0,
+      "mean_dag_latency_sec": 1.81,
+      "p95_dag_latency_sec": 3.52,
+      "total_cost_usd": 0.003014,
+      "total_neurons": 0.0,
+      "total_llm_calls": 65,
+      "elapsed_wall_sec": 82.5
+    },
+    "Direct_T1_SameVerif": {
+      "provider": "groq",
+      "n_workflows": 15,
+      "e2e_success_pct": 46.7,
+      "e2e_ci95": [
+        24.8,
+        69.9
+      ],
+      "silent_errors": 1,
+      "silent_error_pct": 6.7,
+      "human_handoffs": 10,
+      "mean_dag_latency_sec": 2.81,
+      "p95_dag_latency_sec": 4.01,
+      "total_cost_usd": 0.007999,
+      "total_neurons": 0.0,
+      "total_llm_calls": 60,
+      "elapsed_wall_sec": 0.0
+    },
+    "Direct_T2_SameVerif": {
+      "provider": "groq",
+      "n_workflows": 15,
+      "e2e_success_pct": 100.0,
+      "e2e_ci95": [
+        79.6,
+        100.0
+      ],
+      "silent_errors": 0,
+      "silent_error_pct": 0.0,
+      "human_handoffs": 0,
+      "mean_dag_latency_sec": 2.55,
+      "p95_dag_latency_sec": 2.98,
+      "total_cost_usd": 0.009534,
+      "total_neurons": 0.0,
+      "total_llm_calls": 60,
+      "elapsed_wall_sec": 0.0
+    },
+    "OR_ACP_Online": {
+      "provider": "groq",
+      "n_workflows": 15,
+      "e2e_success_pct": 53.3,
+      "e2e_ci95": [
+        30.1,
+        75.2
+      ],
+      "silent_errors": 7,
+      "silent_error_pct": 46.7,
+      "human_handoffs": 0,
+      "mean_dag_latency_sec": 2.97,
+      "p95_dag_latency_sec": 4.44,
+      "total_cost_usd": 0.008931,
+      "total_neurons": 0.0,
+      "total_llm_calls": 69,
+      "elapsed_wall_sec": 84.2,
+      "final_online_tracker": {
+        "tier_accuracy": {
+          "0": {
+            "mean": 0.4196,
+            "obs": 11
+          },
+          "1": {
+            "mean": 0.9216,
+            "obs": 35
+          },
+          "2": {
+            "mean": 0.6304,
+            "obs": 14
+          }
+        },
+        "verifier_fnr": {
+          "deterministic": {
+            "mean": 0.5482,
+            "ucb": 0.6246,
+            "wrong_obs": 5
+          },
+          "llm_judge": {
+            "mean": 0.2,
+            "ucb": 0.2816,
+            "wrong_obs": 0
+          },
+          "self_confidence": {
+            "mean": 0.8458,
+            "ucb": 0.8983,
+            "wrong_obs": 9
+          }
+        }
+      }
+    }
+  },
+  "online_learning_curve": [
+    {
+      "workflow_idx": 10,
+      "cum_e2e_pct": 40.0,
+      "cum_silent_errors": 6,
+      "tracker": {
+        "tier_accuracy": {
+          "0": {
+            "mean": 0.4196,
+            "obs": 11
+          },
+          "1": {
+            "mean": 0.9108,
+            "obs": 19
+          },
+          "2": {
+            "mean": 0.6777,
+            "obs": 10
+          }
+        },
+        "verifier_fnr": {
+          "deterministic": {
+            "mean": 0.5482,
+            "ucb": 0.6246,
+            "wrong_obs": 5
+          },
+          "llm_judge": {
+            "mean": 0.2,
+            "ucb": 0.2816,
+            "wrong_obs": 0
+          },
+          "self_confidence": {
+            "mean": 0.7882,
+            "ucb": 0.855,
+            "wrong_obs": 6
+          }
+        }
+      }
+    },
+    {
+      "workflow_idx": 15,
+      "cum_e2e_pct": 53.3,
+      "cum_silent_errors": 7,
+      "tracker": {
+        "tier_accuracy": {
+          "0": {
+            "mean": 0.4196,
+            "obs": 11
+          },
+          "1": {
+            "mean": 0.9216,
+            "obs": 35
+          },
+          "2": {
+            "mean": 0.6304,
+            "obs": 14
+          }
+        },
+        "verifier_fnr": {
+          "deterministic": {
+            "mean": 0.5482,
+            "ucb": 0.6246,
+            "wrong_obs": 5
+          },
+          "llm_judge": {
+            "mean": 0.2,
+            "ucb": 0.2816,
+            "wrong_obs": 0
+          },
+          "self_confidence": {
+            "mean": 0.8458,
+            "ucb": 0.8983,
+            "wrong_obs": 9
+          }
+        }
+      }
+    }
+  ]
+}
