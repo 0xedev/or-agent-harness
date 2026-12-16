@@ -101,6 +101,7 @@ class DAGCascadeExecutor:
                 model_id=model_id,
                 system_prompt=self.system_prompt,
                 user_prompt=prompt,
+                max_tokens=400,
             )
             if self.inter_call_sleep_sec > 0:
                 time.sleep(self.inter_call_sleep_sec)
