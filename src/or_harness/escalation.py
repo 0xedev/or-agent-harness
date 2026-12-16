@@ -1,4 +1,4 @@
-"""Queue-aware MDP escalation & human-handoff controller (M/M/c human queue)."""
+"""Queue-aware failure escalation and discrete-event c-server FIFO operator queue."""
 
 from __future__ import annotations
 
@@ -26,12 +26,11 @@ class EscalationDecision:
 
 class HumanOperatorQueue:
     """
-    Finite-capacity M/M/c-style queue tracking exact live human support congestion.
+    Discrete-event c-server FIFO operator queue tracking live human support backlog.
 
-    Maintains each operator's next-free timestamp AND exact (arrival, start, finish)
-    intervals for every enqueued ticket so `current_backlog(now_sec)` reports the exact
-    integer count of tickets currently waiting in queue or in service (never exceeding
-    `total_escalations`).
+    Tracks each operator's next-free timestamp and exact (arrival, start, finish)
+    intervals for every ticket so `current_backlog(now_sec)` reports the exact
+    count of tickets currently waiting or in service (strictly <= total_escalations).
     """
 
     def __init__(
@@ -46,14 +45,13 @@ class HumanOperatorQueue:
         self.human_hourly_cost_usd = human_hourly_cost_usd
         self.human_reliability = human_reliability
         self._operator_free_at = [0.0 for _ in range(self.num_operators)]
-        # Exact ticket lifecycle intervals: list of (arrival_sec, start_sec, finish_sec)
         self._tickets: list[tuple[float, float, float]] = []
         self.total_escalations = 0
         self.peak_backlog = 0
         self.peak_waiting_only = 0
 
     def current_backlog(self, now_sec: float) -> int:
-        """Exact number of tickets currently in system (waiting + in service) at `now_sec`."""
+        """Exact number of tickets in system (waiting + in service) at `now_sec`."""
         return sum(1 for arr, _st, fin in self._tickets if arr <= now_sec < fin)
 
     def current_waiting(self, now_sec: float) -> int:
@@ -87,19 +85,19 @@ class HumanOperatorQueue:
 
 class MDPEscalationPolicy:
     """
-    Queue-aware expected-cost MDP escalation controller with closed-form queue threshold.
+    Queue-aware expected-cost escalation policy for caught step failures.
 
-    After a failed step at time `t`, compares:
+    After a caught failure at time `t`, compares expected generalized cost of:
       - HUMAN_HANDOFF:
           J_H(t) = c_H + lambda_lat * W_H(t) + (1 - p_H) * risk_penalty(node)
       - AI recovery u in {RETRY_SAME, ESCALATE_MODEL}:
           J(u, t) = c_u + lambda_lat * L(u) + (1 - p_u) * J_H(t) + silent_err(u) * risk_penalty(node)
 
-    Solving J(u, t) < J_H(t) yields a provable congestion threshold W*(u):
-      - When human queue wait W_H(t) <= W*(u) on high-risk side-effect nodes, the policy
-        prefers safe human verification.
-      - When burst load pushes W_H(t) > W*(u), the policy dynamically switches to higher-tier
-        AI escalation to keep the M/M/c human queue stable (rho < 1).
+    Solving J(u, t) < J_H(t) gives a simple cost-equality wait threshold W*(u):
+      - When queue wait W_H(t) <= W*(u) on high-risk steps, human review is cheaper
+        in expected risk-adjusted cost.
+      - When operator congestion pushes W_H(t) > W*(u), the controller switches to
+        stronger-tier AI escalation to protect latency and keep operator load bounded.
     """
 
     def __init__(
@@ -122,11 +120,37 @@ class MDPEscalationPolicy:
                 return m
         return None
 
-    def _silent_error_rate(self, model: ModelSpec, difficulty: float) -> float:
-        """Residual post-failure semantic risk that slips past syntax checks."""
-        # Higher-tier models carry substantially lower silent-error risk.
+    def _silent_error_rate(self, model: ModelSpec, node: TaskNode) -> float:
+        """Estimated silent-error probability if this recovery attempt passes verification."""
+        if node.verifier_fnr > 0.0:
+            return (1.0 - model.success_probability(node.difficulty)) * node.verifier_fnr
         base = {0: 0.14, 1: 0.08, 2: 0.03}.get(model.tier, 0.08)
-        return max(0.01, base * (0.6 + 0.8 * difficulty))
+        return max(0.01, base * (0.6 + 0.8 * node.difficulty))
+
+    def switching_threshold_sec(
+        self,
+        node: TaskNode,
+        target_model: ModelSpec,
+        human_queue: HumanOperatorQueue,
+    ) -> float:
+        """
+        Queue wait W*(u) in seconds where escalating to `target_model` breaks even
+        with `HUMAN_HANDOFF` in expected generalized cost.
+        """
+        risk_penalty = (
+            self.side_effect_risk_penalty_usd
+            if node.has_side_effect
+            else self.base_risk_penalty_usd
+        )
+        p_u = max(1e-6, target_model.success_probability(node.difficulty))
+        c_u = target_model.expected_cost(node.input_tokens, node.output_tokens)
+        silent_u = self._silent_error_rate(target_model, node)
+        c_h = human_queue.direct_ticket_cost_usd()
+        lam = max(1e-9, self.latency_penalty_per_sec)
+
+        lhs = (c_u + lam * target_model.base_latency_sec + silent_u * risk_penalty) / p_u
+        rhs_fixed = c_h + (1.0 - human_queue.human_reliability) * risk_penalty
+        return (lhs - rhs_fixed) / lam
 
     def decide(
         self,
@@ -137,7 +161,7 @@ class MDPEscalationPolicy:
         human_queue: HumanOperatorQueue,
         remaining_budget_usd: float,
     ) -> EscalationDecision:
-        """Select minimum expected-cost recovery action given live queue & failure state."""
+        """Select minimum expected-cost recovery action given live queue state."""
         risk_penalty = (
             self.side_effect_risk_penalty_usd
             if node.has_side_effect
@@ -150,7 +174,6 @@ class MDPEscalationPolicy:
             + (1.0 - human_queue.human_reliability) * risk_penalty
         )
 
-        # Hard cap on AI retries: must hand off to human
         if attempt_num >= self.max_ai_attempts:
             return EscalationDecision(
                 action=EscalationAction.HUMAN_HANDOFF,
@@ -170,17 +193,15 @@ class MDPEscalationPolicy:
             )
         ]
 
-        # Joint human+AI cost allowance: never refuse an AI recovery call strictly
-        # cheaper than direct human ticket wages.
         effective_allowance = max(remaining_budget_usd, human_queue.direct_ticket_cost_usd())
 
-        # Option 1: Retry on same model (discounted reliability for correlated errors)
+        # Option 1: Retry on same model (discounted for correlated failure)
         p_same = max(
             0.20, current_model.success_probability(node.difficulty) * (0.85 ** attempt_num)
         )
         c_same = current_model.expected_cost(node.input_tokens, node.output_tokens)
         if c_same <= effective_allowance:
-            silent_same = self._silent_error_rate(current_model, node.difficulty)
+            silent_same = self._silent_error_rate(current_model, node)
             j_same = (
                 c_same
                 + self.latency_penalty_per_sec * current_model.base_latency_sec
@@ -197,13 +218,13 @@ class MDPEscalationPolicy:
                 )
             )
 
-        # Option 2: Escalate to a higher-tier model
+        # Option 2: Escalate to next model tier
         next_model = self._next_tier_model(current_model)
         if next_model is not None:
             c_next = next_model.expected_cost(node.input_tokens, node.output_tokens)
             if c_next <= effective_allowance:
                 p_next = next_model.success_probability(node.difficulty)
-                silent_next = self._silent_error_rate(next_model, node.difficulty)
+                silent_next = self._silent_error_rate(next_model, node)
                 j_next = (
                     c_next
                     + self.latency_penalty_per_sec * next_model.base_latency_sec
