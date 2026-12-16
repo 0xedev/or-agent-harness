@@ -178,7 +178,14 @@ class TestMDPEscalation(unittest.TestCase):
         self.assertEqual(hq.current_waiting(0.0), 6)
 
     def test_idle_vs_congested_dynamic_regime_switching(self) -> None:
-        node = TaskNode("n_risky", "High-Stakes Side Effect", difficulty=0.80, has_side_effect=True)
+        node = TaskNode(
+            "n_risky",
+            "High-Stakes Side Effect",
+            difficulty=0.80,
+            has_side_effect=True,
+            verifier_type=VerifierType.SELF_CONFIDENCE,
+            verifier_fnr=0.40,
+        )
         policy = MDPEscalationPolicy(
             DEFAULT_MODEL_CATALOG,
             max_ai_attempts=3,

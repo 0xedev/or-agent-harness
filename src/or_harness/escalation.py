@@ -121,11 +121,15 @@ class MDPEscalationPolicy:
         return None
 
     def _silent_error_rate(self, model: ModelSpec, node: TaskNode) -> float:
-        """Estimated silent-error probability if this recovery attempt passes verification."""
-        if node.verifier_fnr > 0.0:
-            return (1.0 - model.success_probability(node.difficulty)) * node.verifier_fnr
-        base = {0: 0.14, 1: 0.08, 2: 0.03}.get(model.tier, 0.08)
-        return max(0.01, base * (0.6 + 0.8 * node.difficulty))
+        """
+        Estimated probability that an AI recovery attempt produces an undetected silent error:
+            P(silent error | model, node) = (1 - p(model, node)) * verifier_fnr(node).
+
+        When a step has a deterministic verifier (verifier_fnr == 0.0), silent error risk
+        is zero, so the controller never wastes human operators before exhausting cheaper AI tiers.
+        """
+        fnr = max(0.0, min(1.0, node.verifier_fnr))
+        return (1.0 - model.success_probability(node.difficulty)) * fnr
 
     def switching_threshold_sec(
         self,
