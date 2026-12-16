@@ -36,8 +36,15 @@ from .verifiers import (
     wilson_ci,
 )
 
+from .calibration import BetaStats, OnlineReliabilityTracker
 from .executor import DAGCascadeExecutor, LiveStepTrace, LiveWorkflowTrace
-from .adapters import CloudflareWorkersAIAdapter, LiteLLMAdapter, ModelAdapter, ModelResponse
+from .adapters import (
+    CloudflareWorkersAIAdapter,
+    LiteLLMAdapter,
+    ModelAdapter,
+    ModelResponse,
+    OpenAICompatibleAdapter,
+)
 
 __all__ = [
     "EMPIRICAL_CLOUDFLARE_CATALOG",
@@ -78,4 +85,7 @@ __all__ = [
     "ModelResponse",
     "CloudflareWorkersAIAdapter",
     "LiteLLMAdapter",
+    "OpenAICompatibleAdapter",
+    "BetaStats",
+    "OnlineReliabilityTracker",
 ]
