@@ -99,16 +99,21 @@ class OpenAICompatibleAdapter:
                     )
             except urllib.error.HTTPError as exc:
                 elapsed = time.perf_counter() - t0
+                err_body = ""
+                try:
+                    err_body = exc.read().decode("utf-8", errors="ignore")[:240]
+                except Exception:
+                    pass
                 retry_after = exc.headers.get("Retry-After") if exc.headers else None
-                if exc.code in (429, 500, 502, 503, 504) and attempt < self.max_retries - 1:
+                is_daily_cap = "per day" in err_body.lower() or "rpd" in err_body.lower()
+                if (
+                    exc.code in (429, 500, 502, 503, 504)
+                    and not is_daily_cap
+                    and attempt < self.max_retries - 1
+                ):
                     wait_s = float(retry_after) if (retry_after and retry_after.replace(".", "", 1).isdigit()) else (2.5 * (attempt + 1))
                     time.sleep(min(20.0, max(1.0, wait_s)))
                     continue
-                err_body = ""
-                try:
-                    err_body = exc.read().decode("utf-8", errors="ignore")[:200]
-                except Exception:
-                    pass
                 return ModelResponse(
                     ok=False,
                     model_id=model_id,

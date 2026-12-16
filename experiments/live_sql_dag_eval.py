@@ -148,8 +148,7 @@ class CachedProviderAdapter:
                 "cost_usd": resp.cost_usd,
                 "neurons": resp.neurons,
             }
-            if self.live_calls_made % 15 == 0:
-                self.flush()
+            self.flush()
         else:
             self.api_errors += 1
         if self.sleep_sec > 0:
@@ -594,20 +593,21 @@ def main() -> None:
     conn = create_commerce_db(seed=2026)
     scenarios = build_sql_dag_scenarios(conn, n=args.n, seed=2026)
 
-    # First evaluate the 4 fixed/baseline strategies, then OR_ACP_Online (cold start learning online!)
+    # First evaluate the 4 fixed/baseline strategies, then OR_ACP_Online (100% & 15% sampled audit!)
     strategies = [
-        ("FrugalGPT_SelfConf", {"n1_intent": 0, "n2a_sql": 0, "n2b_dispatch": 0, "n3_action": 0}, True, False, False),
-        ("FrugalGPT_SameVerif", {"n1_intent": 0, "n2a_sql": 0, "n2b_dispatch": 0, "n3_action": 0}, True, True, False),
-        ("Direct_T1_SameVerif", {"n1_intent": 1, "n2a_sql": 1, "n2b_dispatch": 1, "n3_action": 1}, False, True, False),
-        ("Direct_T2_SameVerif", {"n1_intent": 2, "n2a_sql": 2, "n2b_dispatch": 2, "n3_action": 2}, False, True, False),
-        ("OR_ACP_Online", None, True, True, True),
+        ("FrugalGPT_SelfConf", {"n1_intent": 0, "n2a_sql": 0, "n2b_dispatch": 0, "n3_action": 0}, True, False, False, 0.0),
+        ("FrugalGPT_SameVerif", {"n1_intent": 0, "n2a_sql": 0, "n2b_dispatch": 0, "n3_action": 0}, True, True, False, 0.0),
+        ("Direct_T1_SameVerif", {"n1_intent": 1, "n2a_sql": 1, "n2b_dispatch": 1, "n3_action": 1}, False, True, False, 0.0),
+        ("Direct_T2_SameVerif", {"n1_intent": 2, "n2a_sql": 2, "n2b_dispatch": 2, "n3_action": 2}, False, True, False, 0.0),
+        ("OR_ACP_Online", None, True, True, True, 1.0),
+        ("OR_ACP_Online_15pct", None, True, True, True, 0.15),
     ]
 
     summary: Dict[str, Dict[str, Any]] = {}
-    online_curve: List[Dict[str, Any]] = []
+    online_curves: Dict[str, List[Dict[str, Any]]] = {}
     full_exec = DAGCascadeExecutor(adapter, catalog, SYSTEM_PROMPT, max_workers=1)
 
-    for strat_name, fixed_tiers, allow_cascade, use_det, is_online in strategies:
+    for strat_name, fixed_tiers, allow_cascade, use_det, is_online, audit_rate in strategies:
         print(f"\n>>> [{args.provider.upper()}] Running {strat_name} on n={args.n} live SQLite+Dispatch DAGs...")
         t_start = time.perf_counter()
         wf_ok = 0
@@ -617,16 +617,21 @@ def main() -> None:
         tot_cost = 0.0
         tot_neurons = 0.0
         tot_calls = 0
+        calls_by_tier: Dict[int, int] = {0: 0, 1: 0, 2: 0}
+        audited_workflows = 0
+        audit_rng = np.random.default_rng(2026)
+        curve: List[Dict[str, Any]] = []
 
         tracker = OnlineReliabilityTracker(tiers=(0, 1, 2), decay=0.98)
         # Warm-explore first 6 workflows on Tier 0/1/2 evenly for online tracker, then route purely via online posteriors
         if not allow_cascade and fixed_tiers is not None:
             t_idx = next(iter(fixed_tiers.values()))
-            exec_use = DAGCascadeExecutor(adapter, [catalog[t_idx]], SYSTEM_PROMPT, max_workers=1)
+            base_exec_use = DAGCascadeExecutor(adapter, [catalog[t_idx]], SYSTEM_PROMPT, max_workers=1)
         else:
-            exec_use = full_exec
+            base_exec_use = full_exec
 
         for idx, sc in enumerate(scenarios, 1):
+            exec_use = base_exec_use
             if is_online:
                 if idx <= 6:
                     # Cold-start exploration across tiers (2 workflows each on T0, T1, T2)
@@ -640,12 +645,13 @@ def main() -> None:
                     dag = build_dag(sc, fnr_sem=0.50, fnr_disp=0.35)
                     router_use = None
                 else:
-                    cal_cat = tracker.calibrated_catalog(catalog)
+                    cal_cat = tracker.pareto_pruned_catalog(catalog, min_obs=4)
                     fnr_sem_hat = tracker.estimated_fnr(VerifierType.SELF_CONFIDENCE, conservative=True)
                     fnr_sql_hat = tracker.estimated_fnr(VerifierType.DETERMINISTIC, conservative=True)
                     dag = build_dag(sc, fnr_sem=fnr_sem_hat, fnr_disp=fnr_sem_hat * 0.7, fnr_sql=fnr_sql_hat)
                     chosen_tiers = None
                     router_use = SlackAwareRouter(cal_cat, use_difficulty_prior=False)
+                    exec_use = DAGCascadeExecutor(adapter, cal_cat, SYSTEM_PROMPT, max_workers=1)
             else:
                 dag = build_dag(sc, fnr_sem=0.90, fnr_disp=0.50)
                 chosen_tiers = fixed_tiers
@@ -671,26 +677,55 @@ def main() -> None:
             lats.append(trace.wall_latency_sec)
             tot_cost += trace.total_cost_usd
             tot_neurons += trace.total_neurons
-            tot_calls += sum(len(s.tiers_tried) for s in trace.steps.values())
+            for st in trace.steps.values():
+                for t_used in st.tiers_tried:
+                    calls_by_tier[t_used] = calls_by_tier.get(t_used, 0) + 1
+                    tot_calls += 1
 
             if is_online:
-                # Delayed post-workflow audit updates OnlineReliabilityTracker (zero future leakage!)
+                # Sampled delayed post-workflow audit (zero future leakage; zero-audit runtime rejects always recorded!)
+                is_audited = (idx <= 6) or (float(audit_rng.random()) < audit_rate)
+                if is_audited:
+                    audited_workflows += 1
+                    gt_ok_map = {
+                        nid: grade_step_for_online_audit(sc, nid, st.parsed_payload)
+                        for nid, st in trace.steps.items()
+                    }
+                    n1_ok = gt_ok_map.get("n1_intent", False)
+                    upstream_ok_map = {
+                        "n1_intent": True,
+                        "n2a_sql": n1_ok,
+                        "n2b_dispatch": n1_ok,
+                        "n3_action": (
+                            n1_ok
+                            and gt_ok_map.get("n2a_sql", False)
+                            and gt_ok_map.get("n2b_dispatch", False)
+                        ),
+                    }
+                else:
+                    gt_ok_map = {}
+                    upstream_ok_map = {nid: True for nid in trace.steps}
+
                 for nid, st in trace.steps.items():
                     vtype = dag.nodes[nid].verifier_type
-                    gt_step_ok = grade_step_for_online_audit(sc, nid, st.parsed_payload)
-                    tracker.observe_step(
-                        tier=st.final_tier,
+                    tracker.observe_trace_step(
+                        tiers_tried=st.tiers_tried,
                         verifier_type=vtype,
-                        ground_truth_correct=gt_step_ok,
-                        verifier_accepted=st.verifier_passed,
+                        verifier_passed=st.verifier_passed,
+                        audited=is_audited,
+                        ground_truth_correct=gt_ok_map.get(nid) if is_audited else None,
+                        upstream_ok=upstream_ok_map[nid],
                     )
                 if idx % 10 == 0 or idx == len(scenarios):
                     snap = tracker.snapshot()
-                    online_curve.append(
+                    pruned_tiers = [m.tier for m in tracker.pareto_pruned_catalog(catalog, min_obs=4)]
+                    curve.append(
                         {
                             "workflow_idx": idx,
                             "cum_e2e_pct": round(100.0 * wf_ok / idx, 1),
                             "cum_silent_errors": silent_errs,
+                            "audited_so_far": audited_workflows,
+                            "active_pareto_tiers": pruned_tiers,
                             "tracker": snap,
                         }
                     )
@@ -715,17 +750,48 @@ def main() -> None:
             "total_cost_usd": round(tot_cost, 6),
             "total_neurons": round(tot_neurons, 2),
             "total_llm_calls": tot_calls,
+            "calls_by_tier": {str(k): v for k, v in sorted(calls_by_tier.items())},
             "elapsed_wall_sec": round(time.perf_counter() - t_start, 1),
         }
         if is_online:
+            summary[strat_name]["audit_rate"] = audit_rate
+            summary[strat_name]["audited_workflows"] = audited_workflows
+            summary[strat_name]["active_pareto_tiers"] = [
+                m.tier for m in tracker.pareto_pruned_catalog(catalog, min_obs=4)
+            ]
             summary[strat_name]["final_online_tracker"] = tracker.snapshot()
+            online_curves[strat_name] = curve
 
         print(
             f"  DONE {strat_name:<22} E2E={summary[strat_name]['e2e_success_pct']:>5.1f}% "
             f"CI95={summary[strat_name]['e2e_ci95']} | SE={silent_errs:>2d} | HITL={wf_handoffs:>2d} | "
             f"MeanLat={summary[strat_name]['mean_dag_latency_sec']:.2f}s | p95={summary[strat_name]['p95_dag_latency_sec']:.2f}s | "
-            f"Cost=${tot_cost:.4f} | Calls={tot_calls}"
+            f"Cost=${tot_cost:.4f} | Calls={tot_calls} {calls_by_tier}"
         )
+
+    # Counterfactual Tier-2 Frontier Pricing Sensitivity (using exact measured calls_by_tier on live traces)
+    # Estimates total dollar cost if Tier 2 is a frontier reasoning API ($3/$15 or $10/$30 per 1M tokens)
+    # rather than a flat-priced quantized MoE ($0.15-$0.28 / 1M).
+    ref_in, ref_out = 450, 120
+    c_t0 = catalog[0].expected_cost(ref_in, ref_out)
+    c_t1 = catalog[1].expected_cost(ref_in, ref_out)
+    c_t2_live = catalog[2].expected_cost(ref_in, ref_out)
+    frontier_spread_sensitivity: Dict[str, Any] = {}
+    for label, (t2_in_1m, t2_out_1m) in [
+        ("live_measured_moe", (catalog[2].cost_per_1k_input * 1000.0, catalog[2].cost_per_1k_output * 1000.0)),
+        ("frontier_sonnet_3_15", (3.00, 15.00)),
+        ("reasoning_opus_10_30", (10.00, 30.00)),
+    ]:
+        c_t2_cf = (ref_in * t2_in_1m + ref_out * t2_out_1m) / 1_000_000.0
+        row: Dict[str, Any] = {"t2_price_per_1m": [t2_in_1m, t2_out_1m], "t2_over_t0_ratio": round(c_t2_cf / max(1e-9, c_t0), 1)}
+        for sname in ("Direct_T2_SameVerif", "OR_ACP_Online", "OR_ACP_Online_15pct"):
+            cbt = summary[sname]["calls_by_tier"]
+            est = cbt["0"] * c_t0 + cbt["1"] * c_t1 + cbt["2"] * c_t2_cf
+            row[sname] = round(est, 4)
+        d2 = row["Direct_T2_SameVerif"]
+        row["or_acp_savings_vs_direct_t2_pct"] = round(100.0 * (d2 - row["OR_ACP_Online"]) / max(1e-9, d2), 1)
+        row["or_acp_15pct_savings_vs_direct_t2_pct"] = round(100.0 * (d2 - row["OR_ACP_Online_15pct"]) / max(1e-9, d2), 1)
+        frontier_spread_sensitivity[label] = row
 
     adapter.flush()
     out_path = results_dir / f"live_sql_dag_{args.provider}_v4.json"
@@ -740,13 +806,16 @@ def main() -> None:
                 "fresh_live_calls": adapter.live_calls_made,
                 "api_errors": adapter.api_errors,
                 "summary": summary,
-                "online_learning_curve": online_curve,
+                "frontier_spread_sensitivity": frontier_spread_sensitivity,
+                "online_learning_curve": online_curves.get("OR_ACP_Online", []),
+                "online_learning_curve_15pct": online_curves.get("OR_ACP_Online_15pct", []),
             },
             indent=2,
         ),
         encoding="utf-8",
     )
     print(f"\nSaved {args.provider} v4 results to {out_path} (fresh calls={adapter.live_calls_made}, api_errors={adapter.api_errors})")
+    print("Frontier Pricing Spread Sensitivity:", json.dumps(frontier_spread_sensitivity, indent=2))
 
 
 if __name__ == "__main__":

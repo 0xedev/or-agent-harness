@@ -19,7 +19,7 @@
     }
   ],
   "fresh_live_calls": 3,
-  "api_errors": 2,
+  "api_errors": 3,
   "summary": {
     "FrugalGPT_SelfConf": {
       "provider": "groq",
@@ -37,6 +37,11 @@
       "total_cost_usd": 0.002196,
       "total_neurons": 0.0,
       "total_llm_calls": 60,
+      "calls_by_tier": {
+        "0": 60,
+        "1": 0,
+        "2": 0
+      },
       "elapsed_wall_sec": 0.0
     },
     "FrugalGPT_SameVerif": {
@@ -50,12 +55,17 @@
       "silent_errors": 15,
       "silent_error_pct": 100.0,
       "human_handoffs": 0,
-      "mean_dag_latency_sec": 1.81,
-      "p95_dag_latency_sec": 3.52,
+      "mean_dag_latency_sec": 1.84,
+      "p95_dag_latency_sec": 3.66,
       "total_cost_usd": 0.003014,
       "total_neurons": 0.0,
       "total_llm_calls": 65,
-      "elapsed_wall_sec": 82.5
+      "calls_by_tier": {
+        "0": 60,
+        "1": 4,
+        "2": 1
+      },
+      "elapsed_wall_sec": 0.9
     },
     "Direct_T1_SameVerif": {
       "provider": "groq",
@@ -73,6 +83,11 @@
       "total_cost_usd": 0.007999,
       "total_neurons": 0.0,
       "total_llm_calls": 60,
+      "calls_by_tier": {
+        "0": 0,
+        "1": 60,
+        "2": 0
+      },
       "elapsed_wall_sec": 0.0
     },
     "Direct_T2_SameVerif": {
@@ -91,45 +106,61 @@
       "total_cost_usd": 0.009534,
       "total_neurons": 0.0,
       "total_llm_calls": 60,
+      "calls_by_tier": {
+        "0": 0,
+        "1": 0,
+        "2": 60
+      },
       "elapsed_wall_sec": 0.0
     },
     "OR_ACP_Online": {
       "provider": "groq",
       "n_workflows": 15,
-      "e2e_success_pct": 53.3,
+      "e2e_success_pct": 66.7,
       "e2e_ci95": [
-        30.1,
-        75.2
+        41.7,
+        84.8
       ],
-      "silent_errors": 7,
-      "silent_error_pct": 46.7,
+      "silent_errors": 5,
+      "silent_error_pct": 33.3,
       "human_handoffs": 0,
-      "mean_dag_latency_sec": 2.97,
-      "p95_dag_latency_sec": 4.44,
-      "total_cost_usd": 0.008931,
+      "mean_dag_latency_sec": 2.48,
+      "p95_dag_latency_sec": 3.27,
+      "total_cost_usd": 0.008504,
       "total_neurons": 0.0,
-      "total_llm_calls": 69,
-      "elapsed_wall_sec": 84.2,
+      "total_llm_calls": 63,
+      "calls_by_tier": {
+        "0": 12,
+        "1": 7,
+        "2": 44
+      },
+      "elapsed_wall_sec": 0.4,
+      "audit_rate": 1.0,
+      "audited_workflows": 15,
+      "active_pareto_tiers": [
+        0,
+        2
+      ],
       "final_online_tracker": {
         "tier_accuracy": {
           "0": {
-            "mean": 0.4196,
-            "obs": 11
+            "mean": 0.2923,
+            "obs": 10
           },
           "1": {
-            "mean": 0.9216,
-            "obs": 35
+            "mean": 0.6241,
+            "obs": 5
           },
           "2": {
-            "mean": 0.6304,
-            "obs": 14
+            "mean": 0.8034,
+            "obs": 36
           }
         },
         "verifier_fnr": {
           "deterministic": {
-            "mean": 0.5482,
-            "ucb": 0.6246,
-            "wrong_obs": 5
+            "mean": 0.4956,
+            "ucb": 0.5696,
+            "wrong_obs": 6
           },
           "llm_judge": {
             "mean": 0.2,
@@ -137,39 +168,144 @@
             "wrong_obs": 0
           },
           "self_confidence": {
-            "mean": 0.8458,
-            "ucb": 0.8983,
-            "wrong_obs": 9
+            "mean": 0.7329,
+            "ucb": 0.7934,
+            "wrong_obs": 11
+          }
+        }
+      }
+    },
+    "OR_ACP_Online_15pct": {
+      "provider": "groq",
+      "n_workflows": 15,
+      "e2e_success_pct": 66.7,
+      "e2e_ci95": [
+        41.7,
+        84.8
+      ],
+      "silent_errors": 5,
+      "silent_error_pct": 33.3,
+      "human_handoffs": 0,
+      "mean_dag_latency_sec": 2.48,
+      "p95_dag_latency_sec": 3.28,
+      "total_cost_usd": 0.008504,
+      "total_neurons": 0.0,
+      "total_llm_calls": 63,
+      "calls_by_tier": {
+        "0": 12,
+        "1": 7,
+        "2": 44
+      },
+      "elapsed_wall_sec": 0.5,
+      "audit_rate": 0.15,
+      "audited_workflows": 6,
+      "active_pareto_tiers": [
+        0,
+        2
+      ],
+      "final_online_tracker": {
+        "tier_accuracy": {
+          "0": {
+            "mean": 0.2923,
+            "obs": 10
+          },
+          "1": {
+            "mean": 0.6241,
+            "obs": 5
+          },
+          "2": {
+            "mean": 0.7746,
+            "obs": 6
+          }
+        },
+        "verifier_fnr": {
+          "deterministic": {
+            "mean": 0.4956,
+            "ucb": 0.5696,
+            "wrong_obs": 6
+          },
+          "llm_judge": {
+            "mean": 0.2,
+            "ucb": 0.2816,
+            "wrong_obs": 0
+          },
+          "self_confidence": {
+            "mean": 0.5038,
+            "ucb": 0.5895,
+            "wrong_obs": 5
           }
         }
       }
     }
   },
+  "frontier_spread_sensitivity": {
+    "live_measured_moe": {
+      "t2_price_per_1m": [
+        0.15,
+        0.6
+      ],
+      "t2_over_t0_ratio": 4.3,
+      "Direct_T2_SameVerif": 0.0084,
+      "OR_ACP_Online": 0.0077,
+      "OR_ACP_Online_15pct": 0.0077,
+      "or_acp_savings_vs_direct_t2_pct": 8.3,
+      "or_acp_15pct_savings_vs_direct_t2_pct": 8.3
+    },
+    "frontier_sonnet_3_15": {
+      "t2_price_per_1m": [
+        3.0,
+        15.0
+      ],
+      "t2_over_t0_ratio": 98.1,
+      "Direct_T2_SameVerif": 0.189,
+      "OR_ACP_Online": 0.1401,
+      "OR_ACP_Online_15pct": 0.1401,
+      "or_acp_savings_vs_direct_t2_pct": 25.9,
+      "or_acp_15pct_savings_vs_direct_t2_pct": 25.9
+    },
+    "reasoning_opus_10_30": {
+      "t2_price_per_1m": [
+        10.0,
+        30.0
+      ],
+      "t2_over_t0_ratio": 252.3,
+      "Direct_T2_SameVerif": 0.486,
+      "OR_ACP_Online": 0.3579,
+      "OR_ACP_Online_15pct": 0.3579,
+      "or_acp_savings_vs_direct_t2_pct": 26.4,
+      "or_acp_15pct_savings_vs_direct_t2_pct": 26.4
+    }
+  },
   "online_learning_curve": [
     {
       "workflow_idx": 10,
-      "cum_e2e_pct": 40.0,
-      "cum_silent_errors": 6,
+      "cum_e2e_pct": 50.0,
+      "cum_silent_errors": 5,
+      "audited_so_far": 10,
+      "active_pareto_tiers": [
+        0,
+        2
+      ],
       "tracker": {
         "tier_accuracy": {
           "0": {
-            "mean": 0.4196,
-            "obs": 11
+            "mean": 0.2923,
+            "obs": 10
           },
           "1": {
-            "mean": 0.9108,
-            "obs": 19
+            "mean": 0.6241,
+            "obs": 5
           },
           "2": {
-            "mean": 0.6777,
-            "obs": 10
+            "mean": 0.7033,
+            "obs": 18
           }
         },
         "verifier_fnr": {
           "deterministic": {
-            "mean": 0.5482,
-            "ucb": 0.6246,
-            "wrong_obs": 5
+            "mean": 0.4956,
+            "ucb": 0.5696,
+            "wrong_obs": 6
           },
           "llm_judge": {
             "mean": 0.2,
@@ -177,37 +313,42 @@
             "wrong_obs": 0
           },
           "self_confidence": {
-            "mean": 0.7882,
-            "ucb": 0.855,
-            "wrong_obs": 6
+            "mean": 0.6819,
+            "ucb": 0.7497,
+            "wrong_obs": 9
           }
         }
       }
     },
     {
       "workflow_idx": 15,
-      "cum_e2e_pct": 53.3,
-      "cum_silent_errors": 7,
+      "cum_e2e_pct": 66.7,
+      "cum_silent_errors": 5,
+      "audited_so_far": 15,
+      "active_pareto_tiers": [
+        0,
+        2
+      ],
       "tracker": {
         "tier_accuracy": {
           "0": {
-            "mean": 0.4196,
-            "obs": 11
+            "mean": 0.2923,
+            "obs": 10
           },
           "1": {
-            "mean": 0.9216,
-            "obs": 35
+            "mean": 0.6241,
+            "obs": 5
           },
           "2": {
-            "mean": 0.6304,
-            "obs": 14
+            "mean": 0.8034,
+            "obs": 36
           }
         },
         "verifier_fnr": {
           "deterministic": {
-            "mean": 0.5482,
-            "ucb": 0.6246,
-            "wrong_obs": 5
+            "mean": 0.4956,
+            "ucb": 0.5696,
+            "wrong_obs": 6
           },
           "llm_judge": {
             "mean": 0.2,
@@ -215,9 +356,97 @@
             "wrong_obs": 0
           },
           "self_confidence": {
-            "mean": 0.8458,
-            "ucb": 0.8983,
-            "wrong_obs": 9
+            "mean": 0.7329,
+            "ucb": 0.7934,
+            "wrong_obs": 11
+          }
+        }
+      }
+    }
+  ],
+  "online_learning_curve_15pct": [
+    {
+      "workflow_idx": 10,
+      "cum_e2e_pct": 50.0,
+      "cum_silent_errors": 5,
+      "audited_so_far": 6,
+      "active_pareto_tiers": [
+        0,
+        2
+      ],
+      "tracker": {
+        "tier_accuracy": {
+          "0": {
+            "mean": 0.2923,
+            "obs": 10
+          },
+          "1": {
+            "mean": 0.6241,
+            "obs": 5
+          },
+          "2": {
+            "mean": 0.7746,
+            "obs": 6
+          }
+        },
+        "verifier_fnr": {
+          "deterministic": {
+            "mean": 0.4956,
+            "ucb": 0.5696,
+            "wrong_obs": 6
+          },
+          "llm_judge": {
+            "mean": 0.2,
+            "ucb": 0.2816,
+            "wrong_obs": 0
+          },
+          "self_confidence": {
+            "mean": 0.5038,
+            "ucb": 0.5895,
+            "wrong_obs": 5
+          }
+        }
+      }
+    },
+    {
+      "workflow_idx": 15,
+      "cum_e2e_pct": 66.7,
+      "cum_silent_errors": 5,
+      "audited_so_far": 6,
+      "active_pareto_tiers": [
+        0,
+        2
+      ],
+      "tracker": {
+        "tier_accuracy": {
+          "0": {
+            "mean": 0.2923,
+            "obs": 10
+          },
+          "1": {
+            "mean": 0.6241,
+            "obs": 5
+          },
+          "2": {
+            "mean": 0.7746,
+            "obs": 6
+          }
+        },
+        "verifier_fnr": {
+          "deterministic": {
+            "mean": 0.4956,
+            "ucb": 0.5696,
+            "wrong_obs": 6
+          },
+          "llm_judge": {
+            "mean": 0.2,
+            "ucb": 0.2816,
+            "wrong_obs": 0
+          },
+          "self_confidence": {
+            "mean": 0.5038,
+            "ucb": 0.5895,
+            "wrong_obs": 5
           }
         }
       }

@@ -21,7 +21,8 @@ def _plot_ladder_panel(ax, data: dict, title: str) -> None:
         ("FrugalGPT_SameVerif", "Frugal\nSameVer", "#0284c7"),
         ("Direct_T1_SameVerif", "Direct T1\nSameVer", "#f59e0b"),
         ("Direct_T2_SameVerif", "Direct T2\nSameVer", "#475569"),
-        ("OR_ACP_Online", "OR-ACP\nOnline", "#059669"),
+        ("OR_ACP_Online", "OR-ACP\n100% Aud", "#059669"),
+        ("OR_ACP_Online_15pct", "OR-ACP\n15% Aud", "#10b981"),
     ]
     x = np.arange(len(order))
     acc = [s[k]["e2e_success_pct"] for k, _, _ in order]
@@ -31,30 +32,30 @@ def _plot_ladder_panel(ax, data: dict, title: str) -> None:
     ax.bar(
         x,
         acc,
-        width=0.58,
+        width=0.60,
         color=[c for _, _, c in order],
         yerr=[lo, hi],
-        capsize=2.6,
+        capsize=2.4,
         error_kw={"elinewidth": 1.0, "ecolor": "#1e293b"},
     )
     for i, (k, _, _) in enumerate(order):
         val = s[k]["e2e_success_pct"]
         se = s[k]["silent_errors"]
-        y_txt = min(105, val + hi[i] + 2.2)
+        y_txt = min(105, val + hi[i] + 2.0)
         ax.text(
             i,
             y_txt,
             f"{val:.0f}%\n({se} SE)",
             ha="center",
             va="bottom",
-            fontsize=7.3,
+            fontsize=6.7,
             fontweight="bold",
         )
-    ax.set_title(title, fontweight="bold", fontsize=9.1)
+    ax.set_title(title, fontweight="bold", fontsize=9.0)
     ax.set_xticks(x)
-    ax.set_xticklabels([lbl for _, lbl, _ in order], fontsize=7.5)
+    ax.set_xticklabels([lbl for _, lbl, _ in order], fontsize=6.9)
     ax.set_ylabel("E2E Success (%) ± 95% Wilson CI")
-    ax.set_ylim(0, 124)
+    ax.set_ylim(0, 125)
     ax.grid(axis="y", linestyle="--", alpha=0.35)
 
 
@@ -86,28 +87,32 @@ def main() -> None:
             f"B. Groq LPU (n={gq['n_workflows']}: Allam7B/Qwen27B/GPT-OSS-120B)",
         )
 
-    # Panel C: Online Beta-Binomial Calibration Trajectories across Ladders
-    for data, lbl_p, col_e2e, col_fnr, mk in [
-        (cf1, "CF Llama/Qwen/DS (n=100)", "#059669", "#dc2626", "o"),
-        (cf2, "CF Mistral/DS (n=50)", "#0284c7", "#f97316", "^"),
+    # Panel C: Online Beta-Binomial Calibration (100% vs 15% Sampled Audit)
+    for data, lbl_p, col_e2e, col_15, col_fnr, mk in [
+        (cf1, "CF Llama/DS (n=100)", "#059669", "#34d399", "#dc2626", "o"),
+        (cf2, "CF Mistral/DS (n=50)", "#0284c7", "#38bdf8", "#f97316", "^"),
     ]:
         if data is None:
             continue
         curve = data.get("online_learning_curve", [])
-        if not curve:
-            continue
-        xs = [pt["workflow_idx"] for pt in curve]
-        e2es = [pt["cum_e2e_pct"] for pt in curve]
-        fnrs = [pt["tracker"]["verifier_fnr"]["self_confidence"]["ucb"] * 100.0 for pt in curve]
-        axes[2].plot(xs, e2es, marker=mk, color=col_e2e, linewidth=2.0, label=f"{lbl_p}: E2E %")
-        axes[2].plot(xs, fnrs, marker=mk, linestyle="--", color=col_fnr, linewidth=1.6, label=f"{lbl_p}: SelfConf FNR %")
+        curve15 = data.get("online_learning_curve_15pct", [])
+        if curve:
+            xs = [pt["workflow_idx"] for pt in curve]
+            e2es = [pt["cum_e2e_pct"] for pt in curve]
+            fnrs = [pt["tracker"]["verifier_fnr"]["self_confidence"]["ucb"] * 100.0 for pt in curve]
+            axes[2].plot(xs, e2es, marker=mk, color=col_e2e, linewidth=2.0, label=f"{lbl_p}: 100% Aud E2E")
+            axes[2].plot(xs, fnrs, marker=mk, linestyle="--", color=col_fnr, linewidth=1.4, label=f"{lbl_p}: SelfConf FNR")
+        if curve15:
+            xs15 = [pt["workflow_idx"] for pt in curve15]
+            e2es15 = [pt["cum_e2e_pct"] for pt in curve15]
+            axes[2].plot(xs15, e2es15, marker=mk, linestyle=":", color=col_15, linewidth=2.0, label=f"{lbl_p}: 15% Aud E2E")
 
-    axes[2].set_title("C. Online Beta-Binomial Calibration (Cold Start)", fontweight="bold", fontsize=9.1)
+    axes[2].set_title("C. Online Calibration: 100% vs. 15% Audit", fontweight="bold", fontsize=9.0)
     axes[2].set_xlabel("Live Workflows Processed")
     axes[2].set_ylabel("Cumulative Rate (%)")
     axes[2].set_ylim(0, 112)
     axes[2].grid(linestyle="--", alpha=0.35)
-    axes[2].legend(fontsize=7.0, loc="lower right")
+    axes[2].legend(fontsize=6.5, loc="lower right")
 
     tot_n = cf1["n_workflows"] + (cf2["n_workflows"] if cf2 else 0) + (gq["n_workflows"] if gq else 0)
     fig.suptitle(

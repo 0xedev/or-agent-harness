@@ -97,6 +97,45 @@ class TestOnlineCalibration(unittest.TestCase):
         cost = adapter._estimate_cost("openai/gpt-oss-120b", 1000, 500)
         self.assertAlmostEqual(cost, 0.00015 + 0.00030, places=8)
 
+    def test_observe_trace_step_prevents_survivorship_bias_and_prunes_dominated_tier(self) -> None:
+        from or_harness import ModelSpec
+
+        tracker = OnlineReliabilityTracker(tiers=(0, 1, 2), decay=0.98)
+        # Simulate 10 cascades where T0 fails, T1 fails, and T2 succeeds (no survivorship bias!)
+        for _ in range(10):
+            tracker.observe_trace_step(
+                tiers_tried=[0, 1, 2],
+                verifier_type=VerifierType.DETERMINISTIC,
+                verifier_passed=True,
+                audited=True,
+                ground_truth_correct=True,
+                upstream_ok=True,
+            )
+        # Also simulate an upstream-poisoned step that must NOT blame T2
+        for _ in range(10):
+            tracker.observe_trace_step(
+                tiers_tried=[2],
+                verifier_type=VerifierType.SELF_CONFIDENCE,
+                verifier_passed=True,
+                audited=True,
+                ground_truth_correct=False,
+                upstream_ok=False,
+            )
+        # T0 and T1 must have low learned accuracy (failures recorded!), T2 stays high
+        self.assertLess(tracker.estimated_accuracy(0), 0.25)
+        self.assertLess(tracker.estimated_accuracy(1), 0.25)
+        self.assertGreater(tracker.estimated_accuracy(2), 0.85)
+
+        # Pareto pruning must automatically drop costlier, weaker dense T1 while keeping cheap T0 & strong T2
+        inverted_catalog = [
+            ModelSpec("cheap-t0", 0, 0.00005, 0.00020, 1.0, 0.2, 0.60),
+            ModelSpec("costly-dense-t1", 1, 0.00066, 0.00100, 2.5, 0.4, 0.70),
+            ModelSpec("fast-moe-t2", 2, 0.00028, 0.00042, 2.0, 0.3, 0.95),
+        ]
+        pruned = tracker.pareto_pruned_catalog(inverted_catalog, min_obs=4)
+        pruned_tiers = [m.tier for m in pruned]
+        self.assertEqual(pruned_tiers, [0, 2])
+
 
 if __name__ == "__main__":
     unittest.main()

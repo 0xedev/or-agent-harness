@@ -5,7 +5,7 @@ A lightweight, zero-dependency Python library for routing and escalating multi-s
 - **Technical Report / Preprint PDF (v4):** [`paper/OR_Agent_Control_Plane.pdf`](paper/OR_Agent_Control_Plane.pdf)
 - **Core Library:** `src/or_harness/` (`dag.py`, `router.py`, `verifiers.py`, `calibration.py`, `escalation.py`, `executor.py`, `envelope.py`)
 - **Provider Adapters:** `src/or_harness/adapters/` (`cloudflare.py`, `openai_compat.py`, `litellm_adapter.py`)
-- **Tests:** `17/17` passing (`python -m unittest discover -s tests -v`)
+- **Tests:** `18/18` passing (`python -m unittest discover -s tests -v`)
 
 ## Core Finding: Small-Model Overconfidence Breaks Naive Cascading
 
@@ -13,7 +13,7 @@ Across **2,100+ live calls** spanning two cloud providers (**Cloudflare Workers 
 
 - **`llama-3.2-3b` reports confidence &ge; 0.80 on 96.7% of its wrong answers** (`ECE = 0.396`; `100.0%` false-negative rate on Nigerian Pidgin / code-switched intents), whereas deterministic checks catch `91.9%` of math errors at `0ms` and a live `17B` judge catches `81.8%` at a `+5.01s` latency tax.
 - **Even live SQLite execution has non-zero semantic FNR on weak models:** on Groq, `allam-2-7b` wrote syntactically valid SQLite `SELECT JOIN` queries that silently dropped `WHERE v.kyc_verified = 1`, returning unverified trap vendors (`0.0%` E2E).
-- **Online Beta-Binomial Calibration (`OR-ACP Online`):** Starting completely cold without offline lookup tables, `OnlineReliabilityTracker` learns both per-tier accuracy and verifier FNR online—achieving **93.3% pooled E2E success** (`[88.2, 96.3]`, `10` silent errors, `0` HITL) across **150 zero-error Cloudflare live Text-to-SQL + Multi-Constraint Dispatch DAGs** vs. **73.3%** (`[65.7, 79.8]`, `40` silent errors) for apples-to-apples `FrugalGPT_SameVerif` (non-overlapping 95% CIs) and **11.3%** (`133` silent errors) for `FrugalGPT_SelfConf`.
+- **Online Beta-Binomial Calibration (`OR-ACP Online`, Survivorship-Bias-Free + 15% Sampled Audit):** Starting completely cold without offline lookup tables—and recording rejected intermediate attempts `tiers_tried[:-1]` at zero audit cost—`OnlineReliabilityTracker` achieves **98.7% pooled E2E success** (`[95.3, 99.6]`, `2` silent errors total, both during initial warmup; **identical `98.7%` under 15% sampled human audits**) across **150 zero-error Cloudflare live Text-to-SQL + Multi-Constraint Dispatch DAGs**, beating apples-to-apples `FrugalGPT_SameVerif` (`73.3%`, `[65.7, 79.8]`, `40` silent errors — 20x higher) by **+25.4 pts** and `FrugalGPT_SelfConf` (`11.3%`, `133` silent errors) by **+87.4 pts**. On Ladder B (`Mistral-7B -> Mistral-24B -> DeepSeek-V4.1`), OR-ACP cuts live LLM spend by **-23.5%** vs. Direct Frontier (`-28.0%` to `-28.9%` under `$3/$15`–`$10/$30` frontier API pricing).
 
 ## Experimental Summary (v4)
 
@@ -32,18 +32,19 @@ Across **2,100+ live calls** spanning two cloud providers (**Cloudflare Workers 
 | `FrugalGPT_SameVerif` | 68.0% [58.3, 76.3] | 32 | 0 | 5.22s | 6.20s | 0.1250 | 685 |
 | `Direct_T1_SameVerif` (Qwen2.5-Coder-32B) | 54.0% [44.3, 63.4] | 2 | 86 | 5.71s | 6.31s | 0.1429 | 400 |
 | `Direct_T2_SameVerif` (DeepSeek-V4.1-Flash) | **99.0% [94.6, 99.8]** | **0** | 1 | 5.14s | 8.20s | 0.1122 | 400 |
-| **OR-ACP Online (Cold Start)** | **96.0% [90.2, 98.4]** | **4** | **0** | 6.57s | 8.29s | 0.1439 | 531 |
+| **OR-ACP Online (100% / 15% Sampled Audit)** | **100.0% [96.3, 100.0]** | **0** | **0** | 5.19s | 8.20s | 0.1140 | 417 |
 | **Ladder B — Cloudflare REST (n=50, 0 API errors: Mistral7B / Mistral24B / DeepSeek-V4.1)** | | | | | | | |
 | `FrugalGPT_SelfConf` | 34.0% [22.4, 47.8] | 33 | 0 | 17.98s | 23.32s | **0.0253** | 329 |
 | `FrugalGPT_SameVerif` | 84.0% [71.5, 91.7] | 8 | 0 | 17.45s | 19.63s | 0.0426 | 387 |
 | `Direct_T1_SameVerif` (Mistral-Small-24B) | 50.0% [36.6, 63.4] | 1 | 47 | **4.98s** | **7.31s** | 0.0396 | 200 |
 | `Direct_T2_SameVerif` (DeepSeek-V4.1-Flash) | **98.0% [89.5, 99.6]** | **0** | 1 | 5.14s | 7.69s | 0.0570 | 200 |
-| **OR-ACP Online (Cold Start, -24.4% Cost vs. T2)** | **88.0% [76.2, 94.4]** | **6** | **0** | 16.10s | 18.76s | **0.0431** | 349 |
+| **OR-ACP Online (100% Audit, -23.5% Live / -28.0% @ $3/$15)** | **96.0% [86.5, 98.9]** | **2** | **0** | 12.31s | 16.53s | **0.0436** | 222 |
+| **OR-ACP Online (15% Sampled Audit, 7/50 audited)** | **96.0% [86.5, 98.9]** | **2** | **0** | 6.71s | 14.65s | 0.0536 | 211 |
 | **Ladder C — Groq LPU (n=15, 100-RPD free tier: Allam7B / Qwen3.8-27B / OpenAI GPT-OSS-120B)** | | | | | | | |
-| `FrugalGPT_SelfConf` / `SameVerif` (Allam-7B) | 0.0% [0.0, 20.4] | 15 | 0 | 1.36 / 1.81s | 1.53 / 3.52s | 0.0022 / 0.0030 | 60 / 65 |
+| `FrugalGPT_SelfConf` / `SameVerif` (Allam-7B) | 0.0% [0.0, 20.4] | 15 | 0 | 1.36 / 1.84s | 1.53 / 3.66s | 0.0022 / 0.0030 | 60 / 65 |
 | `Direct_T1_SameVerif` (Qwen3.8-27B) | 46.7% [24.8, 69.9] | 1 | 10 | 2.81s | 4.01s | 0.0080 | 60 |
-| `Direct_T2_SameVerif` (GPT-OSS-120B) | **100.0% [79.6, 100.0]** | **0** | 0 | **2.55s** | **2.98s** | 0.0095 | 60 |
-| **OR-ACP Online** *(80.0% post-warmup wfs 11-15)* | 53.3% [30.1, 75.2] | 7 | **0** | 2.97s | 4.44s | 0.0089 | 69 |
+| `Direct_T2_SameVerif` (GPT-OSS-120B) | **100.0% [79.6, 100.0]** | **0** | 0 | 2.55s | **2.98s** | 0.0095 | 60 |
+| **OR-ACP Online (100% / 15% Aud)** *(100% wfs 11-15; prunes T1)* | 66.7% [41.7, 84.8] | 5 | **0** | **2.48s** | 3.27s | **0.0085** | 63 |
 
 ### 3. Stage 3 — Non-Oracle `RouterBench` 500-DAG Replay (Realistic FNR = 30%, SLA = 24s, CRN)
 | Strategy | Wf. Success | Silent Err | LLM (USD) | Ops (USD) | Gen. Cost (USD) | p95 (s) | HITL | Peak Q |
@@ -64,7 +65,7 @@ Across **2,100+ live calls** spanning two cloud providers (**Cloudflare Workers 
 
 ## Reproduce Everything
 ```bash
-# 1. Unit tests (17/17: CPM, verifiers, online Beta-Binomial calibrator, queue invariants, adapters)
+# 1. Unit tests (18/18: CPM, verifiers, survivorship-free online calibrator & Pareto pruning, queue invariants, adapters)
 python -m unittest discover -s tests -v
 
 # 2. Stage 1: Live 150-task Cloudflare calibration + 60 live LLM-Judge calls
