@@ -61,9 +61,8 @@ class ModelSpec:
         return max(0.05, min(0.995, prob))
 
 
-# Empirical Cloudflare Workers AI catalog measured from live inference runs
-# (Cloudflare Workers AI published neuron pricing: $0.011 per 1,000 Neurons;
-# cost_per_1k scaled proportionally to measured neurons per token).
+# Empirical Cloudflare Workers AI catalog measured across 150 live commerce/policy tasks
+# (450 calls, 0 API errors; Cloudflare published pricing $0.011 / 1,000 Neurons).
 EMPIRICAL_CLOUDFLARE_CATALOG: List[ModelSpec] = [
     ModelSpec(
         name="cf-llama-3.2-3b",
@@ -71,10 +70,10 @@ EMPIRICAL_CLOUDFLARE_CATALOG: List[ModelSpec] = [
         model_id="@cf/meta/llama-3.2-3b-instruct",
         cost_per_1k_input=0.000051,
         cost_per_1k_output=0.000335,
-        base_latency_sec=1.87,
-        latency_std_sec=0.22,
-        base_reliability=0.617,
-        band_pass_rates=(1.00, 0.40, 0.45),
+        base_latency_sec=1.41,
+        latency_std_sec=0.29,
+        base_reliability=0.600,
+        band_pass_rates=(1.00, 0.34, 0.46),
     ),
     ModelSpec(
         name="cf-llama-4-scout-17b",
@@ -82,10 +81,10 @@ EMPIRICAL_CLOUDFLARE_CATALOG: List[ModelSpec] = [
         model_id="@cf/meta/llama-4-scout-17b-16e-instruct",
         cost_per_1k_input=0.000270,
         cost_per_1k_output=0.000850,
-        base_latency_sec=3.01,
-        latency_std_sec=0.62,
-        base_reliability=0.800,
-        band_pass_rates=(1.00, 0.60, 0.80),
+        base_latency_sec=3.24,
+        latency_std_sec=2.10,
+        base_reliability=0.707,
+        band_pass_rates=(1.00, 0.46, 0.66),
     ),
     ModelSpec(
         name="cf-llama-3.3-70b",
@@ -93,10 +92,10 @@ EMPIRICAL_CLOUDFLARE_CATALOG: List[ModelSpec] = [
         model_id="@cf/meta/llama-3.3-70b-instruct-fp8-fast",
         cost_per_1k_input=0.000293,
         cost_per_1k_output=0.002253,
-        base_latency_sec=2.72,
-        latency_std_sec=1.18,
-        base_reliability=0.800,
-        band_pass_rates=(1.00, 0.55, 0.85),
+        base_latency_sec=2.15,
+        latency_std_sec=1.30,
+        base_reliability=0.733,
+        band_pass_rates=(1.00, 0.46, 0.74),
     ),
 ]
 

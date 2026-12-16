@@ -121,7 +121,7 @@ class TestSlackAwareRouter(unittest.TestCase):
         self.assertGreaterEqual(dec.assignments["noisy_step"].tier, 1)
 
     def test_load_catalog_from_empirical_eval(self) -> None:
-        eval_file = ROOT / "experiments" / "results" / "live_cloudflare_eval.json"
+        eval_file = ROOT / "experiments" / "results" / "live_cloudflare_eval_v3.json"
         if eval_file.exists():
             cat = load_catalog_from_eval(eval_file)
             self.assertEqual(len(cat), 3)
@@ -208,8 +208,10 @@ class TestMDPEscalation(unittest.TestCase):
         self.assertEqual(dec_idle.action, EscalationAction.HUMAN_HANDOFF)
 
         busy_hq = HumanOperatorQueue(num_operators=1, mean_service_time_sec=45.0)
-        for _ in range(8):
+        tickets_needed = int(w_star // 45.0) + 2
+        for _ in range(tickets_needed):
             busy_hq.enqueue(now_sec=10.0, service_time_sec=45.0)
+        self.assertGreater(busy_hq.estimated_wait_sec(10.0), w_star)
         dec_busy = policy.decide(
             node=node,
             current_model=DEFAULT_MODEL_CATALOG[0],

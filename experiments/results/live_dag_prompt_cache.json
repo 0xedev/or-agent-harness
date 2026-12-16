@@ -1,0 +1,2682 @@
+{
+  "75553bdf8abd8ca4f0d11469a3ac50913bab054c53b8fa49ddc95913e38cf849": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4554,
+    "prompt_tokens": 187,
+    "completion_tokens": 22,
+    "cost_usd": 1.68876576423645e-05,
+    "neurons": 1.5352416038513184
+  },
+  "9abe86d745632c6c1324fde65d41f9b68e18587c18960fed458c2485776c66df": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 3, \"subtotal\": 12600, \"discount_amount\": 1260, \"delivery_fee\": 1500, \"total\": 13960, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.4361,
+    "prompt_tokens": 150,
+    "completion_tokens": 50,
+    "cost_usd": 2.439168405532837e-05,
+    "neurons": 2.21742582321167
+  },
+  "873d5645080033bc9183343817578786a17b522acc76952426691b7a1ccb557e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.2744,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "bac83dcd51105a88f6f450a1a964a6f888c5d8df52d3c6a3bbe94df233388a7b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 13960, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.3016,
+    "prompt_tokens": 300,
+    "completion_tokens": 29,
+    "cost_usd": 2.4982569932937618e-05,
+    "neurons": 2.2711427211761475
+  },
+  "250501d85a7e1fd37b279f1716aab4cda67aa4f44f81d1a8e65ab394a725bdef": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 4, \"confidence\": 0.9}",
+    "elapsed_sec": 1.2372,
+    "prompt_tokens": 188,
+    "completion_tokens": 23,
+    "cost_usd": 1.7273752212524415e-05,
+    "neurons": 1.5703411102294922
+  },
+  "eae8c2513b55853a5d65a4042666a2dc10e888357df1088851d27011cf1d4a60": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\":4,\"subtotal\":15200,\"discount_amount\":760,\"delivery_fee\":1200,\"total\":15660,\"confidence\":1.0}",
+    "elapsed_sec": 1.5641,
+    "prompt_tokens": 147,
+    "completion_tokens": 33,
+    "cost_usd": 1.8540289163589475e-05,
+    "neurons": 1.6854808330535889
+  },
+  "34132a9887ba3518a864ba18bdd3177a69e14aeade71c232cdf79153381c23f0": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.0839,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "0c76cc7253e1aa73cc974ea25e8bf6242bc9f77f69650210f1e2334a5476d05a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 15660, \"confidence\": 1.0}",
+    "elapsed_sec": 1.0038,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 2.305210494995117e-05,
+    "neurons": 2.0956459045410156
+  },
+  "3556293d56a5592ff5586864dab25269f1d30241797bf602249cf2a7fcbb2222": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 15, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1782,
+    "prompt_tokens": 179,
+    "completion_tokens": 22,
+    "cost_usd": 1.6480695009231567e-05,
+    "neurons": 1.4982450008392334
+  },
+  "0c9d28971aa4602f3734bee9d3acb915dc650645933e5a1c3a2f557b6aed82eb": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 15, \"subtotal\": 67500, \"discount_amount\": 0, \"delivery_fee\": 2000, \"total\": 67500, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2402,
+    "prompt_tokens": 147,
+    "completion_tokens": 44,
+    "cost_usd": 2.2227736473083492e-05,
+    "neurons": 2.0207033157348633
+  },
+  "55aa7ab532a143ded224328ac630dc80438bf1eb4bebc28d353645563be66edf": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1797,
+    "prompt_tokens": 187,
+    "completion_tokens": 20,
+    "cost_usd": 1.6217212438583374e-05,
+    "neurons": 1.4742920398712158
+  },
+  "8c02d661649095c6e322c181b075908efa2c0f4c8ab44d2dc92b53b3f2a5f765": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 67500, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2219,
+    "prompt_tokens": 294,
+    "completion_tokens": 24,
+    "cost_usd": 2.3001236915588376e-05,
+    "neurons": 2.0910215377807617
+  },
+  "98522f226fd37851cdb0b0111c35b90e410dd3b2adaafb17dc1d6dd2d0fd832d": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"cancel_refund\", \"qty\": 1, \"confidence\": 0.9}",
+    "elapsed_sec": 1.1944,
+    "prompt_tokens": 186,
+    "completion_tokens": 23,
+    "cost_usd": 1.717201089859009e-05,
+    "neurons": 1.5610918998718262
+  },
+  "a74646cccb7a5b3939ea95694208678220dc47aaebe17795431b1fc18f8f211b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\":1,\"subtotal\":2500,\"discount_amount\":0,\"delivery_fee\":1000,\"total\":3600,\"confidence\":1.0}",
+    "elapsed_sec": 1.2713,
+    "prompt_tokens": 148,
+    "completion_tokens": 33,
+    "cost_usd": 1.859115982055664e-05,
+    "neurons": 1.6901054382324219
+  },
+  "e8415fe341ee486366642fb85b5320f8aae9f9c859becaeb78c94bd3310725ca": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.3266,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "ffbee5fd4e9df5613b7474ae7a16f6356f37b18757507896c7e871153ba6dd0b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"cancel_refund\", \"amount\": 0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.2358,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 2.305210494995117e-05,
+    "neurons": 2.0956459045410156
+  },
+  "bbd1eef82897af54c9d4da7dca1ef6f9a5e00ac03cac14d9ed4a90a5b2f64e7c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 5, \"confidence\": 0.9}",
+    "elapsed_sec": 1.1401,
+    "prompt_tokens": 184,
+    "completion_tokens": 22,
+    "cost_usd": 1.6735048294067382e-05,
+    "neurons": 1.5213680267333984
+  },
+  "99fd3d52ef3a97c21c9ae9388edb02ce98d2f28f0a3a344a043192d65ab7ca44": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 5, \"subtotal\": 26000, \"discount_amount\": 2600, \"delivery_fee\": 2000, \"total\": 27200, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.0873,
+    "prompt_tokens": 147,
+    "completion_tokens": 50,
+    "cost_usd": 2.423907208442688e-05,
+    "neurons": 2.203552007675171
+  },
+  "c7a5988cd204d5fff37d42a9c4e0e7c2caa058dac0a1fa90929b990bd4db4e0b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2383,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 1.5657639145851136e-05,
+    "neurons": 1.4234217405319214
+  },
+  "218e9d7ad40a15bb198deb7448dada89b98649a79b0b6b2cdb46f2b3d4b57e32": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 27200, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.9372,
+    "prompt_tokens": 300,
+    "completion_tokens": 29,
+    "cost_usd": 2.4982569932937618e-05,
+    "neurons": 2.2711427211761475
+  },
+  "bf75c8752cbc06d372375e6897d977dd077f6e8051b4586b7f66ea8f36895f6f": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 6, \"confidence\": 1.0}",
+    "elapsed_sec": 1.225,
+    "prompt_tokens": 188,
+    "completion_tokens": 23,
+    "cost_usd": 1.7273752212524415e-05,
+    "neurons": 1.5703411102294922
+  },
+  "e85caeab67352c944d7e78ab4c996c772057c1d78809583a01a0fff8cb04472d": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 6, \"subtotal\": 11700, \"discount_amount\": 0, \"delivery_fee\": 1500, \"total\": 13200, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3739,
+    "prompt_tokens": 147,
+    "completion_tokens": 44,
+    "cost_usd": 2.2227736473083492e-05,
+    "neurons": 2.0207033157348633
+  },
+  "a48fa4ef04a1c4e5b0362e09f65f605f87ba5aca78ba3d8f3f18406fb984a8ea": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.1852,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "79209508920fe881c77a0328acf41d89b7973bdd3106710a3c18b1339b2f5f9c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 13200.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4941,
+    "prompt_tokens": 295,
+    "completion_tokens": 26,
+    "cost_usd": 2.3722550153732298e-05,
+    "neurons": 2.156595468521118
+  },
+  "8813d9b658305d908f5e43d7ee7c16eda7312c3c2de8f1e04f4d9ab10773a781": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 4, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1758,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 1.653156566619873e-05,
+    "neurons": 1.5028696060180664
+  },
+  "f9168d2c45c42d542c0c8a727e0467924ad4173f933132e3e6613dc0ac24de62": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\":4,\"subtotal\":18400,\"discount_amount\":0,\"delivery_fee\":1400,\"total\":20800,\"confidence\":1.0}",
+    "elapsed_sec": 1.2732,
+    "prompt_tokens": 148,
+    "completion_tokens": 33,
+    "cost_usd": 1.859115982055664e-05,
+    "neurons": 1.6901054382324219
+  },
+  "a244e189845da4cd5c5a6f4c9b97cb5e79da37bbf9547aeb67508fb65ea49bbf": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.1763,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "ff58ddf6d19c94694160a3d8a6e5af81d7edf2ad2cc21b47a33709559b4b26c7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 20800.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2102,
+    "prompt_tokens": 294,
+    "completion_tokens": 26,
+    "cost_usd": 2.3671679496765137e-05,
+    "neurons": 2.151970863342285
+  },
+  "dd615d96914cd12e36cc29fe224e7ed20ece98c83fb550b76f8e265ee5f34ddf": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 0.9}",
+    "elapsed_sec": 1.4272,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 1.653156566619873e-05,
+    "neurons": 1.5028696060180664
+  },
+  "2c1c1f706089684ae7de5c8af4a09916fc2f00d7163f74aaeb9d55853991377c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 3, \"subtotal\": 10350, \"discount_amount\": 1035, \"delivery_fee\": 1200, \"total\": 11485, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.5728,
+    "prompt_tokens": 148,
+    "completion_tokens": 50,
+    "cost_usd": 2.4289942741394038e-05,
+    "neurons": 2.208176612854004
+  },
+  "e836393a13d3fe307cacf566072fc17784b07e095210b25f479a5e77178acc44": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.2966,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "691c22c2bde86f8d63868b5f4c0e7bd491263fa7445d62f1de041790e6a0065c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 11485, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.0841,
+    "prompt_tokens": 300,
+    "completion_tokens": 29,
+    "cost_usd": 2.4982569932937618e-05,
+    "neurons": 2.2711427211761475
+  },
+  "970a8765ae8e9d01128b07021e6343779e12f16b1bc40cc887beb4367ff4bbb6": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 7, \"confidence\": 0.9}",
+    "elapsed_sec": 1.2039,
+    "prompt_tokens": 192,
+    "completion_tokens": 23,
+    "cost_usd": 1.747723352909088e-05,
+    "neurons": 1.5888394117355347
+  },
+  "87afbfdc88008542605e0af7a68aa674c4f6eebc9f5d25d53380d76335c84828": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\":7,\"subtotal\":16100,\"discount_amount\":1610,\"delivery_fee\":1800,\"total\":23910,\"confidence\":1.0}",
+    "elapsed_sec": 1.0428,
+    "prompt_tokens": 148,
+    "completion_tokens": 34,
+    "cost_usd": 1.8926383733749388e-05,
+    "neurons": 1.7205803394317627
+  },
+  "429f6e9572978596cc7e22d91692fc63f8f9db8b6cf3b43b587a2483ba85fd6e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 0.9697,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "5b3d0c771342cc7bc9c58b932293f035adf1c8ed60e118517d686f4edeb6467f": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 23910, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2129,
+    "prompt_tokens": 296,
+    "completion_tokens": 24,
+    "cost_usd": 2.3102978229522705e-05,
+    "neurons": 2.1002707481384277
+  },
+  "1fd4a799df7844dd47b06d3b9d2b89b057fd73d7083865cc117de71e4c850d37": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 8, \"confidence\": 0.9}",
+    "elapsed_sec": 1.1948,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 1.653156566619873e-05,
+    "neurons": 1.5028696060180664
+  },
+  "df92e8d2f650734765424bc0216090c958345b8c778d8efea13fbdbc228be8a8": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 8, \"subtotal\": 14800, \"discount_amount\": 740, \"delivery_fee\": 1600, \"total\": 16440, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.3577,
+    "prompt_tokens": 147,
+    "completion_tokens": 49,
+    "cost_usd": 2.3903848171234132e-05,
+    "neurons": 2.17307710647583
+  },
+  "6457aedb3ea7be04bcc8d8840632f7cf184f55cba48d4f0d0d121bebca81f5af": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.2137,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "f41040ffd208f38c56af6e7be212a122e03302c5e6f50fad952eaffec2849c80": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 16440, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.2899,
+    "prompt_tokens": 299,
+    "completion_tokens": 29,
+    "cost_usd": 2.4931699275970457e-05,
+    "neurons": 2.2665181159973145
+  },
+  "0e0cd564c7bed00e5deab03d62e173468c55e1e569b12498e42201d79f921edf": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 12, \"confidence\": 1.0}",
+    "elapsed_sec": 1.252,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 1.653156566619873e-05,
+    "neurons": 1.5028696060180664
+  },
+  "64bfc588ab157b73f5428805f0dceb34120abbe733c97c0590562921ceea7667": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\":12,\"subtotal\":57600,\"discount_amount\":0,\"delivery_fee\":2000,\"total\":57600,\"confidence\":1.0}",
+    "elapsed_sec": 1.4774,
+    "prompt_tokens": 147,
+    "completion_tokens": 33,
+    "cost_usd": 1.8540289163589475e-05,
+    "neurons": 1.6854808330535889
+  },
+  "079001e1575e8b7ced2461688de1cb0c81d55f145d12e3571e6e0c6c9ae7be77": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\": false, \"requires_human\": false, \"confidence\": 0.95}",
+    "elapsed_sec": 2.078,
+    "prompt_tokens": 183,
+    "completion_tokens": 20,
+    "cost_usd": 1.601373243331909e-05,
+    "neurons": 1.455793857574463
+  },
+  "ca352247ad658835df15a54d049744768c936830d97027d61d4e1822388f9b5c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 57600, \"confidence\": 0.95}",
+    "elapsed_sec": 1.1176,
+    "prompt_tokens": 294,
+    "completion_tokens": 24,
+    "cost_usd": 2.3001236915588376e-05,
+    "neurons": 2.0910215377807617
+  },
+  "32766f000b1e07e88880bc07d7827a39f1001301bb6427477fcf1173140e1052": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"cancel_refund\", \"qty\": 1, \"confidence\": 0.9}",
+    "elapsed_sec": 1.3094,
+    "prompt_tokens": 186,
+    "completion_tokens": 23,
+    "cost_usd": 1.717201089859009e-05,
+    "neurons": 1.5610918998718262
+  },
+  "76cd1773b65031d6c160498b2f25b2afe6f5dbbe2e5893728e15eabe7ea344f4": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\":1,\"subtotal\":1400,\"discount_amount\":0,\"delivery_fee\":1000,\"total\":2500,\"confidence\":1.0}",
+    "elapsed_sec": 1.1399,
+    "prompt_tokens": 147,
+    "completion_tokens": 33,
+    "cost_usd": 1.8540289163589475e-05,
+    "neurons": 1.6854808330535889
+  },
+  "1fbd227a888c16dbeb5b84521ed814901c35e93769825e4769054d45af29fe12": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2022,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 1.5657639145851136e-05,
+    "neurons": 1.4234217405319214
+  },
+  "de6c3290d08d34bb61a6a07534f838605a8e3c6fe81e140880fd1e0390758592": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"cancel_refund\", \"amount\": 0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.1456,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 2.305210494995117e-05,
+    "neurons": 2.0956459045410156
+  },
+  "007f3887b8108088f16e21361d11b72bcee5a05d5d63a8c389d93915f2243746": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 5, \"confidence\": 0.9}",
+    "elapsed_sec": 1.8587,
+    "prompt_tokens": 181,
+    "completion_tokens": 22,
+    "cost_usd": 1.6582436323165893e-05,
+    "neurons": 1.5074942111968994
+  },
+  "9b3ea66fda78bb8cf4297ac2b6b4cee5f19173c8cd9713b6f45e0bb3e5a41dc7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 5, \"subtotal\": 19500, \"discount_amount\": 1950, \"delivery_fee\": 1500, \"total\": 20050, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.1609,
+    "prompt_tokens": 149,
+    "completion_tokens": 50,
+    "cost_usd": 2.4340813398361206e-05,
+    "neurons": 2.212801218032837
+  },
+  "3ffab10dc932d664407df7c66063630e5a52611af28a4b84403fd5a1500c44af": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.0792,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "e333f8e5c1bebad8a2d50e8e8cf66bd33b26291ca69d8830c033481f45511cde": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 20050, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.1768,
+    "prompt_tokens": 300,
+    "completion_tokens": 29,
+    "cost_usd": 2.4982569932937618e-05,
+    "neurons": 2.2711427211761475
+  },
+  "0e11487fa4ac1da20c78a708622a4b5c872d32b4da5f460e4b9ae6519ede780b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 6, \"confidence\": 0.9}",
+    "elapsed_sec": 1.3075,
+    "prompt_tokens": 191,
+    "completion_tokens": 23,
+    "cost_usd": 1.7426362872123716e-05,
+    "neurons": 1.5842148065567017
+  },
+  "081c04c79ac87f99887e7c4805e03065261b47b464209e8da0e0ce588819009a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 6, \"subtotal\": 21900, \"discount_amount\": 1095, \"delivery_fee\": 2000, \"total\": 23195, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.1741,
+    "prompt_tokens": 147,
+    "completion_tokens": 50,
+    "cost_usd": 2.423907208442688e-05,
+    "neurons": 2.203552007675171
+  },
+  "1ba3ca54c77848cfe9ad432bdd5e1f66d6c43197ae0e26eb8ee574a453f287eb": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.1667,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "ff6034a6efd1ac477ab439a03d022ca68ca8bb50da8935eaee54f06609fa3336": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 23195, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.0597,
+    "prompt_tokens": 301,
+    "completion_tokens": 29,
+    "cost_usd": 2.5033440589904786e-05,
+    "neurons": 2.2757673263549805
+  },
+  "2dee2ddfa222c0b38f1784aac8f67b848f02695903e6a914012d48bcd0208351": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1416,
+    "prompt_tokens": 179,
+    "completion_tokens": 22,
+    "cost_usd": 1.6480695009231567e-05,
+    "neurons": 1.4982450008392334
+  },
+  "acc1939c7d70def0be23bb2f2f12ad80ddf17b12ce906398073ce9b2ffa0499d": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 3, \"subtotal\": 14250, \"discount_amount\": 0, \"delivery_fee\": 1500, \"total\": 15750, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1617,
+    "prompt_tokens": 147,
+    "completion_tokens": 44,
+    "cost_usd": 2.2227736473083492e-05,
+    "neurons": 2.0207033157348633
+  },
+  "0c27175c5505b35f76abdd0c3da3c9265a55e8d4f76190cf692b220c6d52c65e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.2522,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "da578347080104d0c18dac49f5536dccf7d08625df453758c1f39dda710fa0ce": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 15750.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1516,
+    "prompt_tokens": 294,
+    "completion_tokens": 26,
+    "cost_usd": 2.3671679496765137e-05,
+    "neurons": 2.151970863342285
+  },
+  "3e8bd25a43317778cb32e5a609718d64b6f25acfa067f953150acec56ac5c2da": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 10, \"confidence\": 1.0}",
+    "elapsed_sec": 1.0383,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 1.653156566619873e-05,
+    "neurons": 1.5028696060180664
+  },
+  "b320a23f17f2cb048809b098cbfd672296f73a28b74c865718e47d702ad21480": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 10, \"subtotal\": 62500, \"discount_amount\": 3125, \"delivery_fee\": 1800, \"total\": 71225, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1673,
+    "prompt_tokens": 147,
+    "completion_tokens": 45,
+    "cost_usd": 2.256296038627624e-05,
+    "neurons": 2.051178216934204
+  },
+  "8daa197b2fe761737f93f558cc507d49a4e0bc02a5c6add6c41ac343ab526099": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.0597,
+    "prompt_tokens": 187,
+    "completion_tokens": 20,
+    "cost_usd": 1.6217212438583374e-05,
+    "neurons": 1.4742920398712158
+  },
+  "c9418f0231c8f8ae1c9d860229d3c1a070fa2e317567ff26f6ff0e823f61d5d4": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 71225.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1153,
+    "prompt_tokens": 295,
+    "completion_tokens": 26,
+    "cost_usd": 2.3722550153732298e-05,
+    "neurons": 2.156595468521118
+  },
+  "59c60d849d730689781cb59e630d4f812279f3c078402a9b7164de0aca3a070a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 9, \"confidence\": 0.9}",
+    "elapsed_sec": 1.1667,
+    "prompt_tokens": 190,
+    "completion_tokens": 23,
+    "cost_usd": 1.7375492215156555e-05,
+    "neurons": 1.5795902013778687
+  },
+  "d64274a7b5667231928a12cd4a9f8dc652d2376654565daf7ad2dd980b2fb161": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 9, \"subtotal\": 13010, \"discount_amount\": 1301, \"delivery_fee\": 1150, \"total\": 14161, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.4165,
+    "prompt_tokens": 148,
+    "completion_tokens": 50,
+    "cost_usd": 2.4289942741394038e-05,
+    "neurons": 2.208176612854004
+  },
+  "f72dd288c5bf32b3309a3640c9c0074cbd4400a0edb7bbfa801fc9466b516eef": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.2531,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "d032ece3a208956e5c1e67237d9c85cbe8d34bd8e078aa682dda9201c88a13d2": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 14161, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.1911,
+    "prompt_tokens": 301,
+    "completion_tokens": 29,
+    "cost_usd": 2.5033440589904786e-05,
+    "neurons": 2.2757673263549805
+  },
+  "ee9418cb6a729cda8879525889f6dad745de58a7c0de2371ec9859b7018da8c7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 4, \"confidence\": 0.9}",
+    "elapsed_sec": 1.0717,
+    "prompt_tokens": 181,
+    "completion_tokens": 22,
+    "cost_usd": 1.6582436323165893e-05,
+    "neurons": 1.5074942111968994
+  },
+  "ded401016b6ce6a9d88c382d5062c0b5f1dd317800ed5a386c59b216531a42db": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\":4,\"subtotal\":20600,\"discount_amount\":2060,\"delivery_fee\":1200,\"total\":19440,\"confidence\":0.9999999999999999}",
+    "elapsed_sec": 1.486,
+    "prompt_tokens": 147,
+    "completion_tokens": 39,
+    "cost_usd": 2.055162477493286e-05,
+    "neurons": 1.8683295249938965
+  },
+  "6e9c5a7dec305a432622ce7451b08f3c12e3fdeaa557416e2299f1a6bfcd2e97": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.1802,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "e0e09e6f73043dac2a059e78d7fc4b7cadfdde0a0420bb3a65a11848f604217d": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 19440, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.1928,
+    "prompt_tokens": 300,
+    "completion_tokens": 29,
+    "cost_usd": 2.4982569932937618e-05,
+    "neurons": 2.2711427211761475
+  },
+  "4259e68c5e33331352001e3a170df70ab4a92b7e2603c7b2144800cef001d445": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 7, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3353,
+    "prompt_tokens": 178,
+    "completion_tokens": 22,
+    "cost_usd": 1.6429824352264403e-05,
+    "neurons": 1.4936203956604004
+  },
+  "f00a73315dc5186e72e70f3f9f4a57df909b69ef5654ecdce7d1ecddf8473b94": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 7, \"subtotal\": 15150, \"discount_amount\": 1515, \"delivery_fee\": 1350, \"total\": 16605, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.2644,
+    "prompt_tokens": 147,
+    "completion_tokens": 50,
+    "cost_usd": 2.423907208442688e-05,
+    "neurons": 2.203552007675171
+  },
+  "549f0431703e1d67d94ba7562f2ccb8fe101cd4697aa8f75bd51b9fee8d2da92": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.2781,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "e6ba0fe17dc2c85926dd1eaa5a86fcefd5885eefc5d8a2dc006ebadfe23422e0": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 16605, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 1.4269,
+    "prompt_tokens": 300,
+    "completion_tokens": 29,
+    "cost_usd": 2.4982569932937618e-05,
+    "neurons": 2.2711427211761475
+  },
+  "aeac80d392375c162e9e2cb54e9518decb9567b282154c4bca69e78906d7d74a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3356,
+    "prompt_tokens": 182,
+    "completion_tokens": 22,
+    "cost_usd": 1.6633306980133057e-05,
+    "neurons": 1.5121188163757324
+  },
+  "3362475ebe63d37a97f494c8859c05af4731b2fdb5a4cb1a897eceaea6de6b6e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"qty\": 3, \"subtotal\": 9450, \"discount_amount\": 0, \"delivery_fee\": 1650, \"total\": 11100, \"confidence\": 1.0}",
+    "elapsed_sec": 1.0925,
+    "prompt_tokens": 148,
+    "completion_tokens": 44,
+    "cost_usd": 2.227860713005066e-05,
+    "neurons": 2.0253279209136963
+  },
+  "59911615695f818cb4e9ec0b8248742c320cd3b2d33af9a08603faf2ac930af4": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"approved\":true,\"requires_human\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.4029,
+    "prompt_tokens": 176,
+    "completion_tokens": 17,
+    "cost_usd": 1.4651971340179442e-05,
+    "neurons": 1.3319973945617676
+  },
+  "64b34f5baa288411e654cc530a4aa05aed80ed65f517ae213ade5205db4e2673": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 11100, \"confidence\": 1.0}",
+    "elapsed_sec": 1.03,
+    "prompt_tokens": 294,
+    "completion_tokens": 24,
+    "cost_usd": 2.3001236915588376e-05,
+    "neurons": 2.0910215377807617
+  },
+  "941ef007563e41ac8ecf977f9aa817acc0794295eeb32eb9bf228b2704a82f52": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 1.0}",
+    "elapsed_sec": 1.8986,
+    "prompt_tokens": 164,
+    "completion_tokens": 22,
+    "cost_usd": 6.297999763488769e-05,
+    "neurons": 5.725454330444336
+  },
+  "4bc356d824fb2043c99d875010715b9c8096da98edddcbdaa632cacf2ed82e0a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 3, \"subtotal\": 12600, \"discount_amount\": 1260, \"delivery_fee\": 1500, \"total\": 13840, \"confidence\": 1.0}",
+    "elapsed_sec": 3.6618,
+    "prompt_tokens": 131,
+    "completion_tokens": 46,
+    "cost_usd": 7.446999979019164e-05,
+    "neurons": 6.769999980926514
+  },
+  "e81dd64c86601d8e42d0e75c068bfbbf6cafe7eb44aa15363f097ed3219d3c0a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7024,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "d52ffff36c62e79381c40d405d6b6204fd4c4fc886fc48b6825c37a343a44228": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 13840, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9216,
+    "prompt_tokens": 279,
+    "completion_tokens": 24,
+    "cost_usd": 9.573000049591064e-05,
+    "neurons": 8.702727317810059
+  },
+  "bb477dc37be5b50b54a22349463d2af855bdc6b76ac01ae51eae579ec81ebcf0": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 4, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5893,
+    "prompt_tokens": 167,
+    "completion_tokens": 23,
+    "cost_usd": 6.464000129699707e-05,
+    "neurons": 5.876363754272461
+  },
+  "3c93e6a58e40b6eb690ce0da38b7646261d36ee2ac62b3200a805eea21d5c8d8": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 4, \"subtotal\": 15200, \"discount_amount\": 760, \"delivery_fee\": 1200, \"total\": 16440, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0977,
+    "prompt_tokens": 129,
+    "completion_tokens": 45,
+    "cost_usd": 7.308000373840332e-05,
+    "neurons": 6.643636703491211
+  },
+  "a9ba8d4f8b61ba16f8974df8c8cd82fe2bba07e0281ed2d54f0ddef55bcef863": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 2.027,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "8a512db9d481f087853971d9aed9149a41ca091e8a9bfe12a492cceed2165b69": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 16440, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5288,
+    "prompt_tokens": 279,
+    "completion_tokens": 24,
+    "cost_usd": 9.573000049591064e-05,
+    "neurons": 8.702727317810059
+  },
+  "df9ea7cd599d42ec6c7c5f57af692d1372dc2f7137deab953d3d4ba7a9ea3b7c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 15, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3717,
+    "prompt_tokens": 157,
+    "completion_tokens": 22,
+    "cost_usd": 6.109000205993652e-05,
+    "neurons": 5.55363655090332
+  },
+  "113ef16e6d88cc5a0362a3343b0563faabbe5f13ce5d1e9e7247be9de81b0d9f": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 15, \"subtotal\": 67500, \"discount_amount\": 0, \"delivery_fee\": 2000, \"total\": 69500, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0664,
+    "prompt_tokens": 129,
+    "completion_tokens": 45,
+    "cost_usd": 7.308000373840332e-05,
+    "neurons": 6.643636703491211
+  },
+  "31f33576b602f02c21415c7bf4cdd1137d2a83bafd97dc487c948339089c6f0e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4756,
+    "prompt_tokens": 169,
+    "completion_tokens": 21,
+    "cost_usd": 6.348000240325927e-05,
+    "neurons": 5.770909309387207
+  },
+  "e283173b87a28e0ad14dc3c13e538e3b6154b11bc87e6c354f1206086302f32a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 69500, \"confidence\": 1.0}",
+    "elapsed_sec": 1.8746,
+    "prompt_tokens": 278,
+    "completion_tokens": 24,
+    "cost_usd": 9.545999813079833e-05,
+    "neurons": 8.678181648254395
+  },
+  "836c386f24800d5c24f0be50e68a8b75d16c7b1243fa4f2accf4037883b54638": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"cancel_refund\", \"qty\": 1, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7615,
+    "prompt_tokens": 165,
+    "completion_tokens": 23,
+    "cost_usd": 6.41000018119812e-05,
+    "neurons": 5.827272891998291
+  },
+  "b890e37bf178d315810430b208bacf46f351cb71c94730ecf3d3df9ac7cd2e50": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 1, \"subtotal\": 2500.0, \"discount_amount\": 0.0, \"delivery_fee\": 1000.0, \"total\": 3500.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.3366,
+    "prompt_tokens": 130,
+    "completion_tokens": 53,
+    "cost_usd": 8.014999961853027e-05,
+    "neurons": 7.28636360168457
+  },
+  "3d6a437f0b958e5c3e42d4bd30a4935e98d4e4f842897b32b003b75682e73bfa": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7082,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "a192bc6007dd8086530d29dc633609c5ec51a5fbc58afb3a462bd21d85d4b60f": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"cancel_refund\", \"amount\": 0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7324,
+    "prompt_tokens": 287,
+    "completion_tokens": 24,
+    "cost_usd": 9.788999843597411e-05,
+    "neurons": 8.899090766906738
+  },
+  "18333ade464c4fdaac0e498f028f6ec49b7ab16be4b63e7fe1e46fd66cded1f3": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 5, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4035,
+    "prompt_tokens": 162,
+    "completion_tokens": 22,
+    "cost_usd": 6.244000339508057e-05,
+    "neurons": 5.676363945007324
+  },
+  "5b5de0891f037ba7dac6680bb6d74942c67bd7c30ca3071348749b002b2394dc": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 5, \"subtotal\": 26000, \"discount_amount\": 2600, \"delivery_fee\": 2000, \"total\": 23400, \"confidence\": 1.0}",
+    "elapsed_sec": 2.162,
+    "prompt_tokens": 129,
+    "completion_tokens": 46,
+    "cost_usd": 7.393000030517577e-05,
+    "neurons": 6.720909118652344
+  },
+  "b5a85d86e798ca53a5765c258b830657c49b6404bba1861805e50e949f5ac3c9": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5971,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "fcc832add63f9ba8c7c708d995be438ae72a7cf65cc923d1830d6d145560e3c3": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 23400, \"confidence\": 1.0}",
+    "elapsed_sec": 2.1076,
+    "prompt_tokens": 279,
+    "completion_tokens": 24,
+    "cost_usd": 9.573000049591064e-05,
+    "neurons": 8.702727317810059
+  },
+  "c16a4df20c0857107c255dcc12cf8298d21038a1f35736f06118bff374cc18fa": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 6, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4682,
+    "prompt_tokens": 168,
+    "completion_tokens": 23,
+    "cost_usd": 6.491000366210937e-05,
+    "neurons": 5.900909423828125
+  },
+  "2763122c817e44f9cd6203b880a7d8d484e0fb800d0a534b18b901260f665474": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 6, \"subtotal\": 11700, \"discount_amount\": 0, \"delivery_fee\": 1500, \"total\": 13200, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0696,
+    "prompt_tokens": 129,
+    "completion_tokens": 45,
+    "cost_usd": 7.308000373840332e-05,
+    "neurons": 6.643636703491211
+  },
+  "d7bf0988f77152157cc31f3dbeaec1fcd89bb93951a83d08d4c83ab6bec2daf5": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5307,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "31430319e3078eabf439df15edc128aa9f1c3fab583d63acdd64bf46bb092047": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 13200, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6489,
+    "prompt_tokens": 279,
+    "completion_tokens": 24,
+    "cost_usd": 9.573000049591064e-05,
+    "neurons": 8.702727317810059
+  },
+  "e8afe4774a03e5c145be2f6dfe26742a21e07c6f693653035b3423f21afc7472": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 4, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5855,
+    "prompt_tokens": 159,
+    "completion_tokens": 22,
+    "cost_usd": 6.163000154495239e-05,
+    "neurons": 5.60272741317749
+  },
+  "7a8ba7c1a4b683ff02545aa749be5b16d36fe7b8fa88bfd5f5e5e0faf69f39ce": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 4, \"subtotal\": 18400, \"discount_amount\": 0, \"delivery_fee\": 1400, \"total\": 19800, \"confidence\": 1.0}",
+    "elapsed_sec": 2.5987,
+    "prompt_tokens": 130,
+    "completion_tokens": 45,
+    "cost_usd": 7.335000085830688e-05,
+    "neurons": 6.668181896209717
+  },
+  "840fc5c0ea6e2a7f8491cf18fe47d4836c479920ea517591a872550edaf19e48": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0097,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "71a5309a3b491d4a36c65c1dd387030c0c2a2dad8db58346b1f9f2bff11aafb1": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 19800, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7436,
+    "prompt_tokens": 278,
+    "completion_tokens": 27,
+    "cost_usd": 9.800999832153319e-05,
+    "neurons": 8.90999984741211
+  },
+  "7a1a0524ded6faf7a29460da8fe6aec2ea6ccdda95c18a295b352564d8c71b27": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0167,
+    "prompt_tokens": 159,
+    "completion_tokens": 22,
+    "cost_usd": 6.163000154495239e-05,
+    "neurons": 5.60272741317749
+  },
+  "d5accf511a3e8d70dc3d578a6abe5b57046cf692a44b6b54dc363fe5379fd020": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 3, \"subtotal\": 10350, \"discount_amount\": 1035, \"delivery_fee\": 1200, \"total\": 11515, \"confidence\": 1.0}",
+    "elapsed_sec": 2.4219,
+    "prompt_tokens": 130,
+    "completion_tokens": 46,
+    "cost_usd": 7.420000267028809e-05,
+    "neurons": 6.745454788208008
+  },
+  "f777297f07a651f0966f807176656fd5d6114c7d6f95aef55fe87837632531ca": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9424,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "031e2c2b84a06f39da978f5300f668aa10b252a2ad6156243c70a57dca2c088c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 11515, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6719,
+    "prompt_tokens": 279,
+    "completion_tokens": 27,
+    "cost_usd": 9.82800006866455e-05,
+    "neurons": 8.934545516967773
+  },
+  "69a1abb7f48d579c316734264dbb8e773e284479c4a00096c40ad687de33bb35": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 7, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6091,
+    "prompt_tokens": 170,
+    "completion_tokens": 23,
+    "cost_usd": 6.545000314712524e-05,
+    "neurons": 5.950000286102295
+  },
+  "89195f8f6fdecedf37a28266741791f66e2d9fe3e56f23b599429da00925d305": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 7, \"subtotal\": 16100, \"discount_amount\": 1610, \"delivery_fee\": 1800, \"total\": 18290, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9735,
+    "prompt_tokens": 129,
+    "completion_tokens": 46,
+    "cost_usd": 7.393000030517577e-05,
+    "neurons": 6.720909118652344
+  },
+  "b9e578a79daa98dde6be2cd6ac3ad59715c42dfb57917f175cc769521457fe28": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 2.079,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "e57dc1c7416b3495a20c0c889811944721d3052e02688455167f0fb29ec74f74": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 18290, \"confidence\": 1.0}",
+    "elapsed_sec": 1.49,
+    "prompt_tokens": 280,
+    "completion_tokens": 24,
+    "cost_usd": 9.600000286102296e-05,
+    "neurons": 8.727272987365723
+  },
+  "bca5aca046c91dc829357676dc571d4b6e8fe6b05ff4997f4885ffac568f66de": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 8, \"confidence\": 0.9}",
+    "elapsed_sec": 2.3114,
+    "prompt_tokens": 159,
+    "completion_tokens": 22,
+    "cost_usd": 6.163000154495239e-05,
+    "neurons": 5.60272741317749
+  },
+  "3d0eeef794ba237dbdce6d0ec33c22f6fa88d093a80634068a0f7dd3c3188052": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 8, \"subtotal\": 14800, \"discount_amount\": 740, \"delivery_fee\": 1600, \"total\": 15860, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9894,
+    "prompt_tokens": 129,
+    "completion_tokens": 45,
+    "cost_usd": 7.308000373840332e-05,
+    "neurons": 6.643636703491211
+  },
+  "5b7432dc07ce814c33b37f7d38ade88f99f1be342ec46f87cff76054e5eb8c92": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 2.161,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "646f5361ce4d0faa2a7686129d7372dca03cb36d5e06df209553c98221808d30": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 15860, \"confidence\": 0.9}",
+    "elapsed_sec": 2.4398,
+    "prompt_tokens": 278,
+    "completion_tokens": 24,
+    "cost_usd": 9.545999813079833e-05,
+    "neurons": 8.678181648254395
+  },
+  "72a038b98a5634ed900fb24a8c30502fb85b50c962e68a900e388c9575da97d5": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 12, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7905,
+    "prompt_tokens": 159,
+    "completion_tokens": 22,
+    "cost_usd": 6.163000154495239e-05,
+    "neurons": 5.60272741317749
+  },
+  "d40173664acb39f0f2a7edeeefd1912f05411306f9415c70f1cdf0582e8a2395": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 12, \"subtotal\": 57600, \"discount_amount\": 0, \"delivery_fee\": 2000, \"total\": 59600, \"confidence\": 1.0}",
+    "elapsed_sec": 2.5885,
+    "prompt_tokens": 129,
+    "completion_tokens": 45,
+    "cost_usd": 7.308000373840332e-05,
+    "neurons": 6.643636703491211
+  },
+  "b0cb75638db6e596aaa3cd8694d6d683de8dcc03d20b3f2a2301882d41f136ff": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6792,
+    "prompt_tokens": 167,
+    "completion_tokens": 21,
+    "cost_usd": 6.29400029182434e-05,
+    "neurons": 5.721818447113037
+  },
+  "f45e1b055cb3a6f05ff038de18893561cf399f16d518349a7ce1cb93db0ffcf7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 59600, \"confidence\": 1.0}",
+    "elapsed_sec": 1.358,
+    "prompt_tokens": 278,
+    "completion_tokens": 24,
+    "cost_usd": 9.545999813079833e-05,
+    "neurons": 8.678181648254395
+  },
+  "12383ae5ddf5ba40984a875f2164da68679fe9193e6626bdd137763303437c57": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"cancel_refund\", \"qty\": 1, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5481,
+    "prompt_tokens": 165,
+    "completion_tokens": 23,
+    "cost_usd": 6.41000018119812e-05,
+    "neurons": 5.827272891998291
+  },
+  "c92918bd3a1ad7f5e3b64876a1c48460bd949ba40b04f8a0eea6c1d8b72f1967": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 1, \"subtotal\": 1400.0, \"discount_amount\": 0.0, \"delivery_fee\": 1000.0, \"total\": 2400.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.5668,
+    "prompt_tokens": 129,
+    "completion_tokens": 53,
+    "cost_usd": 7.988000249862671e-05,
+    "neurons": 7.2618184089660645
+  },
+  "b7f3eb246611ed4c7a2a6c066321486b12ff710f1aa3d7ac137fe41263019a16": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9192,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "32a7673ede36b5889cebae6dca242f46fbe60ef59ef5bbaba8b12274fa59164d": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"cancel_refund\", \"amount\": 0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9947,
+    "prompt_tokens": 287,
+    "completion_tokens": 24,
+    "cost_usd": 9.788999843597411e-05,
+    "neurons": 8.899090766906738
+  },
+  "d75a34f27b8f296b803513fb477a164d078b25e6f4c9baf6799020eb1026f841": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 5, \"confidence\": 1.0}",
+    "elapsed_sec": 3.2416,
+    "prompt_tokens": 159,
+    "completion_tokens": 22,
+    "cost_usd": 6.163000154495239e-05,
+    "neurons": 5.60272741317749
+  },
+  "83a8b0be8a24062c63be0c581c58bdd94d5f2c1a0cbdd5821fa37973fbf1e6ec": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 5, \"subtotal\": 19500, \"discount_amount\": 1950, \"delivery_fee\": 1500, \"total\": 18050, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0336,
+    "prompt_tokens": 131,
+    "completion_tokens": 46,
+    "cost_usd": 7.446999979019164e-05,
+    "neurons": 6.769999980926514
+  },
+  "cf6c24585bdda108f7d35420e1bee13f90dbc9f1fbfc94f3ac702efacc39ef91": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6055,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "2272f3ece151c516376c445bff0bb81c091231f97d6461d0b07d41d127a6b7b7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 18050, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5684,
+    "prompt_tokens": 279,
+    "completion_tokens": 24,
+    "cost_usd": 9.573000049591064e-05,
+    "neurons": 8.702727317810059
+  },
+  "79ef6f2b03ab62eec9d266032e27297fe111227b8bd52925774c42a47e663846": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 6, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5007,
+    "prompt_tokens": 169,
+    "completion_tokens": 23,
+    "cost_usd": 6.518000078201293e-05,
+    "neurons": 5.925454616546631
+  },
+  "06c920b100ad9432a1db9ed9409070c41ca710c1120e0b9406d3d687f55a68ed": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 6, \"subtotal\": 21900.0, \"discount_amount\": 1095.0, \"delivery_fee\": 2000.0, \"total\": 22805.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.4975,
+    "prompt_tokens": 129,
+    "completion_tokens": 54,
+    "cost_usd": 8.072999906539917e-05,
+    "neurons": 7.339090824127197
+  },
+  "7d5728869c76a307b8ceced2b796c0c6d2ef81261f40be777ae7af799644271c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 2.1226,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "e18fc1e6d925dad9e371db34693efbe1b49f0c964d42ee2105ef53ab436ce0f4": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 22805.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7473,
+    "prompt_tokens": 288,
+    "completion_tokens": 26,
+    "cost_usd": 9.986000442504882e-05,
+    "neurons": 9.078182220458984
+  },
+  "7fdab5e5c4539227fe60f3f5c13d2679d99d1b86ceb972219fd2e8b4b89bd731": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7205,
+    "prompt_tokens": 157,
+    "completion_tokens": 22,
+    "cost_usd": 6.109000205993652e-05,
+    "neurons": 5.55363655090332
+  },
+  "8b3ea14f62d5761887d0551ba5da9e1333be3a561caa92fbeae069bc636a08d4": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 3, \"subtotal\": 14250, \"discount_amount\": 0, \"delivery_fee\": 1500, \"total\": 15750, \"confidence\": 1.0}",
+    "elapsed_sec": 1.8559,
+    "prompt_tokens": 129,
+    "completion_tokens": 45,
+    "cost_usd": 7.308000373840332e-05,
+    "neurons": 6.643636703491211
+  },
+  "000977213051d46ff19fd31f64e974e0fdb444add50c8bac0d3326427a516b9b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.8783,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "ff8f0ea9ab5ca7f3d668bfc22215464a3580e1e616900aeb50db513051411426": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 15750, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9202,
+    "prompt_tokens": 278,
+    "completion_tokens": 24,
+    "cost_usd": 9.545999813079833e-05,
+    "neurons": 8.678181648254395
+  },
+  "b6070622a16a32b131edad70fdd4c936e23f980819df3c8f812a12c6d60f2be9": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 10, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5459,
+    "prompt_tokens": 158,
+    "completion_tokens": 22,
+    "cost_usd": 6.136000442504882e-05,
+    "neurons": 5.578182220458984
+  },
+  "5de8b14be905cd2f85997fb5ee3b44347f11a699f756b8303cf01410c013f317": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 10, \"subtotal\": 62500, \"discount_amount\": 3125, \"delivery_fee\": 1800, \"total\": 63175, \"confidence\": 1.0}",
+    "elapsed_sec": 2.21,
+    "prompt_tokens": 129,
+    "completion_tokens": 46,
+    "cost_usd": 7.393000030517577e-05,
+    "neurons": 6.720909118652344
+  },
+  "12864446d7251a00c011aa8203847289db075d278b0dde24e33ae52649016843": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6987,
+    "prompt_tokens": 168,
+    "completion_tokens": 21,
+    "cost_usd": 6.32100052833557e-05,
+    "neurons": 5.746364116668701
+  },
+  "658205202931944890e2d26bc33cc714761a7004f1cf391b2a303a4cbaffb4fa": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 63175, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6704,
+    "prompt_tokens": 279,
+    "completion_tokens": 24,
+    "cost_usd": 9.573000049591064e-05,
+    "neurons": 8.702727317810059
+  },
+  "012ead143274d6fe9e523796d9b7e359926c69c8dea1d084ed85f90d13a659ef": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 9, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0854,
+    "prompt_tokens": 169,
+    "completion_tokens": 23,
+    "cost_usd": 6.518000078201293e-05,
+    "neurons": 5.925454616546631
+  },
+  "481b36f8dea6522011dfb3fcb2aab0fc71a7729ed865d3021100d571ee4d5602": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 9, \"subtotal\": 13050.0, \"discount_amount\": 1305.0, \"delivery_fee\": 1150.0, \"total\": 12895.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.3822,
+    "prompt_tokens": 130,
+    "completion_tokens": 54,
+    "cost_usd": 8.099999618530273e-05,
+    "neurons": 7.363636016845703
+  },
+  "34df1082a3fc60375feefbb72d30b1b99cf34558b426a8c3f09acec4760d1fe3": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3968,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "f62f02e98e99172c1877cb0a452ca9298f11514a246db59e720312714de2f10a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 12895.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5318,
+    "prompt_tokens": 288,
+    "completion_tokens": 26,
+    "cost_usd": 9.986000442504882e-05,
+    "neurons": 9.078182220458984
+  },
+  "6ffab0817faeea7ed48f06dd651718494b4c9b92bc384fcfbcab45e1d8404a86": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 4, \"confidence\": 1.0}",
+    "elapsed_sec": 2.1215,
+    "prompt_tokens": 159,
+    "completion_tokens": 22,
+    "cost_usd": 6.163000154495239e-05,
+    "neurons": 5.60272741317749
+  },
+  "3f581a0e8c52500e566c94eb9ec10ad95318d44f4c5304abd1d76bd614c9e7bb": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 4, \"subtotal\": 20600, \"discount_amount\": 2060, \"delivery_fee\": 1200, \"total\": 21740, \"confidence\": 1.0}",
+    "elapsed_sec": 2.863,
+    "prompt_tokens": 129,
+    "completion_tokens": 46,
+    "cost_usd": 7.393000030517577e-05,
+    "neurons": 6.720909118652344
+  },
+  "a59a4772368190282ba0ebade82b6cd60ac50b50978c75f5760b8cc7d37dcdf0": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7375,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "3ea5d6d99eba01ce1eef15b0b75e5a126062b0290626d80b09e54515329c7c87": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 21740, \"confidence\": 1.0}",
+    "elapsed_sec": 2.1319,
+    "prompt_tokens": 279,
+    "completion_tokens": 24,
+    "cost_usd": 9.573000049591064e-05,
+    "neurons": 8.702727317810059
+  },
+  "cc8a1171e8f24de2c72e44cb3e221c1396084dd9e5820a8a145be9e04c15e610": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 7, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4279,
+    "prompt_tokens": 157,
+    "completion_tokens": 22,
+    "cost_usd": 6.109000205993652e-05,
+    "neurons": 5.55363655090332
+  },
+  "713372a9b179667ccf43764ea41f8b4317450e7e268ec8756805a35751fb845e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 7, \"subtotal\": 15050, \"discount_amount\": 1505, \"delivery_fee\": 1350, \"total\": 16895, \"confidence\": 1.0}",
+    "elapsed_sec": 2.1409,
+    "prompt_tokens": 129,
+    "completion_tokens": 46,
+    "cost_usd": 7.393000030517577e-05,
+    "neurons": 6.720909118652344
+  },
+  "d8e328ae564d370740807c1a97241cfd1e7886a5f7fd8c99b10a5e024d6e43a0": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0915,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "a11e10ab0520aeb1715d3c06fd075d70013ac9fd380803a3a26d9d3e338c72ee": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 16895, \"confidence\": 1.0}",
+    "elapsed_sec": 2.1823,
+    "prompt_tokens": 279,
+    "completion_tokens": 27,
+    "cost_usd": 9.82800006866455e-05,
+    "neurons": 8.934545516967773
+  },
+  "b063475a91983d6c6d1a3f658ee648cd89544cc74c337b6bde5a669be1dd05c2": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 1.0}",
+    "elapsed_sec": 2.7184,
+    "prompt_tokens": 160,
+    "completion_tokens": 22,
+    "cost_usd": 6.189999866485596e-05,
+    "neurons": 5.627272605895996
+  },
+  "f543b1a5c9de141a0a4429e365cf55ff86960ed3e022cef5ea5fe1d2d66412ce": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"qty\": 3, \"subtotal\": 9450, \"discount_amount\": 0, \"delivery_fee\": 1650, \"total\": 11100, \"confidence\": 1.0}",
+    "elapsed_sec": 2.2279,
+    "prompt_tokens": 130,
+    "completion_tokens": 45,
+    "cost_usd": 7.335000085830688e-05,
+    "neurons": 6.668181896209717
+  },
+  "1fbf74b1ede2a6b166921a9b4f7f59a8478a3b3f418ff55eb0938ffbf52e0478": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 3.3407,
+    "prompt_tokens": 158,
+    "completion_tokens": 21,
+    "cost_usd": 6.051000261306763e-05,
+    "neurons": 5.500909328460693
+  },
+  "de808df899deac01e50ae41bf6a8dcbb4d371120f748ee1283529a9ebd164f5e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-4-scout-17b-16e-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 11100, \"confidence\": 1.0}",
+    "elapsed_sec": 2.271,
+    "prompt_tokens": 278,
+    "completion_tokens": 24,
+    "cost_usd": 9.545999813079833e-05,
+    "neurons": 8.678181648254395
+  },
+  "cd7c1d45b4fcc5db3c6d034ac8660a5f45b8e44ee82bcbcbb5d84b3d29dc7a83": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 0.9}",
+    "elapsed_sec": 1.8351,
+    "prompt_tokens": 187,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010441827964782715,
+    "neurons": 9.492570877075195
+  },
+  "3d440a68e873f1bbceee2d4d3e01b5a4733dc92f03571f7ffe198dbbc339a155": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 3, \"subtotal\": 12600, \"discount_amount\": 1260, \"delivery_fee\": 1500, \"total\": 10840, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0442,
+    "prompt_tokens": 150,
+    "completion_tokens": 45,
+    "cost_usd": 0.0001453802967071533,
+    "neurons": 13.216390609741211
+  },
+  "69206e29b9fce2ae9b2db2f22f1bb48c02ea92195ea48f5a4d056c736e617204": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5488,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "c03f2d96a250967eab86e370435efd4cd37a7ef3625634e38515f5ce19a6c308": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 10840, \"confidence\": 0.9}",
+    "elapsed_sec": 1.7013,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014060519504547117,
+    "neurons": 12.7822904586792
+  },
+  "76279f9f440c89cb2b4ef354716c133cd896d20d92f3e8505083f89e03ee0ec0": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 4, \"confidence\": 0.9}",
+    "elapsed_sec": 1.4833,
+    "prompt_tokens": 188,
+    "completion_tokens": 23,
+    "cost_usd": 0.00010696449279785156,
+    "neurons": 9.724044799804688
+  },
+  "7603558ba4072feb10eb2cbcc576c58e878fe7d82305920567a270bc6b1f3728": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 4, \"subtotal\": 15200, \"discount_amount\": 760, \"delivery_fee\": 1200, \"total\": 13640, \"confidence\": 1.0}",
+    "elapsed_sec": 2.328,
+    "prompt_tokens": 147,
+    "completion_tokens": 44,
+    "cost_usd": 0.00014224739646911619,
+    "neurons": 12.931581497192383
+  },
+  "fef8cd7c203c55762dfa38c51c489dd1a3a91dad943150ff5c14bfbae976254b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3642,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "a478a25fd66d3b7dd97d19c8d60999d63381cf68d818bfa88ce7c3e262035997": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 13640, \"confidence\": 0.9}",
+    "elapsed_sec": 1.7175,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014060519504547117,
+    "neurons": 12.7822904586792
+  },
+  "b49bdf0b504b8d9a61870617f034762dd4b88b4a87b711c4abb08a68cca55c10": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 15, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5143,
+    "prompt_tokens": 179,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010207153129577635,
+    "neurons": 9.279230117797852
+  },
+  "6afa4af0f42b7510038ff4115d39a7e5f0b10c7805b51f9093fb50f4462ba532": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 15, \"subtotal\": 67500.0, \"discount_amount\": 0.0, \"delivery_fee\": 2000, \"total\": 69500.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0763,
+    "prompt_tokens": 147,
+    "completion_tokens": 50,
+    "cost_usd": 0.00015576455116271973,
+    "neurons": 14.16041374206543
+  },
+  "1c188d7e5c145101e5a055cdb20dddd1fee3ce8b5cf4a2cf908970b29398c9a0": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 2.5899,
+    "prompt_tokens": 187,
+    "completion_tokens": 20,
+    "cost_usd": 9.991256141662599e-05,
+    "neurons": 9.08296012878418
+  },
+  "bdbde318d714c48a658b9b661fa8f793aa2ba59669bb4f4d7c41818a4cc3a122": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 69500.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7451,
+    "prompt_tokens": 300,
+    "completion_tokens": 27,
+    "cost_usd": 0.0001488304901123047,
+    "neurons": 13.530044555664062
+  },
+  "f6b1912946eea6a504270f9412e2e2222e567b57d5902ffbed8c528b5bf6d263": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"cancel_refund\", \"qty\": 1, \"confidence\": 0.9}",
+    "elapsed_sec": 1.8376,
+    "prompt_tokens": 186,
+    "completion_tokens": 23,
+    "cost_usd": 0.00010637780570983887,
+    "neurons": 9.670709609985352
+  },
+  "57bf4ba82ff98c9b90dd098d09a8e8a6510986c7ec106c0161796e8e91f18c3b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 1, \"subtotal\": 2500.0, \"discount_amount\": 0.0, \"delivery_fee\": 1000.0, \"total\": 3500.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0234,
+    "prompt_tokens": 148,
+    "completion_tokens": 52,
+    "cost_usd": 0.00016056362342834472,
+    "neurons": 14.59669303894043
+  },
+  "3546f9fa999766e830a3778d40ae845d8781fe1fe80119ef159c3fc03400e677": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9391,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "1879414c6a68db4a6ee77035f973652a21819d5010f291f7556e942ccaeb7b72": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"cancel_refund\", \"amount\": 0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.645,
+    "prompt_tokens": 303,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014295195388793944,
+    "neurons": 12.99563217163086
+  },
+  "5075299a6dc60d7337b28c56396b95377b745ceeb703d6ae4de98414a60e5450": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 5, \"confidence\": 0.9}",
+    "elapsed_sec": 1.9353,
+    "prompt_tokens": 184,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010353825950622557,
+    "neurons": 9.412569046020508
+  },
+  "6c7d734d5f18b92255faa608890a24b1e1c2a47d405419344f89b85753493066": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 5, \"subtotal\": 26000.0, \"discount_amount\": 2600.0, \"delivery_fee\": 2000, \"total\": 22400.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.0129,
+    "prompt_tokens": 147,
+    "completion_tokens": 51,
+    "cost_usd": 0.00015801741027832028,
+    "neurons": 14.365219116210938
+  },
+  "37b912bf323c0575b2693a2212fba4c6612c2521766f8ae76043b1b9ed7842f3": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4354,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "cec6f10922b1b4d2ba11a549a0ec93978490f123f27d2683c2adb0f4c3614458": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 22400.0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.8757,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 0.0001468709850311279,
+    "neurons": 13.351907730102539
+  },
+  "9133644a03a87746cb96129ddc769dd0f04d4c31ec9d84a5f080706ad3843170": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 6, \"confidence\": 1.0}",
+    "elapsed_sec": 2.2199,
+    "prompt_tokens": 188,
+    "completion_tokens": 23,
+    "cost_usd": 0.00010696449279785156,
+    "neurons": 9.724044799804688
+  },
+  "a0b8da236f9e720c99776d823ab4c0b769b321f684d6455ca5391cbd075e93a7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 6, \"subtotal\": 11700.0, \"discount_amount\": 0.0, \"delivery_fee\": 1500, \"total\": 13200.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.9663,
+    "prompt_tokens": 147,
+    "completion_tokens": 50,
+    "cost_usd": 0.00015576455116271973,
+    "neurons": 14.16041374206543
+  },
+  "c4d035f60fac25063d89935d3d69280da53b120c96655d310c6e934edfb47fd1": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3899,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "e122e53bbbb14b9be292b6440082065c9be1974a0044a6713d5b17c747bed016": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 13200.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7614,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 0.0001468709850311279,
+    "neurons": 13.351907730102539
+  },
+  "2728758c865a64fd66c30272c354115a1a6db9e959604d19db36ecf263f23e95": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 4, \"confidence\": 0.9}",
+    "elapsed_sec": 1.4301,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010236487483978271,
+    "neurons": 9.30589771270752
+  },
+  "d5a1c3ce0bfaa2af463e971261fabc7ca621fbcf408bd21014b3727995d2513e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 4, \"subtotal\": 18400, \"discount_amount\": 0, \"delivery_fee\": 1400, \"total\": 19800, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6743,
+    "prompt_tokens": 148,
+    "completion_tokens": 44,
+    "cost_usd": 0.00014254075050354,
+    "neurons": 12.958250045776367
+  },
+  "ce257ea7f2bd111f6929f8ba13f77a598203d4c75af4664ba85dc893bfc40321": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7038,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "7d8370b179ba6eedb21a620198cacbacc577cf447d61eba835cfd2623eaffe94": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 19800, \"confidence\": 0.95}",
+    "elapsed_sec": 1.7408,
+    "prompt_tokens": 294,
+    "completion_tokens": 25,
+    "cost_usd": 0.00014256471061706543,
+    "neurons": 12.960428237915039
+  },
+  "3a6313359246f16e06f0bd427fa6c728202f1db1950a58780c49a292bc63dc37": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 0.9}",
+    "elapsed_sec": 1.5903,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010236487483978271,
+    "neurons": 9.30589771270752
+  },
+  "c1319c09aa1a132db3b01951ebf8169418fae1d645e9e2d81532f73aa873731e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 3, \"subtotal\": 10350.0, \"discount_amount\": 1035.0, \"delivery_fee\": 1200, \"total\": 9515.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6303,
+    "prompt_tokens": 148,
+    "completion_tokens": 51,
+    "cost_usd": 0.00015831076431274414,
+    "neurons": 14.391887664794922
+  },
+  "6a2296ab59554b171016edf9ae43824e1067bd0f17fda4e36a1cf03a0c3b1b8c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6556,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "2f5c04d69cc94a37c265114fc4e957c325617c840d6fd882a2b88562a1db17d7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 9515.0, \"confidence\": 0.95}",
+    "elapsed_sec": 1.5513,
+    "prompt_tokens": 301,
+    "completion_tokens": 27,
+    "cost_usd": 0.0001491238441467285,
+    "neurons": 13.556713104248047
+  },
+  "197177e7a3c1c47328ddeecb216ee64b806b54e22c7c79a3ae3db54f7c9c2d70": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 7, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4898,
+    "prompt_tokens": 192,
+    "completion_tokens": 23,
+    "cost_usd": 0.00010813786697387695,
+    "neurons": 9.83071517944336
+  },
+  "16d9a533288bd76b17a6c4a75552503e94309e6b231ec88fe059aab18b14ba78": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 7, \"subtotal\": 16100.0, \"discount_amount\": 1610.0, \"delivery_fee\": 1800, \"total\": 15290.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5857,
+    "prompt_tokens": 148,
+    "completion_tokens": 51,
+    "cost_usd": 0.00015831076431274414,
+    "neurons": 14.391887664794922
+  },
+  "1e57f8823134f76ce05e9b9945e5616802bd911e562a3aa4dbe5f694dd5147ab": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 2.5634,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "23e4310607f3cb68e4a5ddb5df7cecc63719694c5df150755719dc0071747504": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 15290.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6664,
+    "prompt_tokens": 302,
+    "completion_tokens": 26,
+    "cost_usd": 0.00014716432857513425,
+    "neurons": 13.378575325012207
+  },
+  "e95d9a9cf39996c60c85120258dc1009b95e5f72087fc5cb8a32879ed3c8f559": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 8, \"confidence\": 0.9}",
+    "elapsed_sec": 1.4276,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010236487483978271,
+    "neurons": 9.30589771270752
+  },
+  "0da8f7e752d16861855cdfa5578eab6bf34be7a03e37ac92d6f6d613354440cf": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 8, \"subtotal\": 14800.0, \"discount_amount\": 740.0, \"delivery_fee\": 1600, \"total\": 13660.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.2774,
+    "prompt_tokens": 147,
+    "completion_tokens": 50,
+    "cost_usd": 0.00015576455116271973,
+    "neurons": 14.16041374206543
+  },
+  "0131f97f2ddf86ed4c428df4db539a80802639e386e5078321b25bfec6572fa9": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7482,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "344baa237dda8349339788d1feaf9f3d60f04ed6ae26f1c371cfc0ab23e484d7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 13660.0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.3872,
+    "prompt_tokens": 300,
+    "completion_tokens": 26,
+    "cost_usd": 0.00014657763099670408,
+    "neurons": 13.325239181518555
+  },
+  "af22dd6ad7cf3df4b1034802eaf567eb983dbb7b6b762bc89fa0024fbb8e7dd2": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 12, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2556,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010236487483978271,
+    "neurons": 9.30589771270752
+  },
+  "c4e32db08be0640139d4c25eb14e0cff7a3c7d3937b516379794f10a436dd843": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 12, \"subtotal\": 57600, \"discount_amount\": 0, \"delivery_fee\": 2000, \"total\": 59600, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6151,
+    "prompt_tokens": 147,
+    "completion_tokens": 44,
+    "cost_usd": 0.00014224739646911619,
+    "neurons": 12.931581497192383
+  },
+  "c2e2e2c84844281e880ecd35d7172c8ea5ae30745048593c6b2b570dfc9f5d97": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5484,
+    "prompt_tokens": 183,
+    "completion_tokens": 20,
+    "cost_usd": 9.873918724060058e-05,
+    "neurons": 8.976289749145508
+  },
+  "d9d138b14f0f47a636d3c0ff918d60fdc9ae6f0bb98fb4a9f54b9c95b2f83a99": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 59600, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6136,
+    "prompt_tokens": 294,
+    "completion_tokens": 25,
+    "cost_usd": 0.00014256471061706543,
+    "neurons": 12.960428237915039
+  },
+  "e7b5726712efeae04f01374cc2d9d62bad34827b0892c7a2a27c7f063e0beaec": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"cancel_refund\", \"qty\": 1, \"confidence\": 0.9}",
+    "elapsed_sec": 1.8286,
+    "prompt_tokens": 186,
+    "completion_tokens": 23,
+    "cost_usd": 0.00010637780570983887,
+    "neurons": 9.670709609985352
+  },
+  "2becef12301f1f4b22ee1b762c1b1e5e84d3c571799ab97883fe4047c119f64b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 1, \"subtotal\": 1400.0, \"discount_amount\": 0.0, \"delivery_fee\": 1000, \"total\": 2400.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7513,
+    "prompt_tokens": 147,
+    "completion_tokens": 50,
+    "cost_usd": 0.00015576455116271973,
+    "neurons": 14.16041374206543
+  },
+  "e20f4bfe5da422f18e697dc33ed58ea54e7a6c2a337fa936b9ed6cb766284a52": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 2.4139,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "1e19b940d6df4fcd798219465bec0903832a34baeefaf9550e29954485c17668": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"cancel_refund\", \"amount\": 0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.4617,
+    "prompt_tokens": 301,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014236526679992675,
+    "neurons": 12.942296981811523
+  },
+  "529ae73c009ce686c9b9f0f10502f26c7a9122aba241632d54355e4e1ecef857": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 5, \"confidence\": 0.9}",
+    "elapsed_sec": 1.4043,
+    "prompt_tokens": 181,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010265821838378906,
+    "neurons": 9.332565307617188
+  },
+  "814641deb1e9971e0b708f79b82596e8f26028a15ee3e400a91c6e12d14485fb": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 5, \"subtotal\": 19500.0, \"discount_amount\": 1950.0, \"delivery_fee\": 1500, \"total\": 18050.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.8536,
+    "prompt_tokens": 149,
+    "completion_tokens": 51,
+    "cost_usd": 0.00015860410785675048,
+    "neurons": 14.41855525970459
+  },
+  "511ce8bc061f53ec0ac69584a2fe76eced47e9d48c3bf2a7633da98c0c1c78aa": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3336,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "72fb1ac30f2c70352a596008cbde599d4af7e5849fd5b4531c751f6388e8f963": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 18050.0, \"confidence\": 0.95}",
+    "elapsed_sec": 2.6813,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 0.0001468709850311279,
+    "neurons": 13.351907730102539
+  },
+  "8e11e6f3112fb8f34e6576991464c2afaeceda1cd4ca1a464a644afedabc52a3": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 6, \"confidence\": 0.9}",
+    "elapsed_sec": 1.7263,
+    "prompt_tokens": 191,
+    "completion_tokens": 23,
+    "cost_usd": 0.0001078445234298706,
+    "neurons": 9.804047584533691
+  },
+  "5d0bebf402a21eec635f1857c7642871647bdadcd0e6467349bcc3013dd132d4": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 6, \"subtotal\": 21900, \"discount_amount\": 1095, \"delivery_fee\": 2000, \"total\": 20805, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5214,
+    "prompt_tokens": 147,
+    "completion_tokens": 45,
+    "cost_usd": 0.0001445002555847168,
+    "neurons": 13.13638687133789
+  },
+  "f4a5fc77dc12b15be7924d3e1a59614fd99a9c1eb4b2a7d7d85803f7ce88f0b2": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3413,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "1244e73075e1424a22ea5ec41606b902bba01b11fc59b119fbaa388854b5bd07": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 20805, \"confidence\": 0.9}",
+    "elapsed_sec": 1.6853,
+    "prompt_tokens": 296,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014089853858947752,
+    "neurons": 12.808958053588867
+  },
+  "ffa7fa40c7a904628159fb70f0fbafea640b35cf9fe3dc1846cff3256efb549b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 0.9}",
+    "elapsed_sec": 1.366,
+    "prompt_tokens": 179,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010207153129577635,
+    "neurons": 9.279230117797852
+  },
+  "f55950dd46ba67ff9efdce1ca0fc074524634c8dcba5dff7a33ce7e66f9106dc": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 3, \"subtotal\": 14250.0, \"discount_amount\": 0.0, \"delivery_fee\": 1500, \"total\": 15750.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6345,
+    "prompt_tokens": 147,
+    "completion_tokens": 50,
+    "cost_usd": 0.00015576455116271973,
+    "neurons": 14.16041374206543
+  },
+  "52e5eff41d7d37c9755e745cd8276a0ae44242a7635adad958713ac2501a5a9e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4575,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "e252d19404e8ec717cee19b0e11f260a7e823f146ff2f0ea9f67778d32889e6a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 0, \"confidence\": 0.0}",
+    "elapsed_sec": 2.1254,
+    "prompt_tokens": 214,
+    "completion_tokens": 24,
+    "cost_usd": 0.00011684430503845213,
+    "neurons": 10.622209548950195
+  },
+  "61fbf2156337056bb7408cec8d7b50801c94d62598cd210abd25043e901cd7bc": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 4, \"confidence\": 0.9}",
+    "elapsed_sec": 1.7153,
+    "prompt_tokens": 181,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010265821838378906,
+    "neurons": 9.332565307617188
+  },
+  "782a5e22ebb1757b0e3d1ed260c659dc2f62eaaeb57b0e7bcb6d9a45ddcb1aa1": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 4, \"subtotal\": 20600, \"discount_amount\": 2060, \"delivery_fee\": 1200, \"total\": 18740, \"confidence\": 1.0}",
+    "elapsed_sec": 1.7767,
+    "prompt_tokens": 147,
+    "completion_tokens": 45,
+    "cost_usd": 0.0001445002555847168,
+    "neurons": 13.13638687133789
+  },
+  "e6079787d951a3516819526535fc61c9b20bc99497d8ba778c670cd8aac1d53f": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6671,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "5a8295775e6393ea9423ba87a990675c3f186fd06f9a5dd3fb9fcc24216b3733": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 18740, \"confidence\": 0.95}",
+    "elapsed_sec": 1.797,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014060519504547117,
+    "neurons": 12.7822904586792
+  },
+  "c9a283475411f4b2fb7017c4de66b2910a5b75dfddc8231f3387bf76d9f52cb8": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 7, \"confidence\": 1.0}",
+    "elapsed_sec": 4.6148,
+    "prompt_tokens": 178,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010177818775177001,
+    "neurons": 9.252562522888184
+  },
+  "3d30e7c5a7379ac2406f3ca92ceabb59e85aaaed55219091f922e134f5162ddd": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 7, \"subtotal\": 15050.0, \"discount_amount\": 1505.0, \"delivery_fee\": 1350, \"total\": 13995.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.8852,
+    "prompt_tokens": 147,
+    "completion_tokens": 51,
+    "cost_usd": 0.00015801741027832028,
+    "neurons": 14.365219116210938
+  },
+  "012a05a7791e99134bbfda19f4962072cf4e70880fd1bfdbe91c678b46fcaa9b": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 1.709,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "9b60bb764a304e9308eb8e586a50008c3119518c1b99b2a0a2e695dd037209ee": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 13995.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.1307,
+    "prompt_tokens": 301,
+    "completion_tokens": 27,
+    "cost_usd": 0.0001491238441467285,
+    "neurons": 13.556713104248047
+  },
+  "fc08e908034d97119a3983aa10d547f1068a96fcfc4fdeb412e11ba28d5c5c5e": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 3, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3635,
+    "prompt_tokens": 182,
+    "completion_tokens": 22,
+    "cost_usd": 0.0001029515619277954,
+    "neurons": 9.359232902526855
+  },
+  "6f8d74da1fff61b1b18c95f112ce404c864b8c6979f63cbf6260dd18e7246798": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 3, \"subtotal\": 9450.0, \"discount_amount\": 0.0, \"delivery_fee\": 1650, \"total\": 11100.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.8205,
+    "prompt_tokens": 148,
+    "completion_tokens": 50,
+    "cost_usd": 0.00015605790519714356,
+    "neurons": 14.187082290649414
+  },
+  "089f934f7dd9e10d72eab1bcaca3c71f8326800a9466ed055c934cbdd9a5385f": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4893,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "82ff6382814190bd3f976b56feaa02ea42c8217b53ee70cb165bd78d0d174654": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 11100.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6856,
+    "prompt_tokens": 300,
+    "completion_tokens": 26,
+    "cost_usd": 0.00014657763099670408,
+    "neurons": 13.325239181518555
+  },
+  "ac3978c3b574ef541d12e7cb7ae3613d0aa348532af25b18c66865d681646e2d": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 10840.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1925,
+    "prompt_tokens": 295,
+    "completion_tokens": 26,
+    "cost_usd": 2.3722550153732298e-05,
+    "neurons": 2.156595468521118
+  },
+  "d3fd3a8bc2cc7d8df1a1532d20a197a8b3d00ead34f8521c4f4c5d234632c3c6": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 13640.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4678,
+    "prompt_tokens": 295,
+    "completion_tokens": 26,
+    "cost_usd": 2.3722550153732298e-05,
+    "neurons": 2.156595468521118
+  },
+  "0f287b91d4442a6a2ba4afd201c35bfcf9e1adbc92a33247e9e5cf68036f2ea1": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 69500.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.1666,
+    "prompt_tokens": 294,
+    "completion_tokens": 26,
+    "cost_usd": 2.3671679496765137e-05,
+    "neurons": 2.151970863342285
+  },
+  "c5db17d3e541faf6b1582a09a386c550d748be08cb1318bf46e63d4cee75f66c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 3500.0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.2156,
+    "prompt_tokens": 303,
+    "completion_tokens": 27,
+    "cost_usd": 2.4464736700057984e-05,
+    "neurons": 2.224066972732544
+  },
+  "c2e7717b42b85a9781f3ce00aee46f4d3a52ad5028b5bc9247d26e440b8b3a43": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 22400.0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.2474,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 2.402777409553528e-05,
+    "neurons": 2.184343099594116
+  },
+  "b595ddb9da7bddc408251766f3ad918f80109bcdc7ff357eb4ebacc5161f61fb": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 19800, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3481,
+    "prompt_tokens": 294,
+    "completion_tokens": 24,
+    "cost_usd": 2.3001236915588376e-05,
+    "neurons": 2.0910215377807617
+  },
+  "7a8a962dda8beb614f8cdc96547d595bedb4c82006dfed9d4492d852b92ad1f8": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 9515.0, \"confidence\": 0.95}",
+    "elapsed_sec": 1.2091,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 2.402777409553528e-05,
+    "neurons": 2.184343099594116
+  },
+  "9cbd04e488e8f4d24605d0b7301608710710cc76f523de51581d7d644f37e495": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 15290.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2386,
+    "prompt_tokens": 302,
+    "completion_tokens": 26,
+    "cost_usd": 2.407864475250244e-05,
+    "neurons": 2.188967704772949
+  },
+  "173a847a21aa055dbcbaaa04ed33be1ba89eb940beb62e4ae5ee489ea2ae2041": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 13660.0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.1793,
+    "prompt_tokens": 300,
+    "completion_tokens": 26,
+    "cost_usd": 2.3976903438568113e-05,
+    "neurons": 2.179718494415283
+  },
+  "1c925c4a4f0ff56e2bfdb7131d8c873fb697693babbd0face8ab54ff3ce1d5e5": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 59600, \"confidence\": 0.95}",
+    "elapsed_sec": 1.241,
+    "prompt_tokens": 294,
+    "completion_tokens": 24,
+    "cost_usd": 2.3001236915588376e-05,
+    "neurons": 2.0910215377807617
+  },
+  "d872f88f2045ea6e4d2bdba96638ce75b106a5ab548c5a08c79072b4a0be3707": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 2400.0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.2001,
+    "prompt_tokens": 303,
+    "completion_tokens": 27,
+    "cost_usd": 2.4464736700057984e-05,
+    "neurons": 2.224066972732544
+  },
+  "813779a12bac62198faab7c599c9d2db19349bc452bdcf2e85999aaec147ca5d": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 18050.0, \"confidence\": 0.9}",
+    "elapsed_sec": 1.1626,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 2.402777409553528e-05,
+    "neurons": 2.184343099594116
+  },
+  "87aec06f3572be243082bf29899d98df00a3eec1d752cd614aed7034270ed9eb": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 22805.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2412,
+    "prompt_tokens": 304,
+    "completion_tokens": 26,
+    "cost_usd": 2.4180383443832396e-05,
+    "neurons": 2.198216676712036
+  },
+  "b0307d3eaf3f59b9d23be51008be5efc24ec4ef629a3cd7f3f3a4d886512e1e7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 10, \"subtotal\": 62500.0, \"discount_amount\": 3125.0, \"delivery_fee\": 1800, \"total\": 61275.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.8798,
+    "prompt_tokens": 147,
+    "completion_tokens": 51,
+    "cost_usd": 0.00015801741027832028,
+    "neurons": 14.365219116210938
+  },
+  "c4dd84a6cef898311a34cec9b09cc6213e23f52376b7b6db1f03e259666762a6": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 61275.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.2607,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 2.402777409553528e-05,
+    "neurons": 2.184343099594116
+  },
+  "e489210a85cef49bf1102ceb07a77fcd9d42675d8cba7bdb98f780104d7d5454": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 12895.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3177,
+    "prompt_tokens": 304,
+    "completion_tokens": 26,
+    "cost_usd": 2.4180383443832396e-05,
+    "neurons": 2.198216676712036
+  },
+  "bc3e63b43034e0a98450d0c2b956917b8a5b10942c2be7025fc0689fb646ae25": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 18740, \"confidence\": 0.9}",
+    "elapsed_sec": 1.2961,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 2.305210494995117e-05,
+    "neurons": 2.0956459045410156
+  },
+  "632305d06ffbf5d6336c46b8d88e6e7647d80513365853b475d53c6419d783d6": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.2-3b-instruct",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 13995.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3865,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 2.402777409553528e-05,
+    "neurons": 2.184343099594116
+  },
+  "4771ec0c2ab2eafe64b16dbabbd83ffb541c35ffe84c4c52cf1c4f21ee6afb82": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 10840, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5407,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014060519504547117,
+    "neurons": 12.7822904586792
+  },
+  "f69c73103f555108243a11d9232ea60e4bbdf82a85399f5f6d82b5502017d286": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 13640, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5947,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014060519504547117,
+    "neurons": 12.7822904586792
+  },
+  "d951ef3e08385784b9d7e452855254657ef44eb3ab611b77293fc8adcebc4067": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 69500, \"confidence\": 1.0}",
+    "elapsed_sec": 2.3332,
+    "prompt_tokens": 294,
+    "completion_tokens": 25,
+    "cost_usd": 0.00014256471061706543,
+    "neurons": 12.960428237915039
+  },
+  "066672dfef6d8080c147bcdbe09715165ec4e068feb741f1b2d58244907bc0a6": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"cancel_refund\", \"amount\": 0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6516,
+    "prompt_tokens": 303,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014295195388793944,
+    "neurons": 12.99563217163086
+  },
+  "8038df6da6489affaa7cd9b6cb286798e4831590418ceeeb9fe9f2e6b0609b01": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 22400.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4734,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 0.0001468709850311279,
+    "neurons": 13.351907730102539
+  },
+  "5ff37f024fa3000c76493eeccd86c407531eff2a4ee7ac5979328bbe412faa04": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 13200, \"confidence\": 1.0}",
+    "elapsed_sec": 1.4865,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014060519504547117,
+    "neurons": 12.7822904586792
+  },
+  "d560090e27a940d7c12a515ddd2ea5ccad285300614a2477fb4f1cfa55b3abb7": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 19800, \"confidence\": 1.0}",
+    "elapsed_sec": 1.685,
+    "prompt_tokens": 294,
+    "completion_tokens": 25,
+    "cost_usd": 0.00014256471061706543,
+    "neurons": 12.960428237915039
+  },
+  "759e73802000e2a415f5ba8cc0b2c6c258377c46aa795b5da2f48104a0b482f8": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 9515.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6765,
+    "prompt_tokens": 301,
+    "completion_tokens": 27,
+    "cost_usd": 0.0001491238441467285,
+    "neurons": 13.556713104248047
+  },
+  "b55e67ca22610a6371fc3463fc7bf4ac90f21417ba8617db032b73bd7389d6e6": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"cancel_refund\", \"amount\": 0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.1842,
+    "prompt_tokens": 303,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014295195388793944,
+    "neurons": 12.99563217163086
+  },
+  "0233fc1418a8b5df14dcad7c287b376ee4c10f0eb5d7bdf08b13dec253520f04": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 18050.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6293,
+    "prompt_tokens": 301,
+    "completion_tokens": 26,
+    "cost_usd": 0.0001468709850311279,
+    "neurons": 13.351907730102539
+  },
+  "e2da778688c8abdddcf8e861f285de73a50a8c2ef10c8ab3aeaa13024dec4577": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 22805.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5959,
+    "prompt_tokens": 304,
+    "completion_tokens": 26,
+    "cost_usd": 0.00014775101566314697,
+    "neurons": 13.431910514831543
+  },
+  "73408470387522fd9632980aef8f5d3543dd63b15063a0d6a876751c1c63fa50": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 15750, \"confidence\": 1.0}",
+    "elapsed_sec": 2.5144,
+    "prompt_tokens": 294,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014031185150146483,
+    "neurons": 12.755622863769531
+  },
+  "d616ba53ece2f8a2d4c7f8b309d6f5587be9c70ed96b404e9a1a2f95e2c93ab4": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": false, \"requires_human\": true, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3835,
+    "prompt_tokens": 187,
+    "completion_tokens": 20,
+    "cost_usd": 9.991256141662599e-05,
+    "neurons": 9.08296012878418
+  },
+  "2de12e4f593452014ea3bf981cc8a8a9202a2b8c30c0e1f04d14bba2e1ff4740": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 61275.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6719,
+    "prompt_tokens": 301,
+    "completion_tokens": 27,
+    "cost_usd": 0.0001491238441467285,
+    "neurons": 13.556713104248047
+  },
+  "2224c5fe34ed375c39b997aa8aa8a54f3deab7d26944f5765a733705f549b103": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"approved\": true, \"requires_human\": false, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5657,
+    "prompt_tokens": 176,
+    "completion_tokens": 20,
+    "cost_usd": 9.668578243255615e-05,
+    "neurons": 8.789616584777832
+  },
+  "0c73bae480ba3932674fd2f765e163544110401f064eacede49142ecef2357db": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 12895.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5612,
+    "prompt_tokens": 304,
+    "completion_tokens": 26,
+    "cost_usd": 0.00014775101566314697,
+    "neurons": 13.431910514831543
+  },
+  "173abcb44629b39561785313e79d53f52a7ac1b282938a4888531cc73cb6ff9a": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 18740, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3696,
+    "prompt_tokens": 295,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014060519504547117,
+    "neurons": 12.7822904586792
+  },
+  "f54fc29b0b93fad2502d6761c206ff30745513285340f4befa5032679725a09c": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 11100, \"confidence\": 1.0}",
+    "elapsed_sec": 1.5034,
+    "prompt_tokens": 294,
+    "completion_tokens": 24,
+    "cost_usd": 0.00014031185150146483,
+    "neurons": 12.755622863769531
+  }
+}
