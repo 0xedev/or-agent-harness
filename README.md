@@ -2,7 +2,7 @@
 
 A lightweight, zero-dependency Python library for routing and escalating multi-step LLM workflow DAGs under **imperfect runtime verification**, **online Beta-Binomial calibration**, and **finite human-operator queues**, with tested **`CloudflareWorkersAIAdapter`**, **`OpenAICompatibleAdapter`** (Groq/OpenRouter/DeepSeek/vLLM), and **`LiteLLMAdapter`** integrations.
 
-- **Technical Report / Preprint PDF (v4):** [`paper/OR_Agent_Control_Plane.pdf`](paper/OR_Agent_Control_Plane.pdf)
+- **Preprint PDF (v4, Zenodo DOI):** [`paper/OR_Agent_Control_Plane.pdf`](paper/OR_Agent_Control_Plane.pdf) &middot; DOI: [`10.5281/zenodo.25301290`](https://doi.org/10.5281/zenodo.25301290)
 - **Core Library:** `src/or_harness/` (`dag.py`, `router.py`, `verifiers.py`, `calibration.py`, `escalation.py`, `executor.py`, `envelope.py`)
 - **Provider Adapters:** `src/or_harness/adapters/` (`cloudflare.py`, `openai_compat.py`, `litellm_adapter.py`)
 - **Tests:** `18/18` passing (`python -m unittest discover -s tests -v`)
@@ -86,6 +86,19 @@ python experiments/benchmark.py
 
 ## Scope & Honest Deployment Boundaries
 OR-ACP targets **asynchronous, high-volume back-office DAGs** (compliance, claims, batch moderation, analytics) with real multi-second parallel slack and congested human queues. On **live user-facing consumer apps** (sub-second DB queries, live mobile spinner) or **low-stakes tasks** (`error penalty <= USD 0.25`), direct routing to a single fast, well-calibrated MoE frontier model (`DeepSeek-V4.1-Flash`, `GPT-OSS-120B`, or `Llama-3.3-70B-FP8`) beats serial cascading.
+
+## Citation
+```bibtex
+@misc{adefolalu2026oracp,
+  title={Verification- and Slack-Aware Routing for Multi-Agent Workflows: Why Small-Model Overconfidence Breaks Naive Cascading},
+  author={Adefolalu, Ayobami Joseph},
+  year={2026},
+  publisher={Zenodo},
+  version={v4.0},
+  doi={10.5281/zenodo.25301290},
+  url={https://doi.org/10.5281/zenodo.25301290}
+}
+```
 
 ## License
 MIT
