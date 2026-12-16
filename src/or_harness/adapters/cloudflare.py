@@ -158,15 +158,15 @@ class CloudflareWorkersAIAdapter:
             json.dump(payload, tf)
             tmp_path = tf.name
 
+        cf_bin = "cf.cmd" if os.name == "nt" else "cf"
         try:
             for attempt in range(self.max_retries):
                 t0 = time.perf_counter()
                 proc = subprocess.run(
-                    ["cf", "ai", "run", model_id, "--file", tmp_path, "-o", "json"],
+                    [cf_bin, "ai", "run", model_id, "--body", f"@{tmp_path}", "-q"],
                     capture_output=True,
                     text=True,
                     timeout=self.timeout_sec,
-                    shell=(os.name == "nt"),
                 )
                 elapsed = time.perf_counter() - t0
                 if proc.returncode != 0:
