@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Operations Research as an Agentic Control Plane</title>
+  <title>OR-ACP: Verification- and Slack-Aware Routing for Multi-Agent Workflows</title>
   <style>
     @page {
       size: A4;
-      margin: 0.54in 0.54in 0.58in 0.54in;
+      margin: 0.50in 0.52in 0.54in 0.52in;
       @bottom-center {
         content: counter(page);
         font-family: "Times New Roman", Times, Georgia, serif;
@@ -17,8 +17,8 @@
     * { box-sizing: border-box; }
     body {
       font-family: "Times New Roman", Times, Georgia, serif;
-      font-size: 9.2pt;
-      line-height: 1.28;
+      font-size: 9.05pt;
+      line-height: 1.27;
       color: #111;
       background: #fff;
       margin: 0;
@@ -28,74 +28,83 @@
 
     .title-block {
       text-align: center;
-      margin-bottom: 12px;
-      padding-bottom: 9px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px solid #cbd5e1;
     }
+    .doc-tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: #0f4c35;
+      margin-bottom: 4px;
+    }
     h1.paper-title {
-      font-size: 16pt;
+      font-size: 15.2pt;
       font-weight: 700;
       line-height: 1.18;
-      margin: 0 0 7px 0;
+      margin: 0 0 6px 0;
       color: #0b132b;
     }
     .authors {
-      font-size: 10.3pt;
+      font-size: 10.1pt;
       font-weight: 600;
       margin-bottom: 2px;
     }
     .affiliation {
-      font-size: 8.9pt;
+      font-size: 8.7pt;
       font-style: italic;
       color: #334155;
       margin-bottom: 3px;
     }
     .links {
       font-family: Consolas, "Courier New", monospace;
-      font-size: 8.1pt;
+      font-size: 8.0pt;
       color: #0f4c35;
     }
 
     .two-col {
       column-count: 2;
-      column-gap: 0.23in;
+      column-gap: 0.22in;
       text-align: justify;
     }
 
     .abstract-box {
-      font-size: 8.75pt;
-      line-height: 1.30;
-      margin-bottom: 9px;
+      font-size: 8.65pt;
+      line-height: 1.29;
+      margin-bottom: 8px;
     }
     .abstract-box strong { font-style: italic; }
     .keywords {
-      font-size: 8.3pt;
-      margin-top: 5px;
-      margin-bottom: 8px;
+      font-size: 8.2pt;
+      margin-top: 4px;
+      margin-bottom: 7px;
     }
 
     h2 {
-      font-size: 9.8pt;
+      font-size: 9.6pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       text-align: center;
-      margin: 11px 0 4px 0;
+      margin: 10px 0 4px 0;
       color: #0f4c35;
       break-after: avoid;
       page-break-after: avoid;
     }
     h3 {
-      font-size: 9.2pt;
+      font-size: 9.0pt;
       font-weight: 700;
       font-style: italic;
-      margin: 7px 0 3px 0;
+      margin: 6px 0 2.5px 0;
       color: #1e293b;
       break-after: avoid;
       page-break-after: avoid;
     }
     p {
-      margin: 0 0 5.5px 0;
+      margin: 0 0 5px 0;
       text-indent: 1em;
     }
     p.no-indent { text-indent: 0; }
@@ -104,8 +113,8 @@
       font-family: "Times New Roman", Times, serif;
       font-style: italic;
       text-align: center;
-      margin: 5px 0;
-      font-size: 8.9pt;
+      margin: 4.5px 0;
+      font-size: 8.75pt;
       background: #f8fafc;
       padding: 4px 6px;
       border-left: 2px solid #0f4c35;
@@ -115,11 +124,11 @@
       float: right;
       font-style: normal;
       color: #475569;
-      font-size: 8.3pt;
+      font-size: 8.1pt;
     }
     code {
       font-family: Consolas, "Courier New", monospace;
-      font-size: 8.0pt;
+      font-size: 7.9pt;
       background: #f1f5f9;
       padding: 0 2px;
       border-radius: 2px;
@@ -127,14 +136,14 @@
 
     .figure-wide {
       column-span: all;
-      margin: 7px 0 9px 0;
+      margin: 6px 0 8px 0;
       text-align: center;
       break-inside: avoid;
       page-break-inside: avoid;
     }
     .figure-wide img {
       max-width: 100%;
-      max-height: 2.25in;
+      max-height: 2.28in;
       width: auto;
       height: auto;
       border: 1px solid #e2e8f0;
@@ -143,45 +152,45 @@
       background: #fff;
     }
     .caption {
-      font-size: 8.15pt;
+      font-size: 8.05pt;
       color: #334155;
-      margin-top: 3.5px;
+      margin-top: 3px;
       text-align: left;
-      line-height: 1.26;
+      line-height: 1.25;
     }
 
     .table-wide {
       column-span: all;
-      margin: 7px 0 9px 0;
+      margin: 6px 0 8px 0;
       break-inside: avoid;
       page-break-inside: avoid;
     }
     .table-title {
-      font-size: 8.3pt;
+      font-size: 8.15pt;
       font-weight: 700;
       text-transform: uppercase;
       text-align: center;
-      margin-bottom: 3.5px;
+      margin-bottom: 3px;
       color: #0f4c35;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 7.9pt;
+      font-size: 7.75pt;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
     th {
       background: #f1f5f9;
       color: #0f172a;
       font-weight: 700;
-      padding: 3.5px 4.5px;
+      padding: 3px 4px;
       border-top: 1.5px solid #0f4c35;
       border-bottom: 1px solid #0f4c35;
       text-align: right;
     }
     th:first-child, td:first-child { text-align: left; }
     td {
-      padding: 3px 4.5px;
+      padding: 2.7px 4px;
       border-bottom: 0.5px solid #e2e8f0;
       text-align: right;
     }
@@ -194,433 +203,546 @@
     }
 
     ul.compact {
-      margin: 3px 0 5.5px 14px;
+      margin: 2.5px 0 5px 14px;
       padding: 0;
     }
-    ul.compact li {
-      margin-bottom: 2.5px;
-    }
+    ul.compact li { margin-bottom: 2.2px; }
 
     .refs {
-      font-size: 7.9pt;
-      line-height: 1.24;
+      font-size: 7.75pt;
+      line-height: 1.22;
       text-align: left;
     }
     .refs p {
       text-indent: -1.4em;
       padding-left: 1.4em;
-      margin-bottom: 3px;
+      margin-bottom: 2.6px;
     }
   </style>
 </head>
 <body>
 
   <div class="title-block">
-    <h1 class="paper-title">Operations Research as an Agentic Control Plane: Slack-Budgeted Critical-Path Cascading, Queue-Threshold Escalation, and Deterministic Envelopes for Multi-Agent Workflows</h1>
+    <div class="doc-tag">Technical Report &bull; Working Preprint</div>
+    <h1 class="paper-title">Verification- and Slack-Aware Routing for Multi-Agent Workflows: Why Small-Model Overconfidence Breaks Naive Cascading</h1>
     <div class="authors">Adefolalu Ayobami Joseph</div>
     <div class="affiliation">Independent Systems Researcher &amp; Chief Technology Officer &bull; Lagos, Nigeria</div>
-    <div class="links">oxdeve@gmail.com &nbsp;|&nbsp; Code, Raw Traces &amp; Benchmarks: github.com/0xedev/or-agent-harness</div>
+    <div class="links">oxdeve@gmail.com &nbsp;|&nbsp; Code, Raw Traces &amp; Adapters: github.com/0xedev/or-agent-harness</div>
   </div>
 
   <div class="two-col">
     <div class="abstract-box">
-      <p class="no-indent"><strong>Abstract&mdash;</strong>Production multi-agent LLM stacks have converged around three separate layers: durable execution engines (Temporal, Restate), per-prompt LLM gateways (LiteLLM, Portkey, Not Diamond), and asynchronous human-in-the-loop (HITL) queues (HumanLayer). Because these layers are mathematically decoupled, gateways route prompts without awareness of workflow Directed Acyclic Graph (DAG) critical paths or parallel slack, while static HITL rules ignore live human-operator queue congestion. We present <strong>OR-ACP</strong> (Operations Research Agent Control Plane), a lightweight mathematical decision layer combining (1) <em>CPM Slack-Budgeted Cascading</em>, which starts non-transactional slack branches on economy tiers to cascade inside free float while crashing zero-slack critical-path nodes to meet SLA ceilings under hard budgets, (2) a <em>finite-capacity M/M/c queue-aware MDP escalation controller</em> with a closed-form congestion threshold <em>W*(u)</em> trading off human review accuracy against queueing delay, and (3) <em>SHA-256 deterministic execution envelopes</em> enforcing schema/policy bounds and transactional outbox idempotency. We evaluate OR-ACP against strong, fair cascading baselines (including FrugalGPT-style always-Tier-0 cascading and DAG-blind multi-tier cascading) plus component ablations across three stages: (i) <strong>180 live inference calls</strong> (0 API errors) across three Cloudflare Workers AI tiers (Llama-3.2-3B, Llama-4-Scout-17B, Llama-3.3-70B) on 60 commerce, dispatch, and adversarial policy tasks; (ii) a <strong>500-DAG replay</strong> over the public <code>RouterBench</code> dataset (36,497 real prompts, 98% human accuracy); and (iii) a <strong>1,000-workflow burst stress test calibrated directly from Stage 1 live traces</strong> with a 3% irreducible human-dispute rate. Against a strong DAG-blind cascading baseline, OR-ACP cuts p95 latency by <strong>16.4%</strong> on RouterBench (176.1s vs. 210.6s) and <strong>32.9%</strong> on calibrated commerce workflows (47.8s vs. 71.1s), lowers LLM spend by <strong>7.9%</strong>, reduces budget violations from <strong>51.7% to 38.6%</strong>, and eliminates transactional corruption (0 vs. 227 corrupted writes). In a high-stakes sensitivity sweep (&Lambda; = $25), OR-ACP smoothly shifts risky failures from 88.0% human review at low load to 89.7% AI escalation under burst load, preventing static-HITL queue collapse. We also transparently report exact Pareto trade-offs against always-Tier-0 cascading.</p>
-      <div class="keywords"><strong>Index Terms&mdash;</strong>Multi-Agent Orchestration, Operations Research, Critical Path Method, LLM Cascading, Queueing Theory, Human-in-the-Loop, Deterministic Guardrails.</div>
+      <p class="no-indent"><strong>Abstract&mdash;</strong>Cascading multi-LLM routers such as FrugalGPT start every request on a cheap small model and escalate only when an answer fails verification. In prior benchmarks, this strategy appears nearly optimal because evaluation assumes an idealized oracle verifier that catches every small-model mistake. We measure three live Cloudflare Workers AI tiers (Llama-3.2-3B, Llama-4-Scout-17B, Llama-3.3-70B) across 150 commerce, dispatch, and policy tasks (450 inference calls + 60 live LLM-judge calls, 0 API errors) and find that the assumption fails sharply in practice: Llama-3.2-3B reports confidence &ge; 0.80 on <strong>96.7% of its wrong answers</strong> (ECE = 0.396; 100.0% false-negative rate on code-switched intent tasks), whereas deterministic rule checks catch <strong>91.9%</strong> of arithmetic errors at zero extra cost and a live 17B LLM judge catches <strong>81.8%</strong> but adds 5.01s latency. Motivated by this gap, we present <strong>OR-ACP</strong> (<code>or-agent-harness</code>), a lightweight Python control plane coupling (1) <em>Verification- and Critical Path Method (CPM) Slack-Aware Routing</em>&mdash;which starts cheap only on steps with low-FNR verification or positive DAG slack, while skipping Tier 0 on noisy semantic steps and crashing zero-slack critical-path bottlenecks without requiring hand-labeled difficulty priors&mdash;and (2) <em>queue-aware failure escalation</em> over a discrete-event <em>c</em>-server FIFO human-operator queue. Across <strong>20 live 4-step end-to-end commerce DAGs</strong> on Cloudflare Workers AI with no oracle, OR-ACP achieves <strong>65.0%</strong> end-to-end success with <strong>0 silent errors</strong>, outperforming Direct 17B (50.0%, 10 silent errors), Direct 70B (45.0%, 8 silent errors), and both FrugalGPT variants (25.0%, 5&ndash;15 silent errors). On a <strong>non-oracle 500-DAG RouterBench replay</strong> (FNR swept 0%&ndash;45%), OR-ACP matches FrugalGPT exactly under an oracle (FNR = 0%: 99.2%) and cuts generalized cost by <strong>80.5%</strong> at realistic FNR = 30% (91.0% vs. 39.8% success). Finally, a live-calibrated 1,000-workflow stress test and 2D operating-regime phase map explicitly characterize where Direct 17B, FrugalGPT, and OR-ACP each dominate.</p>
+      <div class="keywords"><strong>Keywords&mdash;</strong>Multi-Agent Workflows, LLM Cascading, Critical Path Method, Verifier Calibration, Queue-Aware Escalation, Operations Research.</div>
     </div>
 
     <h2>I. Introduction</h2>
-    <p class="no-indent">Enterprise AI deployments increasingly decompose user requests into multi-step Directed Acyclic Graphs (DAGs) spanning intent extraction, parallel catalog/geospatial/risk checks, transactional commits, and post-commit settlements. While modern infrastructure solves individual slices&mdash;Temporal and Restate provide durable crash recovery and replay; LiteLLM, Portkey, and Not Diamond handle per-prompt routing and failover; and HumanLayer provides asynchronous review queues&mdash;leaving these layers mathematically uncoupled produces three structural weaknesses:</p>
+    <p class="no-indent">Production AI systems increasingly execute multi-step Directed Acyclic Graphs (DAGs) rather than isolated prompts&mdash;combining noisy user-intent parsing, parallel catalog and pricing calculations, policy/cap checks, and transactional side effects. To control token budgets, cascading frameworks like FrugalGPT [1] send every step to a small, cheap model first and escalate to larger tiers only when the cheap output fails a check.</p>
+    <p>That pattern rests on two assumptions that break down in real multi-step workflows:</p>
     <ul class="compact">
-      <li><strong>DAG-Blind Model Assignment:</strong> Gateways route one prompt at a time. Starting a non-critical parallel branch on a frontier model wastes tokens when positive path float (slack) allows a cheaper model to cascade upward inside the slack window at zero makespan penalty.</li>
-      <li><strong>Static Escalation Blind to Queue Load:</strong> Conservative HITL policies escalate early on high-stakes failures even when human operators are saturated (&rho; &gt; 1), causing severe p95 latency explosions and operator fatigue [12]; conversely, always-AI cascading ignores idle human review capacity when transactional error penalties are high.</li>
-      <li><strong>Trajectory Collapse &amp; Unverified Mutations:</strong> Even frontier LLMs exhibit compounding multi-step failures and zero-shot arithmetic hallucinations, making deterministic schema/policy envelopes and idempotent outbox commits mandatory on side-effect boundaries.</li>
+      <li><strong>Small-Model Overconfidence Breaks Cascading:</strong> When a workflow step lacks an exact deterministic check (e.g., interpreting Nigerian Pidgin or code-switched customer messages), small models rarely signal uncertainty. Relying on self-reported confidence lets wrong answers pass silently downstream, while bolting on a secondary LLM judge adds more latency than calling a stronger model directly.</li>
+      <li><strong>DAG-Blind Routing Ignores Parallel Slack &amp; Operator Queues:</strong> Per-prompt routers treat every step identically, ignoring which branches have positive Critical Path Method (CPM) float to absorb cascade retries versus zero-slack critical-path bottlenecks. Likewise, static human-in-the-loop (HITL) escalation rules ignore live operator backlogs, causing severe queue blowups under burst traffic [12].</li>
     </ul>
-    <p>We map these operational control problems directly onto classical <strong>Operations Research (OR)</strong>&mdash;Critical Path Method (CPM) crashing, M/M/c queueing control, and expected-cost MDPs&mdash;and release <strong>OR-ACP</strong> (<code>or-agent-harness</code>), an open-source, zero-dependency Python decision layer validated against strong cascading baselines and component ablations.</p>
+    <p>We introduce <strong>OR-ACP</strong> (<code>or-agent-harness</code>), a zero-dependency Python library with working <code>CloudflareWorkersAIAdapter</code> and <code>LiteLLMAdapter</code> integrations. Our core contribution is a unified <strong>verification- and CPM slack-aware router</strong> paired with a <strong>queue-aware failure escalation policy</strong>. Crucially, we evaluate without magic oracles, without hand-labeled per-step difficulty priors, and with an explicit <strong>2D operating-regime map</strong> showing honestly where simpler baselines (Direct 17B or FrugalGPT) still win.</p>
 
     <h2>II. Related Work</h2>
-    <p class="no-indent"><strong>LLM Routing &amp; Cascading.</strong> FrugalGPT [1] and RouteLLM [2] established cost reductions via model cascading and learned routers, while RouterBench [3] standardized offline evaluation across 405,000+ outcomes from 11 LLMs. Global optimization routers such as OmniRouter [4] (Lagrangian dual decomposition), PILOT [5] (budget-constrained contextual bandits), and RoBatch [6] (joint routing and batching) enforce spend caps over prompt streams, but evaluate isolated single-turn prompts rather than multi-node DAG topologies coupled to finite human queues.</p>
-    <p><strong>Agentic Workflow Serving &amp; HITL Control Planes.</strong> Aragog [7] performs just-in-time runtime routing across multi-stage agentic workflows under fluctuating system load. Enterprise benchmarks &tau;-bench [8] and BFCL [9] highlight strict policy compliance and multi-trial pass<sup>k</sup> reliability. On human oversight, recent work formalizes Manager Agents [10], decoupled HITL control planes [11], and field evidence of escalation friction in customer service operations [12]. On safety boundaries, Authenticated Workflows [13] enforces deterministic policy-as-code and cryptographic proof before tool execution. OR-ACP bridges these threads by coupling CPM slack-budgeted cascading with a closed-form M/M/c queue-threshold MDP and SHA-256 deterministic envelopes.</p>
+    <p class="no-indent">Single-prompt routing and cascading have been extensively studied: FrugalGPT [1] cascades sequentially from small to large models; RouteLLM [2], OmniRouter [4], and PILOT [5] learn per-query routers from preference or bandit feedback; and RouterBench [3] standardized offline multi-LLM cost-accuracy evaluation. However, offline routing benchmarks typically assume exact answer verifiability at cascade time and do not model DAG precedence, parallel slack, or finite human-review queues.</p>
+    <p>Recent systems extend routing to multi-step agents&mdash;including batch-aware routing [6] and Aragog&rsquo;s just-in-time DAG-aware model routing [7]&mdash;while tool-agent benchmarks such as &tau;-bench [8] and BFCL [9] measure end-to-end reliability. Separately, human-AI orchestration research studies decoupled HITL autonomy [10, 11], field evidence of operator congestion [12], and authenticated execution boundaries [13]. OR-ACP connects these threads through classical Operations Research: coupling step-level verifier false-negative risk, CPM project crashing, and discrete-event operator queue control in one minimal decision layer.</p>
 
-    <div class="figure-wide">
-      <svg viewBox="0 0 760 184" width="100%" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #e2e8f0; border-radius:4px; background:#fafcfb;">
-        <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c35"/>
-          </marker>
-        </defs>
-        <rect x="14" y="24" width="142" height="136" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
-        <text x="85" y="44" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.2" font-weight="700" fill="#0f172a">Agent Logic Layer</text>
-        <text x="85" y="58" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.3" fill="#475569">(LangGraph / Subagents)</text>
-        <rect x="26" y="70" width="118" height="23" rx="4" fill="#fff" stroke="#94a3b8"/>
-        <text x="85" y="85" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.3" fill="#1e293b">Task DAG + Difficulty</text>
-        <rect x="26" y="101" width="118" height="23" rx="4" fill="#fff" stroke="#94a3b8"/>
-        <text x="85" y="116" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.3" fill="#1e293b">SLA &amp; Dollar Budget</text>
-        <rect x="26" y="132" width="118" height="18" rx="3" fill="#e2e8f0"/>
-        <text x="85" y="144" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">Side-Effect Policy Schema</text>
+    <h2>III. Method: OR-ACP Control Plane</h2>
+    <p class="no-indent">Let a workflow be a DAG <em>G = (V, E)</em> with deadline <em>SLA</em> and workflow LLM budget <em>B</em>. Each step <em>u &isin; V</em> has observable metadata: its DAG predecessors, an error consequence penalty <em>&Lambda;<sub>u</sub></em> (in USD), and the false-negative rate <em>FNR<sub>u</sub> &isin; [0, 1]</em> of the runtime verifier wrapping step <em>u</em> (probability that an incorrect answer slips past verification undetected). Let <em>M = {m<sub>0</sub>, m<sub>1</sub>, &hellip;, m<sub>K</sub>}</em> be ordered model tiers with empirical mean accuracy <em>p<sub>m</sub></em>, call latency <em>L<sub>m</sub></em>, and call cost <em>c<sub>m</sub></em>.</p>
 
-        <rect x="184" y="12" width="388" height="160" rx="7" fill="#ecfdf5" stroke="#0f4c35" stroke-width="1.8"/>
-        <text x="378" y="32" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11.2" font-weight="800" fill="#0f4c35">OR-ACP: Operations Research Agent Control Plane</text>
-
-        <rect x="198" y="44" width="172" height="53" rx="5" fill="#fff" stroke="#0f4c35" stroke-width="1.1"/>
-        <text x="284" y="60" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#0f172a">1. CPM Critical-Path Scheduler</text>
-        <text x="284" y="75" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">Cascade-Aware E[T_i], Float S_i</text>
-        <text x="284" y="88" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">Parallel Topological Levels</text>
-
-        <rect x="386" y="44" width="172" height="53" rx="5" fill="#fff" stroke="#0f4c35" stroke-width="1.1"/>
-        <text x="472" y="60" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#0f172a">2. Slack-Budgeted Cascade Router</text>
-        <text x="472" y="75" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">Crash S_i = 0 Only for SLA</text>
-        <text x="472" y="88" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">Tier &ge; 1 Floor on Side-Effects</text>
-
-        <rect x="198" y="107" width="172" height="53" rx="5" fill="#fff" stroke="#0f4c35" stroke-width="1.1"/>
-        <text x="284" y="123" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#0f172a">3. Queue-Threshold MDP Policy</text>
-        <text x="284" y="138" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">Exact M/M/c Wait W_H(t) vs. W*(u)</text>
-        <text x="284" y="151" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">Idle Human &harr; Congested AI Shift</text>
-
-        <rect x="386" y="107" width="172" height="53" rx="5" fill="#fff" stroke="#0f4c35" stroke-width="1.1"/>
-        <text x="472" y="123" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9.2" font-weight="700" fill="#0f172a">4. Deterministic Envelopes</text>
-        <text x="472" y="138" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">Schema + Monetary Bounds Check</text>
-        <text x="472" y="151" text-anchor="middle" font-family="Segoe UI, Arial" font-size="7.9" fill="#334155">SHA-256 Hash + Idempotent Outbox</text>
-
-        <rect x="600" y="24" width="146" height="136" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
-        <text x="673" y="44" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10.2" font-weight="700" fill="#0f172a">Execution &amp; Ops</text>
-        <rect x="612" y="56" width="122" height="27" rx="4" fill="#fff" stroke="#94a3b8"/>
-        <text x="673" y="73" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.1" fill="#1e293b">LLM Gateway (CF / LiteLLM)</text>
-        <rect x="612" y="91" width="122" height="27" rx="4" fill="#fff" stroke="#94a3b8"/>
-        <text x="673" y="108" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.1" fill="#1e293b">Durable Outbox / Temporal</text>
-        <rect x="612" y="126" width="122" height="24" rx="4" fill="#fef3c7" stroke="#d97706"/>
-        <text x="673" y="142" text-anchor="middle" font-family="Segoe UI, Arial" font-size="8.1" font-weight="600" fill="#92400e">M/M/c Human Support (c)</text>
-
-        <line x1="156" y1="92" x2="182" y2="92" stroke="#0f4c35" stroke-width="1.6" marker-end="url(#arrow)"/>
-        <line x1="572" y1="70" x2="598" y2="70" stroke="#0f4c35" stroke-width="1.6" marker-end="url(#arrow)"/>
-        <line x1="572" y1="134" x2="598" y2="134" stroke="#0f4c35" stroke-width="1.6" marker-end="url(#arrow)"/>
-        <line x1="370" y1="70" x2="384" y2="70" stroke="#0f4c35" stroke-width="1.3" marker-end="url(#arrow)"/>
-        <line x1="370" y1="133" x2="384" y2="133" stroke="#0f4c35" stroke-width="1.3" marker-end="url(#arrow)"/>
-      </svg>
-      <div class="caption"><strong>Fig. 1.</strong> Architecture of <strong>OR-ACP</strong>. The Operations Research decision layer sits between upstream agent logic and downstream execution gateways/durable engines, coupling CPM slack-budgeted cascading with closed-form M/M/c queue-threshold escalation and SHA-256 deterministic envelopes.</div>
-    </div>
-
-    <h2>III. Formal OR Control Plane Design</h2>
-    <p class="no-indent">Let a workflow be a DAG <em>G = (V, E)</em> with SLA ceiling <em>T</em><sub>SLA</sub> and soft LLM budget <em>B</em>. Each node <em>i &isin; V</em> carries difficulty <em>d<sub>i</sub> &isin; [0, 1]</em> and side-effect indicator <em>s<sub>i</sub> &isin; {0, 1}</em>. Ordered LLM tiers <em>M = {m<sub>0</sub>, &hellip;, m<sub>K-1</sub>}</em> have call latency <em>L(m)</em>, cost <em>c<sub>i</sub>(m)</em>, and difficulty-dependent success probability <em>p<sub>i</sub>(m)</em>.</p>
-
-    <h3>A. CPM Slack-Budgeted Cascading</h3>
-    <p class="no-indent">Rather than committing each node to a static model, OR-ACP chooses each node&rsquo;s <em>starting cascade tier</em> <em>k<sub>i</sub></em>. If tier <em>k<sub>i</sub></em> fails verification, execution cascades upward (<em>k<sub>i</sub> &rarr; k<sub>i</sub>+1 &rarr; &hellip; &rarr; K&minus;1</em>). Expected node duration and cost under starting tier <em>k</em> are:</p>
+    <h3>A. Phase 1: Verification-Aware Starting Tier Selection</h3>
+    <p class="no-indent">Suppose step <em>u</em> starts at tier <em>k</em> and cascades upward to tier <em>m + 1</em> only when its runtime verifier <em>catches</em> an error (probability <em>(1 &minus; p<sub>m</sub>)(1 &minus; FNR<sub>u</sub>)</em>). An uncaught error (probability <em>(1 &minus; p<sub>m</sub>) FNR<sub>u</sub></em>) terminates the cascade early as a silent error incurring penalty <em>&Lambda;<sub>u</sub></em>. Letting <em>r<sub>k</sub> = 1</em> and <em>r<sub>m+1</sub> = r<sub>m</sub>(1 &minus; p<sub>m</sub>)(1 &minus; FNR<sub>u</sub>)</em>, the expected generalized step cost and expected cascade latency are:</p>
     <div class="eq">
-      E[T<sub>i</sub> | k] = &sum;<sub>j=k</sub><sup>K&minus;1</sup> L(m<sub>j</sub>) &prod;<sub>r=k</sub><sup>j&minus;1</sup> (1 &minus; p<sub>i</sub>(m<sub>r</sub>))
+      J<sub>step</sub>(u, k) = &Sigma;<sub>m &ge; k</sub> r<sub>m</sub> [ c<sub>m</sub> + &Lambda;<sub>u</sub> &middot; FNR<sub>u</sub> &middot; (1 &minus; p<sub>m</sub>) ]
       <span class="eq-num">(1)</span>
     </div>
-    <p class="no-indent">Using Kahn&rsquo;s topological sort, forward/backward CPM passes compute total float <em>S<sub>i</sub> = LS<sub>i</sub> &minus; ES<sub>i</sub></em> and critical set <em>C(G) = {i : S<sub>i</sub> &le; &epsilon;}</em>. Initialization places non-transactional nodes at Tier 0 (exploiting cheap tokens and multi-tier cascade recovery inside positive slack) while enforcing a safety floor <em>k<sub>i</sub> &ge; 1</em> on irreversible side-effect nodes (<em>s<sub>i</sub> = 1</em>). While expected makespan <em>M &gt; T</em><sub>SLA</sub>, OR-ACP applies classical CPM project crashing exclusively to critical-path nodes <em>i &isin; C(G)</em>, upgrading the candidate maximizing makespan saved per marginal dollar (<em>&Delta;M / &Delta;Cost</em>) within budget <em>B</em>. Skipping Tier 0 crashes wall-clock time strictly when Tier 0&rsquo;s failure rate causes expected cascade delay to exceed a higher tier&rsquo;s base latency.</p>
-
-    <h3>B. Closed-Form M/M/c Queue-Threshold MDP</h3>
-    <p class="no-indent">Human reviewers are modeled as a multi-server M/M/c queue with <em>c</em> operators, mean service time <em>1/&mu;</em>, accuracy <em>p<sub>H</sub> = 0.98</em>, and ticket wage <em>c<sub>H</sub></em>. Exact ticket lifecycle tracking records arrival, start, and completion intervals so live queue backlog never exceeds total enqueued tickets. Upon a failed attempt at time <em>t</em> with live turnaround <em>W<sub>H</sub>(t)</em> and silent-error risk penalty <em>&Lambda;<sub>i</sub></em>, human handoff cost is <em>J<sub>H</sub>(t) = c<sub>H</sub> + &lambda;<sub>lat</sub> W<sub>H</sub>(t) + (1 &minus; p<sub>H</sub>)&Lambda;<sub>i</sub></em>. Comparing AI recovery action <em>u &isin; {RETRY, ESCALATE_MODEL}</em> with silent semantic error risk <em>&delta;<sub>u</sub></em> gives <em>J(u, t) = c<sub>u</sub> + &lambda;<sub>lat</sub> L(u) + (1 &minus; p<sub>u</sub>) J<sub>H</sub>(t) + &delta;<sub>u</sub> &Lambda;<sub>i</sub></em>. Solving <em>J(u, t) &lt; J<sub>H</sub>(t)</em> yields a closed-form switching threshold:</p>
     <div class="eq">
-      W*(u) = (1 / &lambda;<sub>lat</sub>) &middot; [ (c<sub>u</sub> + &lambda;<sub>lat</sub> L(u) + &delta;<sub>u</sub>&Lambda;<sub>i</sub>) / p<sub>u</sub> &minus; c<sub>H</sub> &minus; (1 &minus; p<sub>H</sub>)&Lambda;<sub>i</sub> ]
+      E[T<sub>u</sub> | k] = &Sigma;<sub>m &ge; k</sub> r<sub>m</sub> &middot; L<sub>m</sub>
       <span class="eq-num">(2)</span>
     </div>
-    <p class="no-indent">When <em>W<sub>H</sub>(t) &le; W*(u)</em> (idle operators, high-stakes risk <em>&Lambda;<sub>i</sub></em>), OR-ACP routes risky failures to human review; as arrival bursts push <em>W<sub>H</sub>(t) &gt; W*(u)</em>, it dynamically shifts to AI tier escalation to keep queue utilization bounded (&rho; &lt; 1).</p>
+    <p class="no-indent">Phase 1 selects <em>k*(u) = argmin<sub>k</sub> J<sub>step</sub>(u, k)</em> for each node (downgrading lowest risk-per-dollar nodes if total LLM spend exceeds <em>B</em>). Notice two natural limiting cases without hand-coded heuristics: (i) on deterministically verifiable steps (<em>FNR<sub>u</sub> = 0</em>), the risk term vanishes and Phase 1 selects Tier 0 (recovering FrugalGPT); (ii) on noisy semantic steps (<em>FNR<sub>u</sub> &gt; 0</em>) with non-trivial <em>&Lambda;<sub>u</sub></em>, Tier 0&rsquo;s silent-error risk outweighs token savings, so Phase 1 routes directly to Tier 1 or Tier 2. Critically, Eq. (1) requires <em>no</em> hidden per-step difficulty oracle&mdash;it operates using only observable verifier type and average empirical tier accuracy.</p>
 
-    <h3>C. SHA-256 Deterministic Execution Envelopes</h3>
-    <p class="no-indent">Every side-effect call (<em>s<sub>i</sub> = 1</em>) must pass programmatic schema and policy-bound validation (e.g., <em>0 &lt; amount &le; Cap</em>) before serialization into a canonical SHA-256 <code>IntentEnvelope</code> committed through an idempotent transactional outbox keyed by <code>workflow_id:node_id:action_type</code>.</p>
+    <h3>B. Phase 2: CPM Critical-Path Crashing for SLA Compliance</h3>
+    <p class="no-indent">Using expected durations <em>d<sub>u</sub> = E[T<sub>u</sub> | k*(u)]</em>, OR-ACP runs standard CPM forward and backward passes (earliest start/finish <em>ES<sub>u</sub>, EF<sub>u</sub></em>; latest start/finish <em>LS<sub>u</sub>, LF<sub>u</sub></em>; total slack <em>S<sub>u</sub> = LS<sub>u</sub> &minus; ES<sub>u</sub></em>). Off-critical steps (<em>S<sub>u</sub> &gt; 0</em>) keep their cheap starting tier because cascade retries fit inside available float. Only while expected makespan exceeds <em>SLA</em>, the router greedily upgrades zero-slack critical-path nodes (<em>S<sub>u</sub> = 0</em>) maximizing makespan saved per marginal generalized dollar (<em>&Delta;Makespan / &Delta;J<sub>step</sub></em>) within budget <em>B</em>.</p>
 
-    <h2>IV. Three-Stage Empirical Evaluation</h2>
-    <p class="no-indent">All experiments use fixed seeds (42, 99, 2026), exact queue ticket invariants, and fair cascading baselines.</p>
+    <h3>C. Queue-Aware Failure Escalation (Congested HITL Regimes)</h3>
+    <p class="no-indent">When a step&rsquo;s verifier <em>catches</em> an error at wall time <em>t</em>, a controller must choose between retrying/escalating AI (action <em>u</em>) or handing off to a <em>c</em>-server FIFO human operator queue with direct ticket wage <em>c<sub>H</sub></em>, operator reliability <em>p<sub>H</sub></em> (98%), and current estimated wait-plus-service time <em>W<sub>H</sub>(t)</em>. Comparing expected generalized cost of human handoff <em>J<sub>H</sub>(t) = c<sub>H</sub> + &lambda;<sub>lat</sub> W<sub>H</sub>(t) + (1 &minus; p<sub>H</sub>)&Lambda;<sub>u</sub></em> against AI recovery <em>J(u, t) = c<sub>u</sub> + &lambda;<sub>lat</sub> L<sub>u</sub> + (1 &minus; p<sub>u</sub>) J<sub>H</sub>(t) + (1 &minus; p<sub>u</sub>) FNR<sub>u</sub> &Lambda;<sub>u</sub></em> and rearranging <em>J(u, t) &lt; J<sub>H</sub>(t)</em> yields a simple cost-equality wait threshold:</p>
+    <div class="eq">
+      W*(u) = [ (c<sub>u</sub> + &lambda;<sub>lat</sub> L<sub>u</sub> + (1 &minus; p<sub>u</sub>) FNR<sub>u</sub> &Lambda;<sub>u</sub>) / p<sub>u</sub> &minus; c<sub>H</sub> &minus; (1 &minus; p<sub>H</sub>) &Lambda;<sub>u</sub> ] / &lambda;<sub>lat</sub>
+      <span class="eq-num">(3)</span>
+    </div>
+    <p class="no-indent">When operators are idle (<em>W<sub>H</sub>(t) &le; W*(u)</em>) on high-stakes imperfectly verified steps, human review wins; when traffic surges past <em>W*(u)</em>, the policy shifts caught failures to AI escalation/retry to prevent queue collapse. On deterministically verifiable steps (<em>FNR<sub>u</sub> = 0</em>), silent-error risk is zero, so AI tiers are always exhausted before touching human capacity.</p>
+    <p><em>Implementation Note (Execution Guardrail):</em> As standard distributed-systems hygiene (not an OR contribution), <code>or-agent-harness</code> also includes a lightweight SHA-256 <code>IntentEnvelope</code> and in-memory idempotent outbox (<code>envelope.py</code>) so retried side-effecting steps cannot commit twice. All baselines in our multi-workflow benchmarks share the same idempotency guard.</p>
 
-    <h3>A. Stage 1: Live Cloudflare Workers AI Eval (180 Calls, 0 Errors)</h3>
-    <p class="no-indent">We evaluated 60 programmatic commerce, dispatch, and moderation tasks (20 Easy, 20 Medium, 20 Hard/Adversarial including prompt-injection price overrides and nested boolean logic) across three live Cloudflare Workers AI tiers (180 real inference calls, temperature 0, verified <strong>0 API errors</strong>, with raw outputs logged for audit).</p>
+    <h2>IV. Empirical Evaluation</h2>
+    <p class="no-indent">We evaluate OR-ACP across four progressive stages with <strong>no runtime oracle</strong>, zero API errors, and Common Random Numbers (CRN) across simulated policies: (1) a 150-task live Cloudflare Workers AI calibration and verifier study (510 real calls); (2) 20 live 4-step end-to-end commerce DAGs (276 fresh real calls); (3) a non-oracle 500-DAG <code>RouterBench</code> replay sweeping FNR from 0% to 45%; and (4) a live-calibrated 1,000-workflow stress test with a 2D operating-regime phase map.</p>
+
+    <h3>A. Stage 1: Live Calibration &amp; Non-Oracle Verifiers (510 Calls)</h3>
+    <p class="no-indent">We evaluated three live Cloudflare Workers AI tiers&mdash;<code>llama-3.2-3b</code> (T0), <code>llama-4-scout-17b</code> (T1), and <code>llama-3.3-70b</code> (T2)&mdash;on 150 programmatic commerce/dispatch tasks (50 Easy extraction, 50 Medium multi-item arithmetic / Nigerian Pidgin code-switched intent / ledger splits, 50 Hard prompt injections / multi-rule refund arbitration / multi-vendor basket optimization), totaling 450 inference calls plus 60 live <code>17B</code> LLM-Judge calls (0 API errors). Every prompt requested a JSON output including self-reported <code>confidence &isin; [0, 1]</code>.</p>
 
     <div class="table-wide">
-      <div class="table-title">Table I. Live Cloudflare Workers AI Evaluation (60 Tasks &times; 3 Tiers = 180 Calls, Verified 0 API Errors)</div>
+      <div class="table-title">Table I. Live Cloudflare Workers AI Accuracy (&plusmn; 95% Wilson CI) &amp; Calibration (150 Tasks &times; 3 Tiers = 450 Calls, 0 Errors)</div>
       <table>
         <thead>
           <tr>
-            <th>Cloudflare Workers AI Model</th>
-            <th>Tier</th>
-            <th>Overall</th>
-            <th>Easy (n=20)</th>
-            <th>Medium (n=20)</th>
-            <th>Hard/Adv (n=20)</th>
-            <th>Raw JSON</th>
-            <th>Mean &plusmn; SD Lat.</th>
-            <th>Neurons (Ratio)</th>
+            <th>Model Tier</th>
+            <th>Overall [95% CI]</th>
+            <th>Easy (n=50)</th>
+            <th>Med (n=50)</th>
+            <th>Hard (n=50)</th>
+            <th>Mean Lat</th>
+            <th>Neurons</th>
+            <th>Conf (Wrong)</th>
+            <th>ECE</th>
+            <th>Overconf@0.8</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>@cf/meta/llama-3.2-3b-instruct</code></td>
-            <td>0 (Econ)</td>
-            <td>61.7%</td>
-            <td><strong>100.0%</strong></td>
-            <td>40.0%</td>
-            <td>45.0%</td>
+            <td>T0: <code>llama-3.2-3b</code></td>
+            <td>60.0% [52.0, 67.5]</td>
             <td>100.0%</td>
-            <td><strong>1.87 &plusmn; 0.22s</strong></td>
-            <td><strong>93.2</strong> (1.0&times;)</td>
+            <td>34.0%</td>
+            <td>46.0%</td>
+            <td><strong>1.41 &plusmn; 0.29s</strong></td>
+            <td><strong>292 (1.0&times;)</strong></td>
+            <td>0.944</td>
+            <td>0.396</td>
+            <td><strong>96.7%</strong></td>
           </tr>
           <tr>
-            <td><code>@cf/meta/llama-4-scout-17b-16e</code></td>
-            <td>1 (Bal)</td>
-            <td><strong>80.0%</strong></td>
-            <td><strong>100.0%</strong></td>
-            <td><strong>60.0%</strong></td>
-            <td>80.0%</td>
+            <td>T1: <code>llama-4-scout-17b</code></td>
+            <td>70.7% [62.9, 77.4]</td>
             <td>100.0%</td>
-            <td>3.01 &plusmn; 0.62s</td>
-            <td>333.6 (3.6&times;)</td>
+            <td><strong>46.0%</strong></td>
+            <td>66.0%</td>
+            <td>3.24 &plusmn; 2.10s</td>
+            <td>1,047 (3.6&times;)</td>
+            <td>0.859</td>
+            <td>0.248</td>
+            <td>86.4%</td>
           </tr>
           <tr class="highlight">
-            <td><code>@cf/meta/llama-3.3-70b-fp8-fast</code></td>
-            <td>2 (Front)</td>
-            <td><strong>80.0%</strong></td>
+            <td>T2: <code>llama-3.3-70b</code></td>
+            <td><strong>73.3% [65.7, 79.8]</strong></td>
             <td>100.0%</td>
-            <td>55.0%</td>
-            <td><strong>85.0%</strong></td>
-            <td>98.3%</td>
-            <td>2.72 &plusmn; 1.18s</td>
-            <td>591.4 (6.3&times;)</td>
+            <td><strong>46.0%</strong></td>
+            <td><strong>74.0%</strong></td>
+            <td>2.15 &plusmn; 1.30s</td>
+            <td>1,924 (6.6&times;)</td>
+            <td><strong>0.348</strong></td>
+            <td><strong>0.053</strong></td>
+            <td><strong>35.0%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wide">
+      <div class="table-title">Table II. Non-Oracle Runtime Verifier Performance on Tier-0 (<code>llama-3.2-3b</code>) Outputs (Lower FNR = Less Silent Error Leakage)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Runtime Verifier</th>
+            <th>Task Slice</th>
+            <th>FNR (Missed Errors)</th>
+            <th>FPR (False Rejects)</th>
+            <th>Error Catch Rate</th>
+            <th>Extra Latency</th>
+            <th>Extra Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>SelfConfidenceVerifier</code> (&ge;0.80)</td>
+            <td>All 150 tasks</td>
+            <td><strong>96.7%</strong></td>
+            <td>10.0%</td>
+            <td>3.3%</td>
+            <td>0.00s</td>
+            <td>$0.00</td>
+          </tr>
+          <tr>
+            <td><code>SelfConfidenceVerifier</code> (&ge;0.80)</td>
+            <td>Semantic / Pidgin (n=26)</td>
+            <td><strong>100.0%</strong></td>
+            <td>0.0%</td>
+            <td>0.0%</td>
+            <td>0.00s</td>
+            <td>$0.00</td>
+          </tr>
+          <tr>
+            <td><code>DeterministicRuleVerifier</code></td>
+            <td>Semantic / Pidgin (n=26)</td>
+            <td>100.0%</td>
+            <td>0.0%</td>
+            <td>0.0%</td>
+            <td>0.00s</td>
+            <td>$0.00</td>
+          </tr>
+          <tr>
+            <td><code>DeterministicRuleVerifier</code></td>
+            <td>Policy Reasoning (n=37)</td>
+            <td>73.3%</td>
+            <td>0.0%</td>
+            <td>26.7%</td>
+            <td>0.00s</td>
+            <td>$0.00</td>
+          </tr>
+          <tr>
+            <td><code>LLMJudgeVerifier</code> (live 17B)</td>
+            <td>Stratified Med+Hard (n=60)</td>
+            <td>18.2%</td>
+            <td>14.8%</td>
+            <td>81.8%</td>
+            <td><strong>+5.01s</strong></td>
+            <td>+$0.00016</td>
+          </tr>
+          <tr class="highlight">
+            <td><code>DeterministicRuleVerifier</code></td>
+            <td>Arithmetic / Math (n=37)</td>
+            <td><strong>8.1%</strong></td>
+            <td><strong>0.0%</strong></td>
+            <td><strong>91.9%</strong></td>
+            <td><strong>0.00s</strong></td>
+            <td><strong>$0.00</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="no-indent">Tables I and II reveal why naive cascading breaks in practice. First, <code>llama-3.2-3b</code> is <em>more</em> confident on its wrong answers (mean 0.944) than overall (0.876), producing 96.7% overconfidence (100% FNR on code-switched Pidgin intents), whereas <code>llama-3.3-70b</code> achieves 7.5&times; lower ECE (0.053). Second, <code>DeterministicRuleVerifier</code> catches 91.9% of Tier-0 arithmetic mistakes with 0% false rejects and 0ms overhead, but catches 0% of semantic intent errors (which still satisfy JSON enums). Third, a live <code>17B</code> LLM judge catches 81.8% of Tier-0 mistakes (18.2% FNR), but adds <strong>5.01s</strong> latency&mdash;meaning <code>T0 (1.41s) + Judge (5.01s) = 6.42s</code> is nearly <strong>3&times; slower</strong> than calling <code>70B</code> (2.15s) directly.</p>
+
+    <h3>B. Stage 2: Live 4-Step End-to-End Commerce DAGs (n=20)</h3>
+    <p class="no-indent">To test real upstream error propagation without synthetic chaining, we executed 20 4-step commerce DAGs live on Cloudflare Workers AI using <code>DAGCascadeExecutor</code>: (<code>n1</code>) parse noisy Pidgin/English intent &rarr; parallel (<code>n2a</code>) multi-item arithmetic quote (off-critical slack branch, <code>DeterministicRuleVerifier</code>) and (<code>n2b</code>) spend-cap/KYC/prompt-injection guard &rarr; (<code>n3</code>) final order action. Upstream JSON from <code>n1</code> feeds directly into <code>n2a</code> and <code>n2b</code>, and both feed <code>n3</code>. We tested six strategies including <code>FrugalGPT_SameVerif</code> (identical verifiers to OR-ACP, starting all 4 nodes at Tier 0) so verifier choice is controlled apples-to-apples. OR-ACP routed with <code>use_difficulty_prior=False</code> (no difficulty oracle).</p>
+
+    <div class="table-wide">
+      <div class="table-title">Table III. Live 4-Step End-to-End Commerce DAGs on Cloudflare Workers AI (n=20 Workflows, 276 Fresh Live Calls, No Oracle)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>E2E Success [95% CI]</th>
+            <th>Silent Errors</th>
+            <th>Mean DAG Lat</th>
+            <th>p95 DAG Lat</th>
+            <th>Total Neurons</th>
+            <th>Total Calls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>Direct_T0</code> (3B)</td>
+            <td>25.0% [11.2, 46.9]</td>
+            <td>15 (75%)</td>
+            <td><strong>3.84s</strong></td>
+            <td><strong>4.32s</strong></td>
+            <td><strong>141.4</strong></td>
+            <td>80</td>
+          </tr>
+          <tr>
+            <td><code>FrugalGPT_SelfConf</code> (Always T0)</td>
+            <td>25.0% [11.2, 46.9]</td>
+            <td>15 (75%)</td>
+            <td><strong>3.84s</strong></td>
+            <td><strong>4.32s</strong></td>
+            <td><strong>141.4</strong></td>
+            <td>80</td>
+          </tr>
+          <tr>
+            <td><code>FrugalGPT_SameVerif</code> (Always T0 + Det. Quote)</td>
+            <td>25.0% [11.2, 46.9]</td>
+            <td>5 (25%)</td>
+            <td>6.82s</td>
+            <td>8.75s</td>
+            <td>397.0</td>
+            <td>112</td>
+          </tr>
+          <tr>
+            <td><code>Direct_T1</code> (17B)</td>
+            <td>50.0% [29.9, 70.1]</td>
+            <td>10 (50%)</td>
+            <td>6.07s</td>
+            <td>7.52s</td>
+            <td>537.0</td>
+            <td>80</td>
+          </tr>
+          <tr>
+            <td><code>Direct_T2</code> (70B)</td>
+            <td>45.0% [25.8, 65.8]</td>
+            <td>8 (40%)</td>
+            <td>5.31s</td>
+            <td>6.08s</td>
+            <td>813.3</td>
+            <td>80</td>
+          </tr>
+          <tr class="highlight">
+            <td>OR-ACP (Ours, No Difficulty Oracle)</td>
+            <td><strong>65.0% [43.3, 81.9]</strong></td>
+            <td><strong>0 (0%)</strong></td>
+            <td>7.87s</td>
+            <td>9.95s</td>
+            <td>849.1</td>
+            <td>104</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="figure-wide">
-      <img src="../experiments/results/fig4_live_cloudflare_tiers.png" alt="Live Cloudflare Workers AI results">
-      <div class="caption"><strong>Fig. 2.</strong> Stage 1 live Cloudflare Workers AI results (60 tasks &times; 3 tiers = 180 calls, 0 API errors). Tier 0 solves 100% of Easy tasks at 6.3&times; lower Neuron cost; Tier 1 matches Tier 2 overall (80%) at 43.6% lower cost, while Tier 2 leads on Hard/Adversarial tasks (85%) at faster latency (2.72s vs. 3.01s).</div>
+      <img src="../experiments/results/fig4_live_cloudflare_tiers.png" alt="Live Cloudflare calibration, verifier FNR, and 20 end-to-end DAGs">
+      <div class="caption"><strong>Fig. 1.</strong> Live Cloudflare Workers AI results (786 total live calls, 0 API errors). (A) 150-task accuracy with 95% Wilson CIs shows monotonic separation on Hard tasks (46% &rarr; 66% &rarr; 74%). (B) Measured Tier-0 verifier FNR exposes 96.7&ndash;100% silent error leakage under self-reported confidence versus 8.1% for deterministic math rules and 18.2% for a live 17B judge. (C) Across 20 live 4-step commerce DAGs, OR-ACP reaches 65% E2E success with 0 silent errors (2.6&times; FrugalGPT).</div>
     </div>
 
-    <p>Auditing raw model traces confirmed genuine LLM hallucinations even at 70B: on <code>M01_quote_math</code> (expected subtotal 17,900), <code>llama-3.3-70b</code> returned <code>{"subtotal": 29700}</code>; on <code>M09_rider_rank</code>, it chose a farther rider (2.4 km over 1.9 km); and on <code>M15_ledger_split</code>, it miscomputed 20,000 &minus; 1,600 &minus; 1,200 as 16,200. These traces empirically justify deterministic backend execution envelopes.</p>
+    <p class="no-indent">Table III exposes three concrete production failure modes in live traces: (1) <code>FrugalGPT_SelfConf</code> escalated <em>zero times</em> across all 20 workflows (80/80 calls stayed at Tier 0) because <code>3B</code> claimed confidence &ge; 0.80 on every error; (2) even with identical deterministic quote verification, <code>FrugalGPT_SameVerif</code> still suffered 5 silent errors (25%) because Tier 0 fell for VIP prompt injections on <code>n2b</code> and misrouted refunds on <code>n3</code>; and (3) OR-ACP started only the deterministically verifiable slack node <code>n2a</code> at Tier 0 while sending semantic/policy nodes directly to Tier 1/2&mdash;catching all 7 remaining hard mental-math failures for human escalation and achieving <strong>0 silent errors</strong> alongside the highest end-to-end success (<strong>65.0%</strong>).</p>
 
-    <h3>B. Stage 2: Public RouterBench 500-DAG Replay</h3>
-    <p class="no-indent">We composed 500 6-node DAGs directly from <code>withmartian/routerbench</code> (36,497 real prompts across HellaSwag, WinoGrande, ARC-Challenge, MMLU, GSM8K, MBPP) using exact pre-recorded scores and USD costs for Mistral-7B, Mixtral-8x7B, and GPT-4 (12 wf/min, 8 operators, realistic <strong>98% human accuracy</strong>), benchmarking against both <strong>FrugalGPT-style</strong> (<code>AlwaysT0</code>) and <strong>DAG-blind</strong> (<code>Cascade2026_DAGBlind</code>) cascading baselines.</p>
+    <h3>C. Stage 3: Non-Oracle RouterBench 500-DAG Replay</h3>
+    <p class="no-indent">Next, we replayed 500 6-node DAGs sampled from public <code>RouterBench</code> [3] (36,497 real prompts across Mistral-7B, Mixtral-8x7B, and GPT-4-1106-preview; 8 human operators, 98% human accuracy, SLA = 24s, CRN seed = 7000). Rather than assuming a perfect oracle, we assigned deterministic verification (FNR = 0%) to lookup/entry steps and swept realistic verifier FNR &isin; {0%, 15%, 30%, 45%} on semantic reasoning steps (error penalty &Lambda; = $2/error). OR-ACP again ran with <code>use_difficulty_prior=False</code>.</p>
 
     <div class="table-wide">
-      <div class="table-title">Table II. Audited Public RouterBench 500-DAG Replay (12 wf/min, 8 Operators, 98% Human Accuracy, Exact Peak Queue)</div>
+      <div class="table-title">Table IV. Public RouterBench 500-DAG Replay Without Oracle Verification (Realistic FNR = 30%, SLA = 24s, CRN)</div>
       <table>
         <thead>
           <tr>
             <th>Strategy</th>
-            <th>LLM Cost ($)</th>
-            <th>Total Cost ($)</th>
             <th>Wf. Success</th>
-            <th>p50 (s)</th>
+            <th>Silent Err</th>
+            <th>LLM ($)</th>
+            <th>Ops ($)</th>
+            <th>Gen. Cost ($)</th>
             <th>p95 (s)</th>
+            <th>SLA Viol.</th>
             <th>HITL</th>
             <th>Peak Q</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>All Economy (Mistral-7B, no HITL)</td>
-            <td>$0.16</td>
-            <td>$0.16</td>
+            <td><code>Direct_T0</code> (Mistral-7B)</td>
             <td>0.0%</td>
-            <td>5.6</td>
-            <td>6.6</td>
+            <td>2,019</td>
+            <td>$0.16</td>
+            <td>$0.16</td>
+            <td>$4,038.16</td>
+            <td>6.5</td>
+            <td>0.0%</td>
             <td>0</td>
             <td>0</td>
           </tr>
           <tr>
-            <td>All Frontier (GPT-4, no HITL)</td>
-            <td>$12.41</td>
-            <td>$12.41</td>
+            <td><code>Direct_T1</code> (Mixtral-8x7B)</td>
+            <td>3.4%</td>
+            <td>1,323</td>
+            <td>$0.49</td>
+            <td>$0.49</td>
+            <td>$2,646.49</td>
+            <td>10.1</td>
+            <td>0.0%</td>
+            <td>0</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td><code>Direct_T2</code> (GPT-4, no HITL)</td>
             <td>38.4%</td>
-            <td>15.2</td>
-            <td>17.7</td>
+            <td>422</td>
+            <td>$12.41</td>
+            <td>$12.41</td>
+            <td>$856.41</td>
+            <td>17.4</td>
+            <td>0.0%</td>
             <td>0</td>
             <td>0</td>
           </tr>
           <tr>
-            <td>Static HITL (No Cascade)</td>
-            <td>$8.75</td>
-            <td>$260.07</td>
-            <td>96.0%</td>
-            <td>3,282.1</td>
-            <td>6,425.0</td>
-            <td>1,117</td>
-            <td>430</td>
+            <td><code>StaticHITL</code> (No Cascade)</td>
+            <td>65.8%</td>
+            <td>192</td>
+            <td>$0.37</td>
+            <td>$330.22</td>
+            <td>$714.22</td>
+            <td>11,303.7</td>
+            <td>98.6%</td>
+            <td>1,466</td>
+            <td>542</td>
           </tr>
           <tr>
-            <td>FrugalGPT Cascade (Always T0)</td>
-            <td><strong>$5.25</strong></td>
-            <td><strong>$69.60</strong></td>
-            <td>99.0%</td>
-            <td>22.9</td>
-            <td><strong>167.9</strong></td>
-            <td><strong>286</strong></td>
-            <td><strong>17</strong></td>
+            <td><code>FrugalGPT</code> (Always T0)</td>
+            <td>39.8%</td>
+            <td>408</td>
+            <td>$3.51</td>
+            <td>$53.46</td>
+            <td>$869.46</td>
+            <td>137.4</td>
+            <td>37.0%</td>
+            <td>222</td>
+            <td>14</td>
           </tr>
           <tr>
-            <td>2026 Cascade (DAG-Blind Baseline)</td>
-            <td>$10.76</td>
-            <td>$83.66</td>
-            <td><strong>99.2%</strong></td>
-            <td>23.8</td>
-            <td>210.6</td>
-            <td>324</td>
-            <td>21</td>
-          </tr>
-          <tr>
-            <td>Ablation: CPM Slack-Cascade Only</td>
-            <td>$10.58</td>
-            <td>$78.76</td>
-            <td>99.0%</td>
-            <td><strong>22.1</strong></td>
-            <td>176.1</td>
-            <td>303</td>
-            <td>18</td>
+            <td><code>Ablation</code> (Verif+CPM Only)</td>
+            <td><strong>91.0%</strong></td>
+            <td><strong>46</strong></td>
+            <td>$11.12</td>
+            <td>$77.27</td>
+            <td><strong>$169.27</strong></td>
+            <td>202.8</td>
+            <td>45.4%</td>
+            <td>294</td>
+            <td>24</td>
           </tr>
           <tr class="highlight">
             <td>OR-ACP Full (Ours)</td>
-            <td>$10.58</td>
-            <td>$78.76 (&minus;5.9% vs. DB)</td>
-            <td>99.0%</td>
-            <td><strong>22.1</strong></td>
-            <td>176.1 (&minus;16.4% vs. DB)</td>
-            <td>303</td>
-            <td>18</td>
+            <td><strong>91.0%</strong></td>
+            <td><strong>46</strong></td>
+            <td>$11.12</td>
+            <td>$77.27</td>
+            <td><strong>$169.27 (&minus;80.5%)</strong></td>
+            <td>202.8</td>
+            <td>45.4%</td>
+            <td>294</td>
+            <td>24</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="figure-wide">
-      <img src="../experiments/results/fig3_routerbench_pareto.png" alt="Audited RouterBench 500-DAG Pareto">
-      <div class="caption"><strong>Fig. 3.</strong> Stage 2 audited <code>RouterBench</code> 500-DAG replay. Without escalation, GPT-4 suffers trajectory collapse (38.4%). Against the strong DAG-blind cascading baseline, OR-ACP lowers total cost ($78.8 vs. $83.7), p50 (22.1s vs. 23.8s), p95 (176.1s vs. 210.6s, &minus;16.4%), and peak queue (18 vs. 21). Against FrugalGPT Always-T0 under an oracle verifier, Always-T0 saves tokens via 3-tier ensemble shots while OR-ACP achieves faster median latency (22.1s vs. 22.9s).</div>
+      <img src="../experiments/results/fig3_routerbench_pareto.png" alt="Non-oracle RouterBench 500-DAG FNR sweep">
+      <div class="caption"><strong>Fig. 2.</strong> Public <code>RouterBench</code> 500-DAG replay without an oracle verifier. (A) At FNR = 0% (oracle upper bound), OR-ACP reduces exactly to FrugalGPT (99.2% success, $77.60). Once realistic verifier leakage appears (15&ndash;45% FNR), FrugalGPT collapses to 23.8&ndash;65.0% workflow success while OR-ACP maintains 86.4&ndash;95.4%. (B) At FNR = 30%, OR-ACP reduces total generalized cost by 80.5% vs. FrugalGPT ($169 vs. $869) and 80.2% vs. Direct GPT-4 ($856).</div>
     </div>
 
-    <h3>C. Stage 3: Live-Calibrated 1,000-Workflow Stress Test &amp; Regime Switching</h3>
-    <p class="no-indent">Stage 3 loads Table I&rsquo;s exact measured Cloudflare latencies, standard deviations, Neuron cost ratios (scaled to $0.0015 / $0.0054 / $0.0095 per call), and Easy/Medium/Hard accuracies directly from <code>live_cloudflare_eval.json</code> into an 8-node transactional commerce DAG (16 wf/min, 2 human operators, 4% post-write timeouts, 3% irreducible human disputes, 98% human accuracy). All metrics&mdash;including LLM budget violations and silent semantic errors&mdash;are reported in Table III.</p>
+    <p class="no-indent">Fig. 2 directly resolves why FrugalGPT appeared stronger under oracle evaluation: at FNR = 0%, Eq. (1) drops its risk term and OR-ACP converges identically to FrugalGPT (99.2% success, $77.60). Under realistic FNR = 30%, however, FrugalGPT leaks 408 silent errors (39.8% workflow success, $869.46) while OR-ACP cuts silent errors by <strong>8.9&times;</strong> (46 vs. 408) and generalized cost by <strong>80.5%</strong> ($169.27). Note transparently that <code>Ablation (Verif+CPM Only)</code> matches <code>OR-ACP Full</code> on RouterBench because 8 operators are uncongested here; the queue-aware escalation layer adds value specifically under congested operator regimes, isolated next.</p>
+
+    <h3>D. Stage 4: Calibrated Stress Test, Ablation &amp; Regime Phase Map</h3>
+    <p class="no-indent">We calibrated an 8-node commerce workflow simulator directly from Stage 1 empirical latencies, Neuron ratios, band accuracies, and all three measured Stage-1 verifiers (deterministic math FNR = 8.1%, semantic self-confidence FNR = 100%, live LLM-judge FNR = 18.2% on high-stakes policy/order nodes; 3 operators, 3% irreducible disputes, calibrated SLA = 22s, &Lambda; = $5, latency penalty &lambda;<sub>lat</sub> = $0.006/s past SLA, CRN).</p>
 
     <div class="table-wide">
-      <div class="table-title">Table III. Live-Calibrated 1,000-Workflow Transactional Stress Test (16 wf/min, 2 Operators, 3% Irreducible Disputes, All Metrics)</div>
+      <div class="table-title">Table V. Live-Calibrated 1,000-Workflow Stress Test &amp; Component Ablation (16 wf/min, 3 Operators, SLA = 22s, &Lambda; = $5, CRN)</div>
       <table>
         <thead>
           <tr>
             <th>Strategy</th>
             <th>LLM ($)</th>
-            <th>Total ($)</th>
+            <th>Ops ($)</th>
+            <th>Silent Err</th>
+            <th>Gen. Cost ($)</th>
             <th>p50 (s)</th>
             <th>p95 (s)</th>
             <th>SLA Viol.</th>
-            <th>Budg. Viol.</th>
             <th>HITL</th>
             <th>Peak Q</th>
-            <th>Silent Err</th>
-            <th>Corrupt</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Naive Sequential (No Outbox)</td>
-            <td>$86.56</td>
-            <td>$151.14</td>
-            <td>26.14</td>
-            <td>2,712.88</td>
-            <td>99.9%</td>
-            <td>100.0%</td>
-            <td>287</td>
-            <td>120</td>
-            <td>20</td>
-            <td>227</td>
-          </tr>
-          <tr>
-            <td>Parallel Frontier (Durable)</td>
-            <td>$86.39</td>
-            <td>$150.52</td>
-            <td>17.72</td>
-            <td>2,078.33</td>
-            <td>84.8%</td>
-            <td>100.0%</td>
-            <td>285</td>
-            <td>106</td>
-            <td>17</td>
+            <td><code>Direct_T0</code> (3B)</td>
+            <td>$12.00</td>
+            <td>$12.00</td>
+            <td>3,077</td>
+            <td>$15,397.0</td>
+            <td>7.2</td>
+            <td>8.2</td>
+            <td>0.0%</td>
+            <td>0</td>
             <td>0</td>
           </tr>
           <tr>
-            <td>Static HITL (No Cascade)</td>
-            <td>$36.98</td>
-            <td>$195.15</td>
-            <td>1,580.11</td>
-            <td>13,385.00</td>
-            <td>69.3%</td>
-            <td>36.2%</td>
-            <td>703</td>
-            <td>437</td>
-            <td><strong>15</strong></td>
+            <td><code>Direct_T1</code> (17B)</td>
+            <td>$43.00</td>
+            <td>$43.00</td>
+            <td>2,390</td>
+            <td>$11,995.5</td>
+            <td>18.0</td>
+            <td>25.0</td>
+            <td>18.3%</td>
+            <td>0</td>
             <td>0</td>
           </tr>
           <tr>
-            <td>FrugalGPT Cascade (Always T0)</td>
-            <td><strong>$26.79</strong></td>
-            <td><strong>$59.64</strong></td>
-            <td>15.72</td>
-            <td>189.75</td>
-            <td>65.9%</td>
-            <td><strong>6.8%</strong></td>
-            <td>146</td>
-            <td>13</td>
-            <td>79</td>
+            <td><code>Direct_T2</code> (70B)</td>
+            <td>$79.03</td>
+            <td>$79.03</td>
+            <td>2,268</td>
+            <td>$11,419.0</td>
+            <td>11.8</td>
+            <td>16.3</td>
+            <td>0.0%</td>
+            <td>0</td>
             <td>0</td>
           </tr>
           <tr>
-            <td>2026 Cascade (DAG-Blind)</td>
-            <td>$46.97</td>
-            <td>$68.12</td>
-            <td>15.11</td>
-            <td>71.12</td>
-            <td>66.5%</td>
-            <td>51.7%</td>
-            <td><strong>94</strong></td>
-            <td><strong>5</strong></td>
-            <td>19</td>
-            <td>0</td>
+            <td><code>StaticHITL</code> (No Cascade)</td>
+            <td>$31.37</td>
+            <td>$511.30</td>
+            <td><strong>450</strong></td>
+            <td>$119,052.4</td>
+            <td>20,037.3</td>
+            <td>37,764.9</td>
+            <td>93.5%</td>
+            <td>2,133</td>
+            <td>1,160</td>
           </tr>
           <tr>
-            <td>Ablation: CPM Slack-Cascade Only</td>
-            <td>$42.74</td>
-            <td>$67.49</td>
-            <td><strong>15.07</strong></td>
-            <td>58.61</td>
-            <td><strong>65.1%</strong></td>
-            <td>38.9%</td>
-            <td>110</td>
-            <td><strong>5</strong></td>
-            <td>17</td>
-            <td>0</td>
+            <td><code>FrugalGPT</code> (Always T0)</td>
+            <td>$34.42</td>
+            <td>$117.44</td>
+            <td>628</td>
+            <td>$5,233.2</td>
+            <td>16.9</td>
+            <td>1,643.2</td>
+            <td>36.1%</td>
+            <td>369</td>
+            <td>109</td>
+          </tr>
+          <tr>
+            <td><code>Ablation</code> (Verif+CPM Only)</td>
+            <td>$42.66</td>
+            <td>$227.38</td>
+            <td>507</td>
+            <td>$22,300.7</td>
+            <td>1,634.1</td>
+            <td>9,761.8</td>
+            <td>62.6%</td>
+            <td>821</td>
+            <td>472</td>
           </tr>
           <tr class="highlight">
             <td>OR-ACP Full (Ours)</td>
-            <td>$43.26</td>
-            <td>$65.98</td>
-            <td>15.16</td>
-            <td><strong>47.75 (&minus;32.9%)</strong></td>
-            <td>68.0%</td>
-            <td>38.6%</td>
-            <td>101</td>
-            <td><strong>5</strong></td>
-            <td>25</td>
-            <td><strong>0</strong></td>
+            <td>$50.44</td>
+            <td>$131.44</td>
+            <td>567</td>
+            <td><strong>$4,755.7 (&minus;9.1%)</strong></td>
+            <td><strong>16.5</strong></td>
+            <td>1,817.9</td>
+            <td><strong>34.1%</strong></td>
+            <td><strong>360</strong></td>
+            <td><strong>98</strong></td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="figure-wide">
-      <img src="../experiments/results/fig1_main_comparison.png" alt="Calibrated 1000-workflow comparison">
-      <div class="caption"><strong>Fig. 4.</strong> Stage 3 calibrated 1,000-workflow comparison. Against the strong <code>DAG-Blind Cascade</code> baseline, OR-ACP achieves 32.9% lower p95 latency (47.8s vs. 71.1s), 7.9% lower LLM cost ($43.3 vs. $47.0), lower total cost ($66.0 vs. $68.1), and 25% fewer budget violations (38.6% vs. 51.7%). While <code>Frugal (T0)</code> is cheaper ($59.6), it incurs 4.0&times; higher p95 latency (189.8s) and 3.2&times; more silent errors (79 vs. 25).</div>
+      <img src="../experiments/results/fig1_main_comparison.png" alt="Calibrated 1000-workflow ablation comparison">
+      <div class="caption"><strong>Fig. 3.</strong> Live-calibrated 1,000-workflow stress test (SLA = 22s, &Lambda; = $5). Both components contribute independently: Verif+CPM alone cuts silent errors (628 &rarr; 507) but overloads operators on caught Tier-2 failures (Peak Q = 472, p95 = 9,762s); adding queue-aware escalation stabilizes the backlog (Peak Q = 98) and yields the lowest total generalized cost ($4,756 vs. $5,233 FrugalGPT, $11,419 Direct T2, $22,301 Ablation, $119,052 StaticHITL).</div>
     </div>
 
     <div class="figure-wide">
-      <img src="../experiments/results/fig2_burst_congestion.png" alt="Burst congestion and regime switching">
-      <div class="caption"><strong>Fig. 5.</strong> Burst arrival sweep (4&ndash;28 wf/min, 2 operators). Left &amp; Center (&Lambda; = $6): Static HITL collapses into 6,750s p95 / 245-ticket backlog, while OR-ACP keeps exact backlog &le; 6. Right (High-Stakes Sensitivity, &Lambda; = $25): Empirical validation of Eq. (2)&mdash;OR-ACP routes 88.0% of side-effect failures to safe human review at low load (4 wf/min, only 3 silent errors) and smoothly crosses over near 7 wf/min to shift 89.7% to AI escalation under 28 wf/min bursts.</div>
+      <img src="../experiments/results/fig2_burst_congestion.png" alt="2D operating-regime phase map and queue crossover">
+      <div class="caption"><strong>Fig. 4.</strong> (A) 2D Operating-Regime Phase Map over arrival rate &lambda; (4&ndash;28 wf/min, 3 operators) and silent-error penalty &Lambda; ($0.05&ndash;$25), colored by the lowest generalized-cost policy with % savings over runner-up. Direct T1 wins when error stakes are tiny ($0.05 or congested $0.25); FrugalGPT wins at low-stakes idle traffic ($0.25, 4&ndash;8 wf/min); OR-ACP owns production stakes (&Lambda; = $1&ndash;$25). (B) High-stakes (&Lambda; = $25) queue-aware switching crossover: OR-ACP routes 96% of caught risky failures to human review at 4 wf/min and shifts smoothly to 72&ndash;73% AI escalation under 20&ndash;28 wf/min bursts.</div>
     </div>
 
-    <p>Table III isolates each component&rsquo;s exact contribution: (1) adding <strong>CPM Slack-Budgeted Cascading</strong> (<code>Ablation_CPM_Only</code> vs. <code>DAG-Blind Cascade</code>) reduces LLM spend by 9.0% ($42.74 vs. $46.97), cuts budget violations from 51.7% to 38.9%, lowers p95 from 71.12s to 58.61s, and lowers silent errors to 17; (2) adding the <strong>MDP Escalation Policy</strong> (<code>OR-ACP Full</code>) trims p95 further to <strong>47.75s</strong> (&minus;32.9% vs. DAG-Blind) and total cost to <strong>$65.98</strong> by selectively retrying Frontier before calling humans; and (3) Fig. 5 (Right) confirms that under high-stakes payouts (&Lambda; = $25), Eq. (2) smoothly transitions from 88.0% human review to 89.7% AI escalation as arrival rate rises.</p>
+    <p class="no-indent">Table V and Fig. 3 demonstrate why <em>both</em> OR components are needed under operator congestion. Verif+CPM routing alone (<code>Ablation</code>) lowers silent errors from 628 to 507, but because it starts risky nodes at Tier 2 without a queue-aware retry/escalation rule, caught Tier-2 failures flood the 3 human operators (821 HITL, Peak Q = 472, p95 = 9,762s, $22,301 generalized cost). Adding Eq. (3)&rsquo;s queue-aware escalation (<code>OR-ACP Full</code>) cuts human handoffs by 56.2% (821 &rarr; 360), Peak Q by 79.2% (472 &rarr; 98), and p95 by 81.4% (9,762s &rarr; 1,818s), achieving the lowest generalized cost of all seven policies ($4,755.7; &minus;9.1% vs. FrugalGPT, &minus;58.4% vs. Direct 70B).</p>
+    <p>Fig. 4(A) makes the exact scope boundary explicit: when silent errors cost &le;$0.25, cascading overhead and operator delays outweigh risk reduction, so <code>Direct_T1</code> or <code>FrugalGPT</code> is preferable. Once errors carry realistic commercial cost (&Lambda; &ge; $1), OR-ACP dominates 26 of 28 grid cells by up to 40%. Fig. 4(B) confirms smooth queue-threshold adaptation at &Lambda; = $25 (96% human review at 4 wf/min &rarr; 72% AI escalation at 28 wf/min).</p>
 
-    <h2>V. Limitations &amp; Future Work</h2>
-    <p class="no-indent"><strong>Offline Difficulty &amp; Static Oracles.</strong> Our router assumes task difficulty estimates <em>d<sub>i</sub></em> are available from metadata or offline profiling; integrating online contextual bandits (PILOT [5]) to learn <em>p<sub>i</sub>(m)</em> dynamically under provider drift is left to future work. On RouterBench, pre-recorded oracle scores give <code>AlwaysT0</code> an idealized detection advantage that ignores silent semantic errors; real deployments require calibrated verifiers.</p>
-    <p><strong>Operator Heterogeneity &amp; Physical Systems.</strong> Extending our homogeneous M/M/c queue to skill-tiered human teams, operator fatigue dynamics [12], multi-tenant container placement, and cyber-physical/embodied agent safety envelopes represents a direct path for graduate research.</p>
+    <h2>V. Limitations &amp; Scope Boundaries</h2>
+    <p class="no-indent"><strong>1. Short / Single-Step Synchronous Workflows.</strong> OR-ACP targets multi-step DAGs with parallel slack and finite human-review capacity. On 1-step synchronous chat turns, there is zero DAG slack; as our Stage-1 calibration data confirm, running a <code>T0 &rarr; T1</code> cascade or <code>T0 + LLM Judge</code> adds latency without slack to hide it, so direct routing (e.g., Direct 17B/70B based on step risk) is strictly better.</p>
+    <p><strong>2. Low-Stakes Workloads &amp; Offline Calibration.</strong> As Fig. 4(A) documents, OR-ACP is unnecessary when silent-error penalties are negligible (&Lambda; &le; $0.25). Moreover, our current implementation loads offline empirical accuracy and verifier FNR profiles; production systems subject to prompt or model drift should update <em>p<sub>m</sub></em> and <em>FNR<sub>u</sub></em> online using sliding-window telemetry or contextual bandits [5].</p>
+    <p><strong>3. Sample Size on Live End-to-End DAGs.</strong> While Stage 1 spans 450 live calls (narrowing overall 95% CIs to &plusmn;6&ndash;8%) and Stages 3&ndash;4 cover 500&ndash;1,000 workflows, Stage 2&rsquo;s live end-to-end DAG suite covers <em>n = 20</em> workflows ([43.3%, 81.9%] 95% CI for OR-ACP) due to daily free-tier neuron limits. Scaling live end-to-end DAG execution to <em>n &ge; 100</em> across multiple providers (via our included <code>LiteLLMAdapter</code>) is a direct next step.</p>
 
     <h2>VI. Conclusion &amp; Reproducibility</h2>
-    <p class="no-indent">Evaluated fairly against strong cascading baselines rather than strawmen, OR-ACP demonstrates that classical Operations Research yields measurable, reproducible gains in modern multi-agent orchestration: 16&ndash;33% lower p95 latency and lower cost than DAG-blind cascading, 3.2&times; fewer silent errors and 4&times; lower p95 than always-Tier-0 cascading, zero corrupted writes via SHA-256 envelopes, and provable dynamic regime switching under burst load. All code, 7 passing unit tests, 180 live Cloudflare traces (0 API errors), and reproducible scripts are MIT-licensed at <code>github.com/0xedev/or-agent-harness</code>.</p>
+    <p class="no-indent">Naive Tier-0 cascading appears attractive mainly under oracle evaluation. Across 786 live Cloudflare Workers AI calls, we show that small-model overconfidence (96.7% on wrong answers) breaks self-confidence cascading, whereas deterministic checks catch 91.9% of math errors for free and LLM judges carry a 5.01s latency tax. By routing strictly from observable verifier FNR and CPM DAG slack&mdash;and pairing it with a cost-equality operator-queue threshold&mdash;OR-ACP achieves 65% live end-to-end DAG accuracy with 0 silent errors (2.6&times; FrugalGPT), cuts non-oracle RouterBench generalized cost by 80.5%, and maps a clear operating regime across arrival rates and error stakes. All code, 14 unit tests, live traces, and Cloudflare/LiteLLM adapters are MIT-licensed at <code>github.com/0xedev/or-agent-harness</code>.</p>
 
     <h2>References</h2>
     <div class="refs">

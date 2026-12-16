@@ -1,55 +1,109 @@
-# OR-ACP: Operations Research as an Agentic Control Plane (`or-agent-harness`)
+# OR-ACP (`or-agent-harness`): Verification- and Slack-Aware Routing for Multi-Agent Workflows
 
-A lightweight, zero-dependency Python Operations Research decision layer that sits between durable execution engines (**Temporal**, **Restate**) and multi-provider LLM gateways (**LiteLLM**, **Portkey**, **Cloudflare Workers AI**) to jointly optimize multi-agent latency, cost, human-operator congestion, and transactional safety.
+A lightweight, zero-dependency Python library for routing and escalating multi-step LLM workflow DAGs under **imperfect runtime verification** and **finite human-operator queues**, with working **`CloudflareWorkersAIAdapter`** and **`LiteLLMAdapter`** integrations.
 
-- **Paper PDF (5-page IEEE format, audited v2):** [`paper/OR_Agent_Control_Plane.pdf`](paper/OR_Agent_Control_Plane.pdf)
-- **Core Library:** `src/or_harness/` (`dag.py`, `router.py`, `escalation.py`, `envelope.py`)
-- **Tests:** 7/7 passing (`python -m unittest discover -s tests -v`), including exact queue-backlog invariants and dynamic idle-vs-congested MDP switching.
+- **Technical Report / Preprint PDF:** [`paper/OR_Agent_Control_Plane.pdf`](paper/OR_Agent_Control_Plane.pdf)
+- **Core Library:** `src/or_harness/` (`dag.py`, `router.py`, `verifiers.py`, `escalation.py`, `executor.py`, `envelope.py`)
+- **Provider Adapters:** `src/or_harness/adapters/` (`cloudflare.py`, `litellm_adapter.py`)
+- **Tests:** `14/14` passing (`python -m unittest discover -s tests -v`)
 
-## Audited Three-Stage Results
+## Core Finding: Why Naive Tier-0 Cascading Breaks Without an Oracle
 
-### 1. Live Cloudflare Workers AI Evaluation (60 Tasks &times; 3 Tiers = 180 Real Calls, 0 API Errors)
-| Model Tier | Overall | Easy (20) | Medium (20) | Hard/Adv (20) | Raw JSON | Mean &plusmn; SD Lat. | Total Neurons |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `llama-3.2-3b` (Tier 0) | 61.7% | **100.0%** | 40.0% | 45.0% | 100.0% | **1.87 &plusmn; 0.22s** | **93.2 (1.0x)** |
-| `llama-4-scout-17b` (Tier 1) | **80.0%** | **100.0%** | **60.0%** | 80.0% | 100.0% | 3.01 &plusmn; 0.62s | 333.6 (3.6x) |
-| `llama-3.3-70b` (Tier 2) | **80.0%** | **100.0%** | 55.0% | **85.0%** | 98.3% | 2.72 &plusmn; 1.18s | 591.4 (6.3x) |
+Offline cascading papers (e.g., FrugalGPT) typically assume an idealized oracle verifier that catches every small-model error. Measuring three live Cloudflare Workers AI tiers across 150 commerce, dispatch, and policy tasks (450 inference calls + 60 live LLM-Judge calls, 0 API errors) reveals why that fails in practice:
 
-### 2. Public `RouterBench` 500-DAG Replay (8 Operators, 98% Human Accuracy, Fair Cascading Baselines)
-| Strategy | LLM Cost | Total Cost | Wf. Success | p50 | p95 | HITL | Peak Q |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| All Economy (`Mistral-7B`, no HITL) | \$0.16 | \$0.16 | 0.0% | 5.6s | 6.6s | 0 | 0 |
-| All Frontier (`GPT-4`, no HITL) | \$12.41 | \$12.41 | 38.4% | 15.2s | 17.7s | 0 | 0 |
-| Static HITL (No Cascade) | \$8.75 | \$260.07 | 96.0% | 3,282.1s | 6,425.0s | 1,117 | 430 |
-| FrugalGPT Cascade (Always T0) | **\$5.25** | **\$69.60** | 99.0% | 22.9s | **167.9s** | **286** | **17** |
-| 2026 Cascade (DAG-Blind Baseline) | \$10.76 | \$83.66 | **99.2%** | 23.8s | 210.6s | 324 | 21 |
-| **OR-ACP Full (Ours)** | \$10.58 | \$78.76 (-5.9% vs. DB) | 99.0% | **22.1s** | 176.1s (-16.4% vs. DB) | 303 | 18 |
+- **`llama-3.2-3b` reports confidence &ge; 0.80 on 96.7% of its wrong answers** (`ECE = 0.396`; `100.0%` false-negative rate on Nigerian Pidgin / code-switched intent tasks).
+- **Deterministic rule checks** catch **91.9%** of Tier-0 arithmetic mistakes at `0ms` latency and `USD 0` extra cost (`8.1%` FNR, `0%` FPR), but catch `0%` of semantic intent misclassifications.
+- **A live `17B` LLM-Judge** catches **81.8%** of Tier-0 mistakes (`18.2%` FNR), but adds **5.01s** latency—making `T0 (1.41s) + Judge (5.01s)` nearly 3x slower than calling `70B (2.15s)` directly.
 
-### 3. Live-Calibrated 1,000-Workflow Stress Test (16 wf/min, 2 Operators, 3% Irreducible Disputes)
-| Strategy | LLM (USD) | Total (USD) | p50 (s) | p95 (s) | SLA Viol. | Budg. Viol. | HITL | Peak Q | Silent Err | Corrupt |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Naive Sequential | \$86.56 | \$151.14 | 26.14 | 2,712.88 | 99.9% | 100.0% | 287 | 120 | 20 | 227 |
-| Parallel Frontier | \$86.39 | \$150.52 | 17.72 | 2,078.33 | 84.8% | 100.0% | 285 | 106 | 17 | 0 |
-| Static HITL (No Cascade) | \$36.98 | \$195.15 | 1,580.11 | 13,385.00 | 69.3% | 36.2% | 703 | 437 | **15** | 0 |
-| FrugalGPT Cascade (Always T0) | **\$26.79** | **\$59.64** | 15.72 | 189.75 | 65.9% | **6.8%** | 146 | 13 | 79 | 0 |
-| 2026 Cascade (DAG-Blind) | \$46.97 | \$68.12 | 15.11 | 71.12 | 66.5% | 51.7% | **94** | **5** | 19 | 0 |
-| Ablation: CPM Slack Only | \$42.74 | \$67.49 | **15.07** | 58.61 | **65.1%** | 38.9% | 110 | **5** | 17 | 0 |
-| **OR-ACP Full (Ours)** | \$43.26 | \$65.98 | 15.16 | **47.75 (-32.9%)** | 68.0% | 38.6% | 101 | **5** | 25 | **0** |
+**OR-ACP** solves this without hand-labeled per-step difficulty priors (`use_difficulty_prior=False`):
+1. **Verification-Aware Starting Tiers:** Starts cheap at Tier 0 *only* on steps with low-FNR verification (e.g., deterministic schema/arithmetic rules), while skipping Tier 0 on noisy semantic steps when expected silent-error risk outweighs token savings.
+2. **CPM Critical-Path Crashing:** Lets off-critical parallel branches (`slack > 0`) absorb cascade retries inside free float, upgrading only zero-slack critical-path nodes to meet workflow SLAs under hard budgets.
+3. **Queue-Aware Escalation:** Compares AI retry/escalation against live wait time `W_H(t)` in a discrete-event *c*-server FIFO human-operator queue using a cost-equality threshold `W*(u)`.
+
+## Experimental Summary
+
+### 1. Live Cloudflare Workers AI Calibration (150 Tasks &times; 3 Tiers = 450 Calls, 0 API Errors)
+| Model Tier | Overall [95% CI] | Easy (50) | Med (50) | Hard (50) | Mean Lat | Neurons | Conf (Wrong) | ECE | Overconf@0.8 |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `cf-llama-3.2-3b` (T0) | 60.0% [52.0, 67.5] | 100.0% | 34.0% | 46.0% | **1.41s** | **292 (1.0x)** | 0.944 | 0.396 | **96.7%** |
+| `cf-llama-4-scout-17b` (T1) | 70.7% [62.9, 77.4] | 100.0% | **46.0%** | 66.0% | 3.24s | 1,047 (3.6x) | 0.859 | 0.248 | 86.4% |
+| `cf-llama-3.3-70b` (T2) | **73.3% [65.7, 79.8]** | 100.0% | **46.0%** | **74.0%** | 2.15s | 1,924 (6.6x) | **0.348** | **0.053** | **35.0%** |
+
+### 2. Live 4-Step End-to-End Commerce DAGs (n=20, 276 Fresh Live Calls, No Oracle)
+| Strategy | E2E Success [95% CI] | Silent Errors | Mean Lat | p95 Lat | Total Neurons |
+| :--- | :---: | ---: | ---: | ---: | ---: |
+| `Direct_T0` (3B) | 25.0% [11.2, 46.9] | 15 (75%) | **3.84s** | **4.32s** | **141.4** |
+| `FrugalGPT_SelfConf` (Always T0) | 25.0% [11.2, 46.9] | 15 (75%) | **3.84s** | **4.32s** | **141.4** |
+| `FrugalGPT_SameVerif` (Always T0 + Det. Quote) | 25.0% [11.2, 46.9] | 5 (25%) | 6.82s | 8.75s | 397.0 |
+| `Direct_T1` (17B) | 50.0% [29.9, 70.1] | 10 (50%) | 6.07s | 7.52s | 537.0 |
+| `Direct_T2` (70B) | 45.0% [25.8, 65.8] | 8 (40%) | 5.31s | 6.08s | 813.3 |
+| **OR-ACP (Ours, No Difficulty Oracle)** | **65.0% [43.3, 81.9]** | **0 (0%)** | 7.87s | 9.95s | 849.1 |
+
+### 3. Non-Oracle `RouterBench` 500-DAG Replay (Realistic FNR = 30%, SLA = 24s, CRN)
+| Strategy | Wf. Success | Silent Err | LLM (USD) | Ops (USD) | Gen. Cost (USD) | p95 (s) | HITL | Peak Q |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Direct_T2` (GPT-4, no HITL) | 38.4% | 422 | 12.41 | 12.41 | 856.41 | 17.4 | 0 | 0 |
+| `StaticHITL` (No Cascade) | 65.8% | 192 | 0.37 | 330.22 | 714.22 | 11,303.7 | 1,466 | 542 |
+| `FrugalGPT` (Always T0) | 39.8% | 408 | **3.51** | **53.46** | 869.46 | 137.4 | 222 | 14 |
+| **OR-ACP Full (Ours)** | **91.0%** | **46** | 11.12 | 77.27 | **169.27 (-80.5%)** | 202.8 | 294 | 24 |
+
+*(Under an idealized oracle `FNR = 0%`, OR-ACP converges identically to FrugalGPT: `99.2%` success, `USD 77.60`.)*
+
+### 4. Live-Calibrated 1,000-Workflow Stress Test (16 wf/min, 3 Operators, SLA = 22s, &Lambda; = USD 5)
+| Strategy | LLM (USD) | Ops (USD) | Silent Err | Gen. Cost (USD) | p50 (s) | p95 (s) | SLA Viol. | HITL | Peak Q |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Direct_T1` (17B) | 43.00 | 43.00 | 2,390 | 11,995.5 | 18.0 | 25.0 | 18.3% | 0 | 0 |
+| `Direct_T2` (70B) | 79.03 | 79.03 | 2,268 | 11,419.0 | 11.8 | 16.3 | 0.0% | 0 | 0 |
+| `StaticHITL` | 31.37 | 511.30 | **450** | 119,052.4 | 20,037.3 | 37,764.9 | 93.5% | 2,133 | 1,160 |
+| `FrugalGPT` (Always T0) | **34.42** | **117.44** | 628 | 5,233.2 | 16.9 | **1,643.2** | 36.1% | 369 | 109 |
+| `Ablation` (Verif+CPM Only) | 42.66 | 227.38 | 507 | 22,300.7 | 1,634.1 | 9,761.8 | 62.6% | 821 | 472 |
+| **OR-ACP Full (Ours)** | 50.44 | 131.44 | 567 | **4,755.7 (-9.1%)** | **16.5** | 1,817.9 | **34.1%** | **360** | **98** |
+
+## Quick Usage (LiteLLM or Cloudflare Workers AI)
+```python
+from or_harness import (
+    DAGCascadeExecutor,
+    DEFAULT_MODEL_CATALOG,
+    DeterministicRuleVerifier,
+    TaskNode,
+    VerifierType,
+    WorkflowDAG,
+)
+from or_harness.adapters import LiteLLMAdapter  # or CloudflareWorkersAIAdapter
+
+dag = WorkflowDAG.from_nodes(
+    "order_flow",
+    [
+        TaskNode("intent", "Parse Intent", verifier_type=VerifierType.SELF_CONFIDENCE, verifier_fnr=0.95),
+        TaskNode("quote", "Quote Math", ("intent",), verifier_type=VerifierType.DETERMINISTIC, verifier_fnr=0.0),
+    ],
+    sla_latency_sec=15.0,
+)
+adapter = LiteLLMAdapter()  # requires `pip install litellm`
+executor = DAGCascadeExecutor(adapter, DEFAULT_MODEL_CATALOG, system_prompt="Return raw JSON.")
+```
 
 ## Reproduce Everything
 ```bash
-# 1. Unit tests (7/7)
+# 1. Unit tests (14/14: CPM, verifiers, queue invariants, Cloudflare & LiteLLM adapters)
 python -m unittest discover -s tests -v
 
-# 2. Live 60-task Cloudflare Workers AI eval (requires authenticated `cf` CLI)
+# 2. Live 150-task Cloudflare calibration + 60 live LLM-Judge calls
 python experiments/live_eval_cloudflare.py
 
-# 3. Public RouterBench 500-DAG replay (reads routerbench_0shot.pkl)
+# 3. Live 20 end-to-end 4-step commerce DAGs on Cloudflare Workers AI
+python experiments/live_dag_eval.py
+python experiments/plot_live_eval_v3.py
+
+# 4. Non-oracle RouterBench 500-DAG replay (requires routerbench_0shot.pkl)
 python experiments/routerbench_dag_eval.py
 
-# 4. Calibrated 1,000-workflow stress test, high-stakes sensitivity & figures
+# 5. Calibrated 1,000-workflow stress test, 2D regime phase map & crossover plot
 python experiments/benchmark.py
 ```
+
+## Scope & Limitations
+OR-ACP is designed for **multi-step workflow DAGs** with parallel slack, mixed verifiers, and finite human-review capacity. On **1-step synchronous chat turns** or **low-stakes tasks** (`error penalty <= USD 0.25`), our phase map shows that direct routing (`Direct_T1`) or simple `FrugalGPT` is simpler and cheaper.
 
 ## License
 MIT
