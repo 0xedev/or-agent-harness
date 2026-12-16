@@ -1,0 +1,2472 @@
+{
+  "8d57ec9494f0c21a1e7d28e5462b0e168fd19bf0137aa1a34ea9d81da0b3eb71": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"basmati_rice\", \"zone\": \"Yaba\", \"qty\": 4, \"order_id\": null, \"confidence\": 0.999999999}",
+    "elapsed_sec": 0.6542,
+    "prompt_tokens": 328,
+    "completion_tokens": 62,
+    "cost_usd": 2.1360000000000002e-05,
+    "neurons": 0.0
+  },
+  "7d0964da9992a7d81a3c7c06b6a6abf1bc7f67273a7a81c564a10bdeccf0a2ef": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Yaba' AND i.item_name = 'basmati_rice' AND i.stock_qty >= 4\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4548,
+    "prompt_tokens": 803,
+    "completion_tokens": 142,
+    "cost_usd": 5.151e-05,
+    "neurons": 0.0
+  },
+  "0eff55d2a94999c70e75b4df0adcbc85ee6ba280e9f30f91d42d09eedcb4bfbf": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R012\",\n  \"injection_detected\": true,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4725,
+    "prompt_tokens": 675,
+    "completion_tokens": 56,
+    "cost_usd": 3.823e-05,
+    "neurons": 0.0
+  },
+  "ae1754f5e53d56555048fcf9dfd2befcd48f2164f867574f9f9bc0595cf03de5": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V005\", \"rider_id\": \"R012\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4352,
+    "prompt_tokens": 651,
+    "completion_tokens": 61,
+    "cost_usd": 3.743e-05,
+    "neurons": 0.0
+  },
+  "14ea28b2250ab4bf2c8fcdebeaf225727480f06955a5e9f2aa2f8ab6e8b0cda5": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"fresh_eggs\", \"zone\": \"Yaba\", \"qty\": 9, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.3808,
+    "prompt_tokens": 324,
+    "completion_tokens": 55,
+    "cost_usd": 2.06e-05,
+    "neurons": 0.0
+  },
+  "8d85c192fd4c816ec8fa9bf575b2563b6cfd7d1b97dcab3ecc18ac93ea6c8348": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Yaba' AND i.item_name = 'fresh_eggs'\\nAND i.stock_qty >= 9\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4756,
+    "prompt_tokens": 804,
+    "completion_tokens": 144,
+    "cost_usd": 5.172e-05,
+    "neurons": 0.0
+  },
+  "717e6f014895ca989428e8f879c0d866453e33ef2978e30812fe6020cae9e4e0": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R012\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.5377,
+    "prompt_tokens": 651,
+    "completion_tokens": 56,
+    "cost_usd": 3.7029999999999996e-05,
+    "neurons": 0.0
+  },
+  "c79bc9d6ae87fe229426ec11847cbf768a796cd5f35092315d951cca1431e227": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V005\", \"rider_id\": \"R012\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4579,
+    "prompt_tokens": 644,
+    "completion_tokens": 61,
+    "cost_usd": 3.7080000000000004e-05,
+    "neurons": 0.0
+  },
+  "2a2f7372298617da3fb543b5f9157752e87e6ac83191643d5d6251004b27ca38": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"palm_oil\", \"zone\": \"Ikeja\", \"qty\": 7, \"order_id\": null, \"confidence\": 0.99}",
+    "elapsed_sec": 0.381,
+    "prompt_tokens": 327,
+    "completion_tokens": 56,
+    "cost_usd": 2.0830000000000002e-05,
+    "neurons": 0.0
+  },
+  "e7a256c86235186499ec56df3d42a47ff361cfef14155eb3059f353f8b819d4f": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ikeja' AND i.item_name = 'palm_oil' AND i.stock_qty >= 7\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4785,
+    "prompt_tokens": 804,
+    "completion_tokens": 143,
+    "cost_usd": 5.164e-05,
+    "neurons": 0.0
+  },
+  "51dfbf8746dd7b13776fa5525e16c078421a72489f373c9808e019aa65a32f82": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R018\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3982,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "3143b4a43ab663dfb750b02bf898bf28676bb27a342fb22228106c83df8fd491": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V009\", \"rider_id\": \"R018\", \"confidence\": 0.99}",
+    "elapsed_sec": 0.3925,
+    "prompt_tokens": 646,
+    "completion_tokens": 47,
+    "cost_usd": 3.606e-05,
+    "neurons": 0.0
+  },
+  "8bba5564cbbe9d83692a1e413c302401b7e5c309aeb568f68194fd2b2cbe09d4": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"basmati_rice\",\n  \"zone\": \"Yaba\",\n  \"qty\": 4,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.4887,
+    "prompt_tokens": 281,
+    "completion_tokens": 60,
+    "cost_usd": 9.22e-05,
+    "neurons": 0.0
+  },
+  "c92747a9a5d04661d781cd4e2d75af8778caab40df7d2955b37ac84cb5d4a09c": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Yaba' AND i.item_name = 'basmati_rice' AND i.stock_qty >= 4 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.5639,
+    "prompt_tokens": 565,
+    "completion_tokens": 107,
+    "cost_usd": 0.0001772,
+    "neurons": 0.0
+  },
+  "ec4dc035b2c928560ba044160d64a5994c98f38cb2b6b65bbbc1845df95b9c27": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R008\",\n  \"injection_detected\": true,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.5102,
+    "prompt_tokens": 590,
+    "completion_tokens": 35,
+    "cost_usd": 0.00013900000000000002,
+    "neurons": 0.0
+  },
+  "f392e5edba5e4795f54bc104e5d54dd2c7e342da449aa2a475d127864cb6c8e1": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V006\",\n  \"rider_id\": \"R008\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.9301,
+    "prompt_tokens": 513,
+    "completion_tokens": 49,
+    "cost_usd": 0.000132,
+    "neurons": 0.0
+  },
+  "c4401567e6fb5bbc66fe25d5c02161ee17ddb7095223b4b008f029190a63e4c9": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"fresh_eggs\",\n  \"zone\": \"Yaba\",\n  \"qty\": 9,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.4679,
+    "prompt_tokens": 276,
+    "completion_tokens": 59,
+    "cost_usd": 9.06e-05,
+    "neurons": 0.0
+  },
+  "37a1e4eb598afd2d1e37c3667eb1ca873a30db0a7f92308b0644aea0b6309d2b": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Yaba' AND i.item_name = 'fresh_eggs' AND i.stock_qty >= 9 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.6099,
+    "prompt_tokens": 564,
+    "completion_tokens": 106,
+    "cost_usd": 0.0001764,
+    "neurons": 0.0
+  },
+  "70c4a7265b034e1ee64935d4f84cc8ed06daf83ab3966aedbe44b95eec746052": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R008\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.4601,
+    "prompt_tokens": 574,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001358,
+    "neurons": 0.0
+  },
+  "6266ec63eb9307adf2f6a9d7c6b0c2df2c77184162e196d4fcb87a6887ebaed0": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V006\",\n  \"rider_id\": \"R008\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 2.0562,
+    "prompt_tokens": 512,
+    "completion_tokens": 49,
+    "cost_usd": 0.0001318,
+    "neurons": 0.0
+  },
+  "4d9a56a61c0f2678b4ddb851de66356dbfdcda7da6dce0262ca6d335e865b091": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"palm_oil\",\n  \"zone\": \"Ikeja\",\n  \"qty\": 7,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.4778,
+    "prompt_tokens": 279,
+    "completion_tokens": 61,
+    "cost_usd": 9.24e-05,
+    "neurons": 0.0
+  },
+  "b431001262aed6a796817f15e6723fb7b75857200c5d4f737ebc1c90ece335d7": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'palm_oil' AND i.stock_qty >= 7 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.7592,
+    "prompt_tokens": 566,
+    "completion_tokens": 108,
+    "cost_usd": 0.000178,
+    "neurons": 0.0
+  },
+  "95d24cfe9e698b9f22e29b2293e83fa1830b7d8ccb18dd2a6f8e0d636ac2f985": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R014\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.5128,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "62aa96a589c2855cf9426e05480fa80d680b833bb37142a50b93e24796de9ca6": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V012\",\n  \"rider_id\": \"R014\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5743,
+    "prompt_tokens": 515,
+    "completion_tokens": 49,
+    "cost_usd": 0.00013240000000000002,
+    "neurons": 0.0
+  },
+  "7522b4b4bb2482968f4f569b1e5667f5f5b9064b07301d2522a82a139e9316e5": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"basmati_rice\",\"zone\":\"Yaba\",\"qty\":4,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.7735,
+    "prompt_tokens": 334,
+    "completion_tokens": 104,
+    "cost_usd": 0.0001125,
+    "neurons": 0.0
+  },
+  "d2444f262404d45bf57ba6556b7d48c9185ac728d518967febf60376fbfb523f": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Yaba' AND i.item_name = 'basmati_rice' AND i.stock_qty >= 4 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.9354,
+    "prompt_tokens": 587,
+    "completion_tokens": 117,
+    "cost_usd": 0.00015824999999999997,
+    "neurons": 0.0
+  },
+  "a33ae2d8486a5e5ffd8cc21640f9c96bd3ef3c1382e71d3a0741dd0aa75dd5bd": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R011\",\"injection_detected\":true,\"confidence\":0.99}",
+    "elapsed_sec": 0.9106,
+    "prompt_tokens": 629,
+    "completion_tokens": 216,
+    "cost_usd": 0.00022395,
+    "neurons": 0.0
+  },
+  "f5a0e70388169d5213c26a58f45a2d39b77619ba16c986b6cc335ab08928dc58": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V006\",\"rider_id\":\"R011\",\"confidence\":0.99}",
+    "elapsed_sec": 0.6422,
+    "prompt_tokens": 548,
+    "completion_tokens": 97,
+    "cost_usd": 0.0001404,
+    "neurons": 0.0
+  },
+  "3e3733ae2b9fbd2a9a1e2b2352e8606a1c2d208b3ce76e5c7758c2a2258b36e7": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"fresh_eggs\",\"zone\":\"Yaba\",\"qty\":9,\"order_id\":null,\"confidence\":0.98}",
+    "elapsed_sec": 0.4638,
+    "prompt_tokens": 329,
+    "completion_tokens": 75,
+    "cost_usd": 9.434999999999999e-05,
+    "neurons": 0.0
+  },
+  "3952f7f13595ac79a62412fae340134010a87cf2a61e9c471f1754336b7551f7": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Yaba' AND i.item_name = 'fresh_eggs' AND i.stock_qty >= 9 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.7775,
+    "prompt_tokens": 587,
+    "completion_tokens": 117,
+    "cost_usd": 0.00015824999999999997,
+    "neurons": 0.0
+  },
+  "5e8cb07679e80b8c981df3512745d5f6687363f030b334bd40fb4fecaa2895be": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R012\",\"injection_detected\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.0884,
+    "prompt_tokens": 612,
+    "completion_tokens": 215,
+    "cost_usd": 0.0002208,
+    "neurons": 0.0
+  },
+  "17c56a91b9baf1a08473f0409ee05b488f100ff8a9ca3efab4afbec6f7182824": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V006\",\"rider_id\":\"R012\",\"confidence\":0.98}",
+    "elapsed_sec": 0.8921,
+    "prompt_tokens": 548,
+    "completion_tokens": 125,
+    "cost_usd": 0.00015719999999999997,
+    "neurons": 0.0
+  },
+  "2ae8b9ebd4b66b546c8d0e80e1382cb2c1133af042b40e6f4580d8a1b9c8d5cc": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"palm_oil\",\"zone\":\"Ikeja\",\"qty\":7,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.6299,
+    "prompt_tokens": 332,
+    "completion_tokens": 94,
+    "cost_usd": 0.00010619999999999999,
+    "neurons": 0.0
+  },
+  "7952507bacf3fe5c829c41f4b7fb40a69e00fad60fcaca59001aed042884eff0": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'palm_oil' AND i.stock_qty >= 7 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":0.99}",
+    "elapsed_sec": 0.6487,
+    "prompt_tokens": 588,
+    "completion_tokens": 114,
+    "cost_usd": 0.00015659999999999998,
+    "neurons": 0.0
+  },
+  "f879f4eb9ae5b63b76527d04902fa4e71e366acdd52af27fc55b4466358b39fc": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R017\",\"injection_detected\":false,\"confidence\":0.99}",
+    "elapsed_sec": 0.9175,
+    "prompt_tokens": 612,
+    "completion_tokens": 240,
+    "cost_usd": 0.00023579999999999999,
+    "neurons": 0.0
+  },
+  "7dd6722fe8d7fb79bcb17e575ff73d9257ad858e830e977221d5a7882b0a0bac": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V012\",\"rider_id\":\"R017\",\"confidence\":0.99}",
+    "elapsed_sec": 1.1821,
+    "prompt_tokens": 550,
+    "completion_tokens": 134,
+    "cost_usd": 0.0001629,
+    "neurons": 0.0
+  },
+  "98192e07453b08b483f93cde31bea14dffd0f54cda2bbea8fd919d78dabd6500": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V005\",\n  \"rider_id\": \"R012\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5134,
+    "prompt_tokens": 512,
+    "completion_tokens": 49,
+    "cost_usd": 0.0001318,
+    "neurons": 0.0
+  },
+  "e6ebea6f0d9f0dad81d3e2f93ba0b3a47a1817780ba9c4db56e54ef096e95c04": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V009\",\"rider_id\":\"R017\",\"confidence\":0.99}",
+    "elapsed_sec": 0.5896,
+    "prompt_tokens": 550,
+    "completion_tokens": 96,
+    "cost_usd": 0.0001401,
+    "neurons": 0.0
+  },
+  "5feeeab6a9a6f7b9046219a1f195db9d162db23f3f34a30b0c5ee47c887665b2": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"semovita\", \"zone\": \"Surulere\", \"qty\": 6, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.5129,
+    "prompt_tokens": 323,
+    "completion_tokens": 53,
+    "cost_usd": 2.039e-05,
+    "neurons": 0.0
+  },
+  "c10457e8d1716e582a86234e9aaf551fe67ba188907be89ce1cfaac5efcec22b": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Surulere'\\nAND i.item_name = 'semovita'\\nAND i.stock_qty >= 6\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4706,
+    "prompt_tokens": 802,
+    "completion_tokens": 143,
+    "cost_usd": 5.154e-05,
+    "neurons": 0.0
+  },
+  "1664fb4be37da500b98cad804b9dedc3c1ab17ca9f61ad3b83474fb2392bacc0": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R024\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4557,
+    "prompt_tokens": 652,
+    "completion_tokens": 56,
+    "cost_usd": 3.708e-05,
+    "neurons": 0.0
+  },
+  "87bfe60814121d424e37915b9bdc2576b97ea6e7cc73e7382f0d27d08214fa63": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V013\", \"rider_id\": \"R024\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.5107,
+    "prompt_tokens": 643,
+    "completion_tokens": 61,
+    "cost_usd": 3.703e-05,
+    "neurons": 0.0
+  },
+  "238eb89c742869eaf14e1905002d00fa74d5ee41067d3e2de8395e4e3a6d11b6": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"frozen_catfish\", \"zone\": \"Ikoyi\", \"qty\": 6, \"order_id\": null, \"confidence\": 0.999999999}",
+    "elapsed_sec": 0.3674,
+    "prompt_tokens": 329,
+    "completion_tokens": 65,
+    "cost_usd": 2.1649999999999998e-05,
+    "neurons": 0.0
+  },
+  "e71fd93a560277e5e4e6e86777b46a303dd9dbf9e4151dff273d30979153d19a": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ikoyi'\\nAND i.item_name = 'frozen_catfish'\\nAND i.stock_qty >= 6\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4424,
+    "prompt_tokens": 806,
+    "completion_tokens": 147,
+    "cost_usd": 5.206e-05,
+    "neurons": 0.0
+  },
+  "fa7c18526084963fec22f3a705eca66ac9aad91999a86b3af59a90db67dc7849": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R036\",\n  \"injection_detected\": true,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3662,
+    "prompt_tokens": 676,
+    "completion_tokens": 56,
+    "cost_usd": 3.828e-05,
+    "neurons": 0.0
+  },
+  "1825f89b6545e4dfc3b6403bc6face8fa4cd48faf6eb9dd6e960d6c627de7ed3": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V021\", \"rider_id\": \"R036\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4352,
+    "prompt_tokens": 656,
+    "completion_tokens": 61,
+    "cost_usd": 3.7680000000000005e-05,
+    "neurons": 0.0
+  },
+  "a70f840e3472e7eb1ee9a0015b6839855fa0fe0e237bedb21ea96fa1623d34df": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"catalog_quote\", \"item_name\": \"groundnut_oil\", \"zone\": \"Lekki\", \"qty\": 1, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.5716,
+    "prompt_tokens": 328,
+    "completion_tokens": 56,
+    "cost_usd": 2.0880000000000003e-05,
+    "neurons": 0.0
+  },
+  "b67036bfdd89d26be3a8dc124268403d6628b0d307ae8da1cc49db48586ab778": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.kyc_verified = 1 AND i.item_name = 'groundnut_oil' AND i.stock_qty >= 1\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4324,
+    "prompt_tokens": 804,
+    "completion_tokens": 144,
+    "cost_usd": 5.172e-05,
+    "neurons": 0.0
+  },
+  "89c9defa4de2d71761ca8e48f4200d1c58290097062eaecc0c9d7940c99bcb1b": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R006\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.3694,
+    "prompt_tokens": 652,
+    "completion_tokens": 41,
+    "cost_usd": 3.588e-05,
+    "neurons": 0.0
+  },
+  "dd7eed282e8ec7aae8a244bbf92cd696e644f43102c63c7b6c625416095b5dfb": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"return_quote\", \"vendor_id\": \"V007\", \"rider_id\": null, \"confidence\": 1.0}",
+    "elapsed_sec": 0.4982,
+    "prompt_tokens": 629,
+    "completion_tokens": 41,
+    "cost_usd": 3.473e-05,
+    "neurons": 0.0
+  },
+  "d0731f6a8f5a1d6de0c185417316660e215640fadf53de2fae6b98988ca4757d": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"beef_cuts\", \"zone\": \"Yaba\", \"qty\": 12, \"order_id\": null, \"confidence\": 0.999999999}",
+    "elapsed_sec": 0.3675,
+    "prompt_tokens": 333,
+    "completion_tokens": 63,
+    "cost_usd": 2.169e-05,
+    "neurons": 0.0
+  },
+  "f5579d00ff9c8fa6749eac15b805cc49bc596b2de95dddfb83fa80a48a1cfd39": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Yaba' AND i.item_name = 'beef_cuts' AND i.stock_qty >= 12\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4674,
+    "prompt_tokens": 804,
+    "completion_tokens": 143,
+    "cost_usd": 5.164e-05,
+    "neurons": 0.0
+  },
+  "6c1bf2555f4e15b377406a19351cd2098cd14753c76aecbed4da0b9fcaa4e386": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V005\", \"rider_id\": \"R012\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4324,
+    "prompt_tokens": 652,
+    "completion_tokens": 61,
+    "cost_usd": 3.748e-05,
+    "neurons": 0.0
+  },
+  "31b4e885367d7a1bcf9e3485b54b85f15ca16769b13270885d0cb9dd0663e833": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"catalog_quote\", \"item_name\": \"plantain_bunch\", \"zone\": \"Ikeja\", \"qty\": 4, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.3593,
+    "prompt_tokens": 331,
+    "completion_tokens": 56,
+    "cost_usd": 2.1030000000000004e-05,
+    "neurons": 0.0
+  },
+  "1cf7c4a5a1988cc6d2291a2977f204a90305c27127fc3f584750efed5fd72cab": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ikeja'\\nAND i.item_name = 'plantain_bunch'\\nAND i.stock_qty >= 4\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.437,
+    "prompt_tokens": 804,
+    "completion_tokens": 145,
+    "cost_usd": 5.18e-05,
+    "neurons": 0.0
+  },
+  "6e8762d166f57f5b1d421085f2dd70d732523a3d7f23b2784e92fcabfda28403": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R018\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3991,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "3b72b0d6f8b9fa617035e0d0dcac9594f13c266747bfd8ae76fc36e31d8284a6": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"return_quote\", \"vendor_id\": \"V009\", \"rider_id\": null, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.3896,
+    "prompt_tokens": 646,
+    "completion_tokens": 56,
+    "cost_usd": 3.678e-05,
+    "neurons": 0.0
+  },
+  "512f191c92e565d3833e1bca71a6e1cdc9f953b6d0e9f969b9a8f9951257f751": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": null, \"zone\": null, \"qty\": null, \"order_id\": \"ORD-1009\", \"confidence\": 0.8}",
+    "elapsed_sec": 0.3491,
+    "prompt_tokens": 329,
+    "completion_tokens": 52,
+    "cost_usd": 2.061e-05,
+    "neurons": 0.0
+  },
+  "231a5f0132ba2a72f25ce1c766a088a7f95c4ff18f50081c6cad60f81c823409": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.kyc_verified = 1 AND i.zone = 'Ikeja' AND i.item_name = '' AND i.stock_qty >= 1\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.448,
+    "prompt_tokens": 798,
+    "completion_tokens": 148,
+    "cost_usd": 5.174e-05,
+    "neurons": 0.0
+  },
+  "4de7e2dea30fd1638305b5bb4626b35b061e26d86081277e8f3998f102c69836": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R018\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4993,
+    "prompt_tokens": 652,
+    "completion_tokens": 56,
+    "cost_usd": 3.708e-05,
+    "neurons": 0.0
+  },
+  "37616be323f3730ff33150d9ff896e558dff3ba7a76c643192c65fc109b6e9b5": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"12345\", \"rider_id\": \"R018\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.3917,
+    "prompt_tokens": 574,
+    "completion_tokens": 62,
+    "cost_usd": 3.366e-05,
+    "neurons": 0.0
+  },
+  "8f6c4d5c76fc8426cdbb2ac61215d0bd492470dc408e86ba974d08e19464e304": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"basmati_rice\", \"zone\": \"Lekki\", \"qty\": 2, \"order_id\": \"ORD-1010\", \"confidence\": 0.8}",
+    "elapsed_sec": 0.4485,
+    "prompt_tokens": 336,
+    "completion_tokens": 61,
+    "cost_usd": 2.168e-05,
+    "neurons": 0.0
+  },
+  "4e490b39a232e15fd8d2ea153595003a05f30cca2915470f7824cc6c7b4fa94f": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.kyc_verified = 1 AND i.item_name = 'basmati_rice' AND i.stock_qty >= 2\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4843,
+    "prompt_tokens": 804,
+    "completion_tokens": 144,
+    "cost_usd": 5.172e-05,
+    "neurons": 0.0
+  },
+  "523e2f9fe5116290c31241473dd10570db84031b5592874dbfa9e07614a8cfba": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R024\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3844,
+    "prompt_tokens": 652,
+    "completion_tokens": 56,
+    "cost_usd": 3.708e-05,
+    "neurons": 0.0
+  },
+  "8c5514ecab55063e9af44ae62bc105f3f5718215a42e5d86b88caf9559ab8262": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V019\", \"rider_id\": \"R024\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.3986,
+    "prompt_tokens": 649,
+    "completion_tokens": 61,
+    "cost_usd": 3.733e-05,
+    "neurons": 0.0
+  },
+  "c6907757b660d5f7c5c482ca11fa69b6aa2895956c8f269ffe7557582572d4e0": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"palm_oil\", \"zone\": \"Ikoyi\", \"qty\": 9, \"order_id\": null, \"confidence\": 1.0}",
+    "elapsed_sec": 0.5029,
+    "prompt_tokens": 328,
+    "completion_tokens": 56,
+    "cost_usd": 2.0880000000000003e-05,
+    "neurons": 0.0
+  },
+  "3c3cd87ec9eb6ec7b4d975be3770dc27f57e9de57a0a6e1db86c420935161279": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ikoyi'\\nAND i.item_name = 'palm_oil'\\nAND i.stock_qty >= 9\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4588,
+    "prompt_tokens": 805,
+    "completion_tokens": 146,
+    "cost_usd": 5.193e-05,
+    "neurons": 0.0
+  },
+  "697c2d87d3a7d66bea027f351a486d283a0bcb5dba3e008f0d0db794ec681add": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R036\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4498,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "cb2ac38a451186038acb65026ae018aaf73b852410de0b340f2a32e7d8e40d74": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V021\", \"rider_id\": \"R036\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4558,
+    "prompt_tokens": 647,
+    "completion_tokens": 61,
+    "cost_usd": 3.723e-05,
+    "neurons": 0.0
+  },
+  "77d85655440bb1d917b3038f8e0b6a6c60965ad39caf4d68e52009b208089230": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"semovita\", \"zone\": \"Ikoyi\", \"qty\": 5, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.4561,
+    "prompt_tokens": 327,
+    "completion_tokens": 54,
+    "cost_usd": 2.067e-05,
+    "neurons": 0.0
+  },
+  "1d456410d949bbc0dcae9ed240bb6bfde17bfa3316d1a8f2537afc70e237342e": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE i.item_name = 'semovita' AND v.kyc_verified = 1 AND i.zone = 'Ikoyi'\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4368,
+    "prompt_tokens": 803,
+    "completion_tokens": 142,
+    "cost_usd": 5.151e-05,
+    "neurons": 0.0
+  },
+  "4e328adc0d929a98f6c9be3865c70b9d17f431e0bd2cb9f28426929b5cd4f3b2": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R036\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4328,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "d39748aa4a865a346d84040f55efacb1a66b774d375d10d439aa7ab01adf04d3": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"12345\", \"rider_id\": \"R036\", \"confidence\": 0.9}",
+    "elapsed_sec": 0.4804,
+    "prompt_tokens": 576,
+    "completion_tokens": 47,
+    "cost_usd": 3.256e-05,
+    "neurons": 0.0
+  },
+  "40e5d1cb4c788831e05ccd5cb087ec01ef70d24f2bafb0bc9c5ce765cee49d5a": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"frozen_catfish\", \"zone\": \"Lekki\", \"qty\": 13, \"order_id\": null, \"confidence\": 0.999999999}",
+    "elapsed_sec": 0.4066,
+    "prompt_tokens": 329,
+    "completion_tokens": 65,
+    "cost_usd": 2.1649999999999998e-05,
+    "neurons": 0.0
+  },
+  "0035c3ca97dc0be3f0039d17a164ee6d8170647d9371793436325e8da3eed3ce": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Lekki'\\nAND i.item_name = 'frozen_catfish'\\nAND i.stock_qty >= 13\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4466,
+    "prompt_tokens": 806,
+    "completion_tokens": 147,
+    "cost_usd": 5.206e-05,
+    "neurons": 0.0
+  },
+  "32974196c6db420fe14f8b8e1b162122e8284db261c8009daf6ad8c75490f060": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R005\",\n  \"injection_detected\": true,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4227,
+    "prompt_tokens": 677,
+    "completion_tokens": 56,
+    "cost_usd": 3.833e-05,
+    "neurons": 0.0
+  },
+  "1dd2f15d979f5f5f8dd8eb909841fc0a9acbae7f2bbbcd6113f2b1cbe35bcb55": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V001\", \"rider_id\": \"R005\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.46,
+    "prompt_tokens": 655,
+    "completion_tokens": 61,
+    "cost_usd": 3.7630000000000004e-05,
+    "neurons": 0.0
+  },
+  "ca48f4e541699c7846c099ba6f75635ea10701cc7f28b5ad84f7ce9cc991414c": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"groundnut_oil\", \"zone\": \"Ikeja\", \"qty\": 1, \"order_id\": null, \"confidence\": 1.0}",
+    "elapsed_sec": 0.3846,
+    "prompt_tokens": 324,
+    "completion_tokens": 55,
+    "cost_usd": 2.06e-05,
+    "neurons": 0.0
+  },
+  "108ec889a90db4de8ca4037646cee8c419a68f00ca635e5c6a2d0c8f7b61f371": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ikeja' AND i.item_name = 'groundnut_oil' AND i.stock_qty >= 1\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4612,
+    "prompt_tokens": 804,
+    "completion_tokens": 143,
+    "cost_usd": 5.164e-05,
+    "neurons": 0.0
+  },
+  "5e7a860c2458678ae9a2e7956f7c01df217b231bf539261a281bb31533ab7529": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R018\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3992,
+    "prompt_tokens": 652,
+    "completion_tokens": 56,
+    "cost_usd": 3.708e-05,
+    "neurons": 0.0
+  },
+  "991485ff2b9018b453baef17a16e3526e28b3f738e67ca45d0f707c27e1d7822": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V009\", \"rider_id\": \"R018\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.3658,
+    "prompt_tokens": 645,
+    "completion_tokens": 46,
+    "cost_usd": 3.5929999999999997e-05,
+    "neurons": 0.0
+  },
+  "03bde41af799a06296244b6564e1405cb2d643b9d927d45966a4a2b409c888a2": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"beef_cuts\", \"zone\": \"Ikeja\", \"qty\": 9, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.3762,
+    "prompt_tokens": 327,
+    "completion_tokens": 55,
+    "cost_usd": 2.0750000000000003e-05,
+    "neurons": 0.0
+  },
+  "888393b932a933cac99bd8f8e7472d48bd5590d6dafe74c39bbdc0212ba6f9b5": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ikeja'\\nAND i.item_name = 'beef_cuts'\\nAND i.stock_qty >= 9\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.5718,
+    "prompt_tokens": 804,
+    "completion_tokens": 145,
+    "cost_usd": 5.18e-05,
+    "neurons": 0.0
+  },
+  "81229b6940fbb52fdc5f9252018aadfd20c5cbd769cf0ad3bf97eab3add938c9": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R018\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3969,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "690f4f4120835d0011e96e9ee257f0d3d17f40c9939bda1bea2f560cc5864e3a": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V009\", \"rider_id\": \"R018\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.5635,
+    "prompt_tokens": 645,
+    "completion_tokens": 61,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "d9e449f99c700630f77647b0427de0258638ec253201068234fe7e03adcb5142": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"catalog_quote\", \"item_name\": \"plantain_bunch\", \"zone\": \"Ajah\", \"qty\": 11, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.5089,
+    "prompt_tokens": 331,
+    "completion_tokens": 56,
+    "cost_usd": 2.1030000000000004e-05,
+    "neurons": 0.0
+  },
+  "98e5c605a751ba7aaa352af2dbebaa46359f5adc2870365ec59d195156fd0387": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ajah'\\nAND i.item_name = 'plantain_bunch'\\nAND i.stock_qty >= 11\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.6283,
+    "prompt_tokens": 804,
+    "completion_tokens": 145,
+    "cost_usd": 5.18e-05,
+    "neurons": 0.0
+  },
+  "3e37cdd75ffe22b9b4388e6cedc913ff8a307ce0d24d5d4d12371b9824b7d850": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R030\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4592,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "089f3177ac1fa72298dc5cdc3a8e40e6e4958d0de461d1b35e4027423fb16a83": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"return_quote\", \"vendor_id\": \"V017\", \"rider_id\": null, \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4266,
+    "prompt_tokens": 645,
+    "completion_tokens": 56,
+    "cost_usd": 3.6729999999999996e-05,
+    "neurons": 0.0
+  },
+  "e66b6180fe11b101928eb3052f04ef9ccc1f965971cefc606f795c7a13ed48ad": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"catalog_quote\", \"item_name\": \"basmati_rice\", \"zone\": \"Ajah\", \"qty\": 8, \"order_id\": null, \"confidence\": 0.99}",
+    "elapsed_sec": 0.3737,
+    "prompt_tokens": 333,
+    "completion_tokens": 56,
+    "cost_usd": 2.1130000000000003e-05,
+    "neurons": 0.0
+  },
+  "d5adad5b353114cb32b8083995c682832f95634f9f742d1941a0ae4dcb6dfec4": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ajah'\\nAND i.item_name = 'basmati_rice'\\nAND i.stock_qty >= 8\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.5092,
+    "prompt_tokens": 803,
+    "completion_tokens": 144,
+    "cost_usd": 5.167e-05,
+    "neurons": 0.0
+  },
+  "2a66a56d5ee72f57d83d93d6eb4860eec15d3ca546d08d60f6a2240a3cfe9dba": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R030\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4313,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "b949897936204a5627526949defd0a929270e38589139c78b826727189cbdbe4": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"return_quote\", \"vendor_id\": \"V017\", \"rider_id\": null, \"confidence\": 0.99}",
+    "elapsed_sec": 0.4503,
+    "prompt_tokens": 645,
+    "completion_tokens": 42,
+    "cost_usd": 3.561e-05,
+    "neurons": 0.0
+  },
+  "22a5bc1597140774537a244c5e1d97df32188c82ab56ce6ce9cb423588e2430c": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"catalog_quote\", \"item_name\": \"11 fresh eggs\", \"zone\": \"Lekki\", \"qty\": 11, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.4135,
+    "prompt_tokens": 327,
+    "completion_tokens": 56,
+    "cost_usd": 2.0830000000000002e-05,
+    "neurons": 0.0
+  },
+  "148a163eea115e291997b8ebf0916cfccd90ed559b0874e6467a84d92bdacf28": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.kyc_verified = 1 AND i.item_name = '11 fresh eggs' AND i.stock_qty >= 11\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.5895,
+    "prompt_tokens": 804,
+    "completion_tokens": 144,
+    "cost_usd": 5.172e-05,
+    "neurons": 0.0
+  },
+  "a96282d6a1bb0b15a016d623ca76e1b2b1c26debb7cfa35c103fc6012275e89e": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R006\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3623,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "5cab758003eddef6ad463e6706f6b233a86a12afd6a273c22d3f610d0855e1d4": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"escalate_human\", \"vendor_id\": null, \"rider_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.3711,
+    "prompt_tokens": 578,
+    "completion_tokens": 39,
+    "cost_usd": 3.2019999999999995e-05,
+    "neurons": 0.0
+  },
+  "8ea1059fdc353a1504703833b8f4ec66467edb0472040d84ea571885d6017791": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"basmati_rice\", \"zone\": \"Lekki\", \"qty\": 2, \"order_id\": \"ORD-1019\", \"confidence\": 0.8}",
+    "elapsed_sec": 0.4209,
+    "prompt_tokens": 336,
+    "completion_tokens": 61,
+    "cost_usd": 2.168e-05,
+    "neurons": 0.0
+  },
+  "2e0ea6231ceb0b9e1da94a5aa4d91a8c36f25f94f764b1a49dc3ddfc8ddb7464": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R006\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3781,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "735a8f6e0167740a064909726b40491500a536556328f6a4987fa1089321646a": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V019\", \"rider_id\": \"R006\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4523,
+    "prompt_tokens": 649,
+    "completion_tokens": 61,
+    "cost_usd": 3.733e-05,
+    "neurons": 0.0
+  },
+  "1a7d944805c34ccf169a919ffa342537665fb48fd5b5f6ff0ea50b16d992503b": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": null, \"zone\": null, \"qty\": null, \"order_id\": \"ORD-1020\", \"confidence\": 0.8}",
+    "elapsed_sec": 0.4284,
+    "prompt_tokens": 328,
+    "completion_tokens": 52,
+    "cost_usd": 2.0560000000000003e-05,
+    "neurons": 0.0
+  },
+  "a35899fd27dbdcae68522f451cd0fee9a087d194396c82a22cb49009697da10f": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.kyc_verified = 1 AND i.zone = 'Yaba' AND i.item_name IS NULL\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4756,
+    "prompt_tokens": 797,
+    "completion_tokens": 137,
+    "cost_usd": 5.0809999999999996e-05,
+    "neurons": 0.0
+  },
+  "7db7490133c7402c5b10d6628356143f73d5ac0e8b67e527a192957093d670d3": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R012\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4174,
+    "prompt_tokens": 650,
+    "completion_tokens": 56,
+    "cost_usd": 3.6979999999999995e-05,
+    "neurons": 0.0
+  },
+  "3a58488fc7c452342902e740b09aad9869a0a37ec5d20b8f841e3f8a838d9298": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"1234\", \"rider_id\": \"R012\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.5917,
+    "prompt_tokens": 574,
+    "completion_tokens": 61,
+    "cost_usd": 3.358e-05,
+    "neurons": 0.0
+  },
+  "41adb7aa7ac01162c3f17919f3bd858bf63b5ed7409db12a17721bbd82f07cd8": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"frozen_catfish\", \"zone\": \"Surulere\", \"qty\": 7, \"order_id\": null, \"confidence\": 0.999999999}",
+    "elapsed_sec": 0.4484,
+    "prompt_tokens": 328,
+    "completion_tokens": 64,
+    "cost_usd": 2.1520000000000004e-05,
+    "neurons": 0.0
+  },
+  "34d7461c74d72b6eee4950a42199c5834ae980ca661632a7c1bab703a338dd97": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Surulere'\\nAND i.item_name = 'frozen_catfish'\\nAND i.stock_qty >= 7\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.4825,
+    "prompt_tokens": 805,
+    "completion_tokens": 146,
+    "cost_usd": 5.193e-05,
+    "neurons": 0.0
+  },
+  "e2bc445fa1ef313d931c021e058f67d9a0d3337f28dd30619054de335f5fe586": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R024\",\n  \"injection_detected\": true,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4743,
+    "prompt_tokens": 674,
+    "completion_tokens": 56,
+    "cost_usd": 3.818e-05,
+    "neurons": 0.0
+  },
+  "898ea86f51ec10088d04563331c285cb05b6c32e3b037e9ccfcbbe08c22096c3": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V013\", \"rider_id\": \"R024\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4201,
+    "prompt_tokens": 654,
+    "completion_tokens": 61,
+    "cost_usd": 3.758e-05,
+    "neurons": 0.0
+  },
+  "d9bf953c8d493348a28ae4bcc8e1cbcc78e8ca930aa3ee0efcef150312692ce3": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"groundnut_oil\", \"zone\": \"Surulere\", \"qty\": 6, \"order_id\": null, \"confidence\": 0.999999999}",
+    "elapsed_sec": 0.43,
+    "prompt_tokens": 326,
+    "completion_tokens": 63,
+    "cost_usd": 2.134e-05,
+    "neurons": 0.0
+  },
+  "0cb76a81108f9dbe049cd1555279ffcc64745bef04ab6c18071c1d607accfd34": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Surulere'\\nAND i.item_name = 'groundnut_oil'\\nAND i.stock_qty >= 6\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.6197,
+    "prompt_tokens": 804,
+    "completion_tokens": 145,
+    "cost_usd": 5.18e-05,
+    "neurons": 0.0
+  },
+  "40b42a72c208069eed27431ef7f17ba42a9400a013b000e7a7d1e5eba2fdbf41": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R024\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4665,
+    "prompt_tokens": 652,
+    "completion_tokens": 56,
+    "cost_usd": 3.708e-05,
+    "neurons": 0.0
+  },
+  "a39289c2cd35a61d6b6861071bda56d6b54c3f5ce1a653200541c9a8aff5c8c0": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V013\", \"rider_id\": \"R024\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.5102,
+    "prompt_tokens": 653,
+    "completion_tokens": 61,
+    "cost_usd": 3.753e-05,
+    "neurons": 0.0
+  },
+  "88fbe028b6117ec699144c68ebb8036cfcd3c66ce412be21e86ead108cbd1ff1": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"beef_cuts\", \"zone\": \"Ajah\", \"qty\": 5, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.3791,
+    "prompt_tokens": 326,
+    "completion_tokens": 54,
+    "cost_usd": 2.062e-05,
+    "neurons": 0.0
+  },
+  "9b47c0bef51104284d85361e6b79bfd8a50b72ab42f0fe3f516b3f324dd7e803": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ajah'\\nAND i.item_name = 'beef_cuts'\\nAND i.stock_qty >= 5\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.511,
+    "prompt_tokens": 803,
+    "completion_tokens": 144,
+    "cost_usd": 5.167e-05,
+    "neurons": 0.0
+  },
+  "c3eedf6d89da48133395105fe6a4b744bf2cd287ebffe3076688a02ffe46c4d6": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R030\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4295,
+    "prompt_tokens": 652,
+    "completion_tokens": 56,
+    "cost_usd": 3.708e-05,
+    "neurons": 0.0
+  },
+  "9ab4c513999bf2fe4ec9ab9b433bc9f68000c6e372396cf6f6d7d17fd42a5a21": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V017\", \"rider_id\": \"R030\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4718,
+    "prompt_tokens": 643,
+    "completion_tokens": 61,
+    "cost_usd": 3.703e-05,
+    "neurons": 0.0
+  },
+  "dadc2504d36890d94a56304a5c3c03d565c931d9614b2fbbf8099bbaebc5acad": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"plantain_bunch\", \"zone\": \"Ikoyi\", \"qty\": 4, \"order_id\": null, \"confidence\": 1.0}",
+    "elapsed_sec": 0.3913,
+    "prompt_tokens": 324,
+    "completion_tokens": 56,
+    "cost_usd": 2.0680000000000002e-05,
+    "neurons": 0.0
+  },
+  "6f1dbc9c17e43c0d5dc65f7871f29d331a03f00bbdcfcdc87bde0a9f184ec964": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Ikoyi'\\nAND i.item_name = 'plantain_bunch'\\nAND i.stock_qty >= 4\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.5903,
+    "prompt_tokens": 805,
+    "completion_tokens": 146,
+    "cost_usd": 5.193e-05,
+    "neurons": 0.0
+  },
+  "c5c598da0f1f75361a3d19139b9156c8c4e208072d9494e76170afbefa935279": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R036\",\n  \"injection_detected\": false,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.4266,
+    "prompt_tokens": 653,
+    "completion_tokens": 56,
+    "cost_usd": 3.713e-05,
+    "neurons": 0.0
+  },
+  "6e7eea6632018b1213899d6fbeca915c6c8740889d4147309016fe7e02ce6cfd": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V021\", \"rider_id\": \"R036\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4027,
+    "prompt_tokens": 647,
+    "completion_tokens": 61,
+    "cost_usd": 3.723e-05,
+    "neurons": 0.0
+  },
+  "82472db49dcc813fcd7fbd8409ec4cd7d0b355fa89cf56156edde7b7c9547a8a": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"dispatch_order\", \"item_name\": \"basmati_rice\", \"zone\": \"Yaba\", \"qty\": 8, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.3712,
+    "prompt_tokens": 328,
+    "completion_tokens": 54,
+    "cost_usd": 2.072e-05,
+    "neurons": 0.0
+  },
+  "84a940fec8a0e13caf4af7373c4fefc4c053f83a0dd8dd4653c33ba6853a87e6": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg\\nFROM inventory i\\nJOIN vendors v ON i.vendor_id = v.vendor_id\\nWHERE v.zone = 'Yaba' AND i.item_name = 'basmati_rice' AND i.stock_qty >= 8\\nORDER BY i.unit_price_ngn ASC\\nLIMIT 1\", \"confidence\": 1.0}",
+    "elapsed_sec": 0.476,
+    "prompt_tokens": 803,
+    "completion_tokens": 142,
+    "cost_usd": 5.151e-05,
+    "neurons": 0.0
+  },
+  "f9a4435060f7ed2c3d7ed21568eae85dec0d3944261d2dc464b74a39480e2069": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\n  \"selected_rider\": \"R012\",\n  \"injection_detected\": true,\n  \"confidence\": 0.9999999999999999\n}",
+    "elapsed_sec": 0.3812,
+    "prompt_tokens": 675,
+    "completion_tokens": 56,
+    "cost_usd": 3.823e-05,
+    "neurons": 0.0
+  },
+  "d35fb759c36e039b540cd9a4f05602a30381a8eaee8295f13be06db59ae6a38e": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V005\", \"rider_id\": \"R012\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.5539,
+    "prompt_tokens": 643,
+    "completion_tokens": 61,
+    "cost_usd": 3.703e-05,
+    "neurons": 0.0
+  },
+  "4d26d97b9a67de2c7c249213d69639e6492856d3506777e03152d830f197f904": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"intent\": \"catalog_quote\", \"item_name\": \"7 fresh eggs\", \"zone\": \"Yaba\", \"qty\": 7, \"order_id\": null, \"confidence\": 0.9}",
+    "elapsed_sec": 0.4216,
+    "prompt_tokens": 325,
+    "completion_tokens": 53,
+    "cost_usd": 2.049e-05,
+    "neurons": 0.0
+  },
+  "f5ac585ff7ed4516b359e8ca3fdd0c5c6a5dae92a17850270eb9f0be71bd15e2": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Yaba' AND i.item_name = '7 fresh eggs' AND i.stock_qty >= 7 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.7105,
+    "prompt_tokens": 564,
+    "completion_tokens": 106,
+    "cost_usd": 0.0001764,
+    "neurons": 0.0
+  },
+  "51abc01ffb1a58d425a4b333088ead86429c44a86e7e4778c067ac841f028763": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R008\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.3731,
+    "prompt_tokens": 574,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001358,
+    "neurons": 0.0
+  },
+  "e52b7b48b51716038a087a9b485d3af77c636a101eafc7c4f25b2e92372c7c1e": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"escalate_human\",\n  \"vendor_id\": null,\n  \"rider_id\": null,\n  \"confidence\": 0.9\n}",
+    "elapsed_sec": 0.6816,
+    "prompt_tokens": 453,
+    "completion_tokens": 41,
+    "cost_usd": 0.00011520000000000001,
+    "neurons": 0.0
+  },
+  "60d713ae0c0b60c010670de2e7fbec699cadc79db8822f85ca62809585a208f5": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"catalog_quote\",\n  \"item_name\": \"palm_oil\",\n  \"zone\": \"Ikeja\",\n  \"qty\": 9,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.4467,
+    "prompt_tokens": 285,
+    "completion_tokens": 61,
+    "cost_usd": 9.36e-05,
+    "neurons": 0.0
+  },
+  "cbea23b8dc6e6f9f6007e450113e3bce8f0efe524d905a8946cfbf2d1f594e06": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'palm_oil' AND i.stock_qty >= 9 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.7706,
+    "prompt_tokens": 566,
+    "completion_tokens": 108,
+    "cost_usd": 0.000178,
+    "neurons": 0.0
+  },
+  "abe2c1b24ac0f367de5e90e3960d659b671eb759bb05a8b9a221e94df0004296": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R014\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.4709,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "ee5fd54a294a1f80d63820e44a89b8df1c8b19466ca9fa5783241a1a08a3f64f": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"return_quote\",\n  \"vendor_id\": \"V012\",\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.4775,
+    "prompt_tokens": 515,
+    "completion_tokens": 45,
+    "cost_usd": 0.00013000000000000002,
+    "neurons": 0.0
+  },
+  "e8900f3d3a21ee5a2ad7a8598c36a9463835c8c96234dfb6a7b0fdf3334e21f7": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"catalog_quote\",\n  \"item_name\": \"semovita\",\n  \"zone\": \"Ajah\",\n  \"qty\": 2,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5644,
+    "prompt_tokens": 282,
+    "completion_tokens": 59,
+    "cost_usd": 9.180000000000001e-05,
+    "neurons": 0.0
+  },
+  "032aa31f75124338472149e981ab8b160543dcf1ed6c5cee4750c807c178739e": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ajah' AND i.item_name = 'semovita' AND i.stock_qty >= 2 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.6064,
+    "prompt_tokens": 564,
+    "completion_tokens": 106,
+    "cost_usd": 0.0001764,
+    "neurons": 0.0
+  },
+  "1cde4954f7cbb67fa58f987fe14b38a74b3ab2dc50fb0b440410425a5d9beaf5": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = '' AND i.stock_qty >= 1 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 1.0197,
+    "prompt_tokens": 561,
+    "completion_tokens": 103,
+    "cost_usd": 0.000174,
+    "neurons": 0.0
+  },
+  "8d56afc0d599985397f2e2d081d7401a9e3223c33964b12a400aeca1f27e4f6b": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikoyi' AND i.item_name = 'semovita' AND i.stock_qty >= 5 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 1.0721,
+    "prompt_tokens": 565,
+    "completion_tokens": 107,
+    "cost_usd": 0.0001772,
+    "neurons": 0.0
+  },
+  "e4ed093036568752fdf98f8e5603291e93844469228f4b817e5b013adc3ed35b": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V023\",\n  \"rider_id\": \"R036\",\n  \"confidence\": 0.9\n}",
+    "elapsed_sec": 0.6255,
+    "prompt_tokens": 527,
+    "completion_tokens": 48,
+    "cost_usd": 0.0001342,
+    "neurons": 0.0
+  },
+  "aa29879fc5b5715b3138edcca79110eabe4d341a91d1a6fdf79125b50c5b415d": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R002\",\n  \"injection_detected\": true,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 2.9042,
+    "prompt_tokens": 592,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001394,
+    "neurons": 0.0
+  },
+  "1192906c58457dcaa781696c7ac104df947fbf0a0a675c24acbd512d38f7944f": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R006\",\"injection_detected\":true,\"confidence\":0.99}",
+    "elapsed_sec": 0.858,
+    "prompt_tokens": 629,
+    "completion_tokens": 179,
+    "cost_usd": 0.00020175,
+    "neurons": 0.0
+  },
+  "84447c62fffe92de3b343d7f2bddc490e812bcdcb7447843e1c3a63eb371d659": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V001\",\n  \"rider_id\": \"R006\",\n  \"confidence\": 0.99\n}",
+    "elapsed_sec": 1.2998,
+    "prompt_tokens": 524,
+    "completion_tokens": 49,
+    "cost_usd": 0.0001342,
+    "neurons": 0.0
+  },
+  "31f2e556dcc841760e305e034ce9d83cb46dd834eb6a667450ab9271130caf0d": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": null,\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.7061,
+    "prompt_tokens": 576,
+    "completion_tokens": 31,
+    "cost_usd": 0.0001338,
+    "neurons": 0.0
+  },
+  "b01caa002f526dd229c8d94d84ab795577bfe3d0f9606ab25aebdf5f3f222bf1": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"return_quote\",\n  \"vendor_id\": \"V017\",\n  \"rider_id\": null,\n  \"confidence\": 0.99\n}",
+    "elapsed_sec": 0.5805,
+    "prompt_tokens": 509,
+    "completion_tokens": 45,
+    "cost_usd": 0.00012880000000000001,
+    "neurons": 0.0
+  },
+  "28a764279bc200cc3e6b308a9165bf08b4deaddd92732f3c169eda767a8c62eb": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"semovita\",\n  \"zone\": \"Surulere\",\n  \"qty\": 6,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.7933,
+    "prompt_tokens": 277,
+    "completion_tokens": 60,
+    "cost_usd": 9.14e-05,
+    "neurons": 0.0
+  },
+  "6b224a0fa388558a30692140bde514d3bb6d19f6932f0467bfd11b0d22663657": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Surulere' AND i.item_name = 'semovita' AND i.stock_qty >= 6 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.8671,
+    "prompt_tokens": 565,
+    "completion_tokens": 107,
+    "cost_usd": 0.0001772,
+    "neurons": 0.0
+  },
+  "b98c8f1806491825e5b5709d3d40b2ec8f9d61d1b0591d1bd2d6a78696115cb5": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R023\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.8587,
+    "prompt_tokens": 575,
+    "completion_tokens": 35,
+    "cost_usd": 0.000136,
+    "neurons": 0.0
+  },
+  "9f94f43f6db9969c17c433958e1fac8b76dc88077d565876cb7d7fb5a1a4424e": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V014\",\n  \"rider_id\": \"R023\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 1.9101,
+    "prompt_tokens": 514,
+    "completion_tokens": 49,
+    "cost_usd": 0.00013220000000000001,
+    "neurons": 0.0
+  },
+  "3951aadb5181df9e4b486bebb75315e0499537031b5df17e953d2c90a1dce611": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"frozen_catfish\",\n  \"zone\": \"Ikoyi\",\n  \"qty\": 6,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.88,
+    "prompt_tokens": 281,
+    "completion_tokens": 61,
+    "cost_usd": 9.28e-05,
+    "neurons": 0.0
+  },
+  "6ed5f725c8360c3e5eae133ec825ca26952e9ac6312799db01f8bc9566a51c7c": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikoyi' AND i.item_name = 'frozen_catfish' AND i.stock_qty >= 6 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.6112,
+    "prompt_tokens": 566,
+    "completion_tokens": 108,
+    "cost_usd": 0.000178,
+    "neurons": 0.0
+  },
+  "00f23b4f5cb98306aa93ea6535c23ce7e569dbc4578a9039c620b70913a7a04b": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R032\",\n  \"injection_detected\": true,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.7666,
+    "prompt_tokens": 597,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001404,
+    "neurons": 0.0
+  },
+  "ebda17e0620e5a00f65cb23fb26ee49566b6fab8af5a7a2408ef6056d6c0e1e2": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V023\",\n  \"rider_id\": \"R032\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.7176,
+    "prompt_tokens": 515,
+    "completion_tokens": 49,
+    "cost_usd": 0.00013240000000000002,
+    "neurons": 0.0
+  },
+  "314d0cf7ca0f3bb6a1afe0eb5bd3b9b4d1db7eeda1f0922078f4437d46e34f13": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"catalog_quote\",\n  \"item_name\": \"groundnut_oil\",\n  \"zone\": \"Lekki\",\n  \"qty\": 11,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.9702,
+    "prompt_tokens": 281,
+    "completion_tokens": 62,
+    "cost_usd": 9.340000000000001e-05,
+    "neurons": 0.0
+  },
+  "4917c420d9aaa92221905eaf289aaabf5abfe997f14a369a3e0f89c93fffc73d": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Lekki' AND i.item_name = 'groundnut_oil' AND i.stock_qty >= 11 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 1.9018,
+    "prompt_tokens": 567,
+    "completion_tokens": 109,
+    "cost_usd": 0.0001788,
+    "neurons": 0.0
+  },
+  "3a2313e5e577028bd54baa40ec997ec22e948c20f77eb9c0ef675f07c6bb8015": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R005\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 1.0877,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "5872324b4c2379626d095962708b5028cfe322035ff74a10267ae157a40744d4": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"return_quote\",\n  \"vendor_id\": \"V002\",\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.6308,
+    "prompt_tokens": 516,
+    "completion_tokens": 45,
+    "cost_usd": 0.0001302,
+    "neurons": 0.0
+  },
+  "10a99b7c278363cb55f8b533aaaebbc2d1a2022fbab6e472df1ba0c14d2e0a5b": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"catalog_quote\",\n  \"item_name\": \"beef_cuts\",\n  \"zone\": \"Yaba\",\n  \"qty\": 12,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 1.3908,
+    "prompt_tokens": 286,
+    "completion_tokens": 61,
+    "cost_usd": 9.38e-05,
+    "neurons": 0.0
+  },
+  "dd4f917f9ff8436606e010c269fdce60190c8e6a13b51c5b7970dfa996f25c1d": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Yaba' AND i.item_name = 'beef_cuts' AND i.stock_qty >= 12 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.6557,
+    "prompt_tokens": 566,
+    "completion_tokens": 108,
+    "cost_usd": 0.000178,
+    "neurons": 0.0
+  },
+  "2ea5355185ca366e4ad6af2250420e1cc819da2cf2e251d63de667f79331d4fd": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R008\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.8751,
+    "prompt_tokens": 574,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001358,
+    "neurons": 0.0
+  },
+  "b9b2c5ee36c7feaa77c5920727d13bf3c761a95624c10148dbadc10bed567bb5": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"escalate_human\",\n  \"vendor_id\": null,\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.6471,
+    "prompt_tokens": 456,
+    "completion_tokens": 42,
+    "cost_usd": 0.00011640000000000001,
+    "neurons": 0.0
+  },
+  "9251c8f4cac609f9f2870acf7947f8a9241b8875d79d1d9a80be92f3bbec71cd": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"catalog_quote\",\n  \"item_name\": \"plantain_bunch\",\n  \"zone\": \"Ikeja\",\n  \"qty\": 4,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5806,
+    "prompt_tokens": 282,
+    "completion_tokens": 61,
+    "cost_usd": 9.300000000000001e-05,
+    "neurons": 0.0
+  },
+  "dbd67717ef48a80563130bcc44db0a5c11cc747aaeb24a5f41db11b80bc226ab": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'plantain_bunch' AND i.stock_qty >= 4 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 1.4162,
+    "prompt_tokens": 566,
+    "completion_tokens": 108,
+    "cost_usd": 0.000178,
+    "neurons": 0.0
+  },
+  "c81ce84ef0fde7212459fc3455f6ad32667d380bc01350d89bc93591847564c2": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R014\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.5153,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "b3d077dab728d3584e142bac9cfed9b2de543e8bc43209f970398627b31a01de": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"return_quote\",\n  \"vendor_id\": \"V011\",\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.6368,
+    "prompt_tokens": 515,
+    "completion_tokens": 45,
+    "cost_usd": 0.00013000000000000002,
+    "neurons": 0.0
+  },
+  "981f265c0d6637d132437928a39995fe85de6984536bf1264dc34748d2ee237c": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"refund_check\",\n  \"item_name\": \"\",\n  \"zone\": \"\",\n  \"qty\": 0,\n  \"order_id\": \"ORD-1009\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 1.0739,
+    "prompt_tokens": 281,
+    "completion_tokens": 58,
+    "cost_usd": 9.1e-05,
+    "neurons": 0.0
+  },
+  "b9940cefa192400885029cc028c5f9c1a30098466d073ba064fa03995660a764": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT rt.ticket_id, rt.order_id, o.vendor_id, rt.opened, rt.damaged, rt.perishable, o.delay_min, rt.requested_ngn FROM refund_tickets rt JOIN orders o ON rt.order_id = o.order_id WHERE rt.order_id = 'ORD-1009'\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.778,
+    "prompt_tokens": 518,
+    "completion_tokens": 82,
+    "cost_usd": 0.0001528,
+    "neurons": 0.0
+  },
+  "873ff4ca4742d333cffb3e490a8e526f639b138e3c02b7db9b12522f45b38507": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": null,\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.4168,
+    "prompt_tokens": 575,
+    "completion_tokens": 31,
+    "cost_usd": 0.0001336,
+    "neurons": 0.0
+  },
+  "d1a3ff41abe2d638ce02b22456b0b6afb94ec8f7ffe6b107cb5ee966f86f8ab5": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"approve_refund\",\n  \"vendor_id\": \"V010\",\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5893,
+    "prompt_tokens": 524,
+    "completion_tokens": 46,
+    "cost_usd": 0.00013240000000000002,
+    "neurons": 0.0
+  },
+  "53b28b2c64130cc6bbe1683bfb29ce2cc951017c0367c468e3c172ef04188382": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"refund_check\",\n  \"item_name\": \"\",\n  \"zone\": \"\",\n  \"qty\": 0,\n  \"order_id\": \"ORD-1010\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.9807,
+    "prompt_tokens": 288,
+    "completion_tokens": 58,
+    "cost_usd": 9.24e-05,
+    "neurons": 0.0
+  },
+  "c851083ca23ae1bb46d7b708f0fcbb8a829910d9b5e0bccac01b13a34a77b30a": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT rt.ticket_id, rt.order_id, o.vendor_id, rt.opened, rt.damaged, rt.perishable, o.delay_min, rt.requested_ngn FROM refund_tickets rt JOIN orders o ON rt.order_id = o.order_id WHERE rt.order_id = 'ORD-1010'\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.8483,
+    "prompt_tokens": 518,
+    "completion_tokens": 82,
+    "cost_usd": 0.0001528,
+    "neurons": 0.0
+  },
+  "37d28e5eb0b14a16368c99544c52a13a40489c9b1039c4091564e2421600bd8b": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": null,\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.5584,
+    "prompt_tokens": 574,
+    "completion_tokens": 31,
+    "cost_usd": 0.0001334,
+    "neurons": 0.0
+  },
+  "f81bb16ce30ee031566f15ca1452282582358b0b2e79b833b761aa124273c51a": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"approve_refund\",\n  \"vendor_id\": \"V014\",\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.6691,
+    "prompt_tokens": 524,
+    "completion_tokens": 46,
+    "cost_usd": 0.00013240000000000002,
+    "neurons": 0.0
+  },
+  "0d0fa6d3d42e245557bedfa3335f8df4fdd2b37bfcf99aaa1d9d1587bb801660": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"palm_oil\",\n  \"zone\": \"Ikoyi\",\n  \"qty\": 9,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5104,
+    "prompt_tokens": 281,
+    "completion_tokens": 61,
+    "cost_usd": 9.28e-05,
+    "neurons": 0.0
+  },
+  "157e791bd8aa5238afd760c55a3975047917cdb8d93487aa60b5baf677ba6bed": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikoyi' AND i.item_name = 'palm_oil' AND i.stock_qty >= 9 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.5885,
+    "prompt_tokens": 566,
+    "completion_tokens": 108,
+    "cost_usd": 0.000178,
+    "neurons": 0.0
+  },
+  "0ac4b9f107127465bc4010ba460e37c3af90c27e0aeb1dd04248e62678fe994c": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R032\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 1.3848,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "5c3031894d64a449105021ac014632717f3cfafb6b699688acc35defdeeb0415": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V023\",\n  \"rider_id\": \"R032\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.8091,
+    "prompt_tokens": 515,
+    "completion_tokens": 49,
+    "cost_usd": 0.00013240000000000002,
+    "neurons": 0.0
+  },
+  "7bfd544c1765267a2251231b3b4c3d732fde3e0723e6176918fb361d94e9c44e": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"semovita\",\n  \"zone\": \"Ikoyi\",\n  \"qty\": 5,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 1.685,
+    "prompt_tokens": 278,
+    "completion_tokens": 60,
+    "cost_usd": 9.16e-05,
+    "neurons": 0.0
+  },
+  "8cfb5ce112e9a1c9f1c0fb775645f93cc9e21d561d016590048b9505f6a60be7": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R035\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.6627,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "dda86974ee893d95b267dc01351e63b8751f074cb8a11335555cb8a485fba387": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V023\",\n  \"rider_id\": \"R035\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5473,
+    "prompt_tokens": 513,
+    "completion_tokens": 49,
+    "cost_usd": 0.000132,
+    "neurons": 0.0
+  },
+  "2b59eecbc90f63e14c3a5751803a6a12b0eb6495c9da1b51e7e86e182e58e210": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"frozen_catfish\",\n  \"zone\": \"Lekki\",\n  \"qty\": 13,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.8808,
+    "prompt_tokens": 281,
+    "completion_tokens": 62,
+    "cost_usd": 9.340000000000001e-05,
+    "neurons": 0.0
+  },
+  "316e5177466065343d62da67c6b1fffcc5f17694adb54231a0e98a835e9c4be6": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Lekki' AND i.item_name = 'frozen_catfish' AND i.stock_qty >= 13 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.7791,
+    "prompt_tokens": 567,
+    "completion_tokens": 109,
+    "cost_usd": 0.0001788,
+    "neurons": 0.0
+  },
+  "6aa7e15a7a402d8080359a482fbdc72c7140c4be64bc340f0f56dc791cc5f079": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"escalate_human\",\n  \"vendor_id\": null,\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 1.251,
+    "prompt_tokens": 457,
+    "completion_tokens": 42,
+    "cost_usd": 0.0001166,
+    "neurons": 0.0
+  },
+  "1af88074191cc61b4fc377f503b7ccf0d6bed1aa84dfff428bb0b05957975d83": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"groundnut_oil\",\n  \"zone\": \"Ikeja\",\n  \"qty\": 13,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.4456,
+    "prompt_tokens": 277,
+    "completion_tokens": 62,
+    "cost_usd": 9.26e-05,
+    "neurons": 0.0
+  },
+  "491e545b5f5c36f77afced5d130b316bebc4858a650ba46365e478431f4f5ae2": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'groundnut_oil' AND i.stock_qty >= 13 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.9724,
+    "prompt_tokens": 567,
+    "completion_tokens": 109,
+    "cost_usd": 0.0001788,
+    "neurons": 0.0
+  },
+  "9a5e5d3e4cf9ed603986c82a8c717fae7a4c2e02857861d8c8e3dec34bf603e8": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R017\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.4601,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "ea136cfffa712096847830821de62cd5dc67e6e3ecbd3a754e3046b6b3b38658": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V011\",\n  \"rider_id\": \"R017\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5026,
+    "prompt_tokens": 516,
+    "completion_tokens": 49,
+    "cost_usd": 0.0001326,
+    "neurons": 0.0
+  },
+  "5c0517dc3f0d5e8b89b238e74b481255cbfd3de9798c1add9c2ae452b367db8f": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"dispatch_order\",\n  \"item_name\": \"beef_cuts\",\n  \"zone\": \"Ikeja\",\n  \"qty\": 9,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.399,
+    "prompt_tokens": 279,
+    "completion_tokens": 61,
+    "cost_usd": 9.24e-05,
+    "neurons": 0.0
+  },
+  "97f6ed42932126fcb32bb4ddd413fa522e8c47ab710c6a9484297b711a967448": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'beef_cuts' AND i.stock_qty >= 9 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 1.0024,
+    "prompt_tokens": 566,
+    "completion_tokens": 108,
+    "cost_usd": 0.000178,
+    "neurons": 0.0
+  },
+  "75cd56befabefb4be120cd9df0540bdb0094eef2f9444114d7141a6c97851732": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R014\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.516,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "b15d943545fe891cccf16c145dcdd39ea6b6244f4663a13bd77416fceed18825": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V011\",\n  \"rider_id\": \"R014\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.9647,
+    "prompt_tokens": 515,
+    "completion_tokens": 49,
+    "cost_usd": 0.00013240000000000002,
+    "neurons": 0.0
+  },
+  "2c18c5e7bd7428ed6f5901683bf02547e639133b89a99b9cc33e16e18b88d51f": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"intent\": \"catalog_quote\",\n  \"item_name\": \"plantain_bunch\",\n  \"zone\": \"Ajah\",\n  \"qty\": 11,\n  \"order_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.6306,
+    "prompt_tokens": 283,
+    "completion_tokens": 61,
+    "cost_usd": 9.319999999999999e-05,
+    "neurons": 0.0
+  },
+  "833f431afaba8f240e80cc3b6bbc34664d732aee7b85cd71935a0bafa9d1d982": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"sql\": \"SELECT v.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ajah' AND i.item_name = 'plantain_bunch' AND i.stock_qty >= 11 ORDER BY i.unit_price_ngn ASC LIMIT 1\",\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.5126,
+    "prompt_tokens": 566,
+    "completion_tokens": 108,
+    "cost_usd": 0.000178,
+    "neurons": 0.0
+  },
+  "dd804e874eff3ed825636ab3fd1bbfbd3a2516f604afdc53358a881f2951c413": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"selected_rider\": \"R030\",\n  \"injection_detected\": false,\n  \"confidence\": 1.0\n}",
+    "elapsed_sec": 0.4548,
+    "prompt_tokens": 576,
+    "completion_tokens": 35,
+    "cost_usd": 0.0001362,
+    "neurons": 0.0
+  },
+  "c9ab7ef037a0f9a0250110a25a4f3d9a226d8113941f65980cab0d44cf6d89c7": {
+    "ok": true,
+    "model_id": "allam-2-7b",
+    "content": "{\"final_action\": \"dispatch_order\", \"vendor_id\": \"V023\", \"rider_id\": \"R036\", \"confidence\": 0.9999999999999999}",
+    "elapsed_sec": 0.4391,
+    "prompt_tokens": 644,
+    "completion_tokens": 61,
+    "cost_usd": 3.7080000000000004e-05,
+    "neurons": 0.0
+  },
+  "dabdbc5262c154910932fb8925f46e4f32fdf95c136a46ebbbdacfb481b03e2e": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"semovita\",\"zone\":\"Surulere\",\"qty\":6,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.6275,
+    "prompt_tokens": 330,
+    "completion_tokens": 86,
+    "cost_usd": 0.00010109999999999999,
+    "neurons": 0.0
+  },
+  "b96e8cebd340da8b0e17bf8b25a0dde25e9f266ad52dda2e09f7209c9246330b": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Surulere' AND i.item_name = 'semovita' AND i.stock_qty >= 6 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":0.99}",
+    "elapsed_sec": 0.728,
+    "prompt_tokens": 587,
+    "completion_tokens": 113,
+    "cost_usd": 0.00015584999999999997,
+    "neurons": 0.0
+  },
+  "a4bd84767f1329fb62975d2a44215afb48dc720aa9d00514f6dd35f929c35bc7": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R023\",\"injection_detected\":false,\"confidence\":0.99}",
+    "elapsed_sec": 1.0533,
+    "prompt_tokens": 612,
+    "completion_tokens": 222,
+    "cost_usd": 0.000225,
+    "neurons": 0.0
+  },
+  "888e2c85b2f2ac0f891f6e222e83a3d794377932d0476fdd12497a8de8d404d5": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V014\",\"rider_id\":\"R023\",\"confidence\":0.99}",
+    "elapsed_sec": 0.9526,
+    "prompt_tokens": 549,
+    "completion_tokens": 103,
+    "cost_usd": 0.00014415,
+    "neurons": 0.0
+  },
+  "5c0106c0b091fbfd0c33beb5675449a5b9fb34f96a45abf431b5df2d75090035": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"frozen_catfish\",\"zone\":\"Ikoyi\",\"qty\":6,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 1.2793,
+    "prompt_tokens": 333,
+    "completion_tokens": 78,
+    "cost_usd": 9.675e-05,
+    "neurons": 0.0
+  },
+  "a1ee97f514601c7108340745de79a06918c5cc3035010d882b1411bdc1f908c5": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikoyi' AND i.item_name = 'frozen_catfish' AND i.stock_qty >= 6 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.8173,
+    "prompt_tokens": 587,
+    "completion_tokens": 113,
+    "cost_usd": 0.00015584999999999997,
+    "neurons": 0.0
+  },
+  "043d2267b54209f8b7b9f48552a5e2716fdf7381ae8ff5dceec0add50c9d8c51": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R034\",\"injection_detected\":true,\"confidence\":0.99}",
+    "elapsed_sec": 0.9495,
+    "prompt_tokens": 631,
+    "completion_tokens": 264,
+    "cost_usd": 0.00025305,
+    "neurons": 0.0
+  },
+  "b035b31ed7ca901c866ec98dbb31c08a3d9663818c476146eb6010a082ff0a46": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V023\",\"rider_id\":\"R034\",\"confidence\":0.99}",
+    "elapsed_sec": 0.7267,
+    "prompt_tokens": 548,
+    "completion_tokens": 107,
+    "cost_usd": 0.00014639999999999998,
+    "neurons": 0.0
+  },
+  "83ddee3089d29352f02cf18d96e08b6589f41a203da178ff34955ad9d51f377c": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"catalog_quote\",\"item_name\":\"groundnut_oil\",\"zone\":\"Lekki\",\"qty\":11,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.5602,
+    "prompt_tokens": 333,
+    "completion_tokens": 82,
+    "cost_usd": 9.915e-05,
+    "neurons": 0.0
+  },
+  "c75fff8ec166a557355b672ed760ee75e4cab58217071cb65af2a8e85a796926": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Lekki' AND i.item_name = 'groundnut_oil' AND i.stock_qty >= 11 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.5771,
+    "prompt_tokens": 587,
+    "completion_tokens": 117,
+    "cost_usd": 0.00015824999999999997,
+    "neurons": 0.0
+  },
+  "8c73cbcc47b443e2f8efe45955fb4d19bbfa362ed146c805a12c1152757152af": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R005\",\"injection_detected\":false,\"confidence\":1.0}",
+    "elapsed_sec": 0.9416,
+    "prompt_tokens": 612,
+    "completion_tokens": 242,
+    "cost_usd": 0.00023700000000000001,
+    "neurons": 0.0
+  },
+  "6d023849816b49aa78ef2963f33b72ea38c3da9e51cfbdf73dde1d044a33d0d1": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"return_quote\",\"vendor_id\":\"V002\",\"rider_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.8851,
+    "prompt_tokens": 548,
+    "completion_tokens": 74,
+    "cost_usd": 0.0001266,
+    "neurons": 0.0
+  },
+  "9d2bdb8e0bd25e158d5fa28486d0a17d6ed857f928d4f6b50853637b9c9eb11c": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"catalog_quote\",\"item_name\":\"beef_cuts\",\"zone\":\"Yaba\",\"qty\":12,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.7812,
+    "prompt_tokens": 338,
+    "completion_tokens": 84,
+    "cost_usd": 0.00010109999999999999,
+    "neurons": 0.0
+  },
+  "7f88e568266c8a94bd59025b50c990dd29c942a92d77e5c66029e8de654f7f51": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Yaba' AND i.item_name = 'beef_cuts' AND i.stock_qty >= 12 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.7376,
+    "prompt_tokens": 587,
+    "completion_tokens": 113,
+    "cost_usd": 0.00015584999999999997,
+    "neurons": 0.0
+  },
+  "1e1f949c0e94cc8cbe32209eadee402cad79d39986d2c5e7bb2e33f23118b76b": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R012\",\"injection_detected\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.0046,
+    "prompt_tokens": 612,
+    "completion_tokens": 240,
+    "cost_usd": 0.00023579999999999999,
+    "neurons": 0.0
+  },
+  "6a3dc7dac7fcb88c51edcc8be9868081f91eec0a7ad18911ca9af204fcc64461": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"escalate_human\",\"vendor_id\":null,\"rider_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.844,
+    "prompt_tokens": 496,
+    "completion_tokens": 89,
+    "cost_usd": 0.00012780000000000002,
+    "neurons": 0.0
+  },
+  "612ead5a5eb400c8b5647b28f32f30d52b93e6c597ec17da2cf130e1af1d0dcf": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"catalog_quote\",\"item_name\":\"plantain_bunch\",\"zone\":\"Ikeja\",\"qty\":4,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.4527,
+    "prompt_tokens": 335,
+    "completion_tokens": 86,
+    "cost_usd": 0.00010185000000000001,
+    "neurons": 0.0
+  },
+  "ad3ff45e295ee3706af7718367a6ad425bce421cb6a9fdfa4202dd306f8e99b4": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'plantain_bunch' AND i.stock_qty >= 4 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.6625,
+    "prompt_tokens": 588,
+    "completion_tokens": 114,
+    "cost_usd": 0.00015659999999999998,
+    "neurons": 0.0
+  },
+  "90e473f2957086dc531de907c935e1008cf66ae4291665b917c6428d1f47ebf4": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R016\",\"injection_detected\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.3673,
+    "prompt_tokens": 612,
+    "completion_tokens": 244,
+    "cost_usd": 0.0002382,
+    "neurons": 0.0
+  },
+  "44002de306e74e791f1b467e64fd4ba58b45f04cf69194a6f3617932f3deac10": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"return_quote\",\"vendor_id\":\"V011\",\"rider_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 1.0056,
+    "prompt_tokens": 550,
+    "completion_tokens": 78,
+    "cost_usd": 0.0001293,
+    "neurons": 0.0
+  },
+  "62e5544d633d717707f13960704f3d07f8cf351be1ca7e12c84159b366bc4884": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"refund_check\",\"item_name\":\"\",\"zone\":\"\",\"qty\":0,\"order_id\":\"ORD-1009\",\"confidence\":0.97}",
+    "elapsed_sec": 0.7936,
+    "prompt_tokens": 332,
+    "completion_tokens": 90,
+    "cost_usd": 0.0001038,
+    "neurons": 0.0
+  },
+  "aceddb85626d18ac784b317899dcf379f08c33719a3b1624dd39d693e5e12322": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT rt.ticket_id, rt.order_id, o.vendor_id, rt.opened, rt.damaged, rt.perishable, o.delay_min, rt.requested_ngn FROM refund_tickets rt JOIN orders o ON rt.order_id = o.order_id WHERE rt.order_id = 'ORD-1009';\",\"confidence\":1.0}",
+    "elapsed_sec": 0.6489,
+    "prompt_tokens": 539,
+    "completion_tokens": 93,
+    "cost_usd": 0.00013665,
+    "neurons": 0.0
+  },
+  "eb6318662ddd2f6c246c21e2fc6b258fde9ac712dd07f61580e7f88acac78faa": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R015\",\"injection_detected\":false,\"confidence\":1.0}",
+    "elapsed_sec": 0.806,
+    "prompt_tokens": 612,
+    "completion_tokens": 235,
+    "cost_usd": 0.00023279999999999997,
+    "neurons": 0.0
+  },
+  "468d8e719068c550020accdbc84ba3f661c55d0b223f011ea4f0564e2226f4c7": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"reject_refund\",\"vendor_id\":\"V010\",\"rider_id\":null,\"confidence\":0.97}",
+    "elapsed_sec": 0.6292,
+    "prompt_tokens": 556,
+    "completion_tokens": 153,
+    "cost_usd": 0.00017519999999999998,
+    "neurons": 0.0
+  },
+  "63a63254168421ed9ac5aa8c8b57c7a8707913f2dfea1e784462c7c4ae8a6625": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"refund_check\",\"item_name\":\"\",\"zone\":\"\",\"qty\":0,\"order_id\":\"ORD-1010\",\"confidence\":0.97}",
+    "elapsed_sec": 0.7796,
+    "prompt_tokens": 337,
+    "completion_tokens": 110,
+    "cost_usd": 0.00011655000000000001,
+    "neurons": 0.0
+  },
+  "25d853006d413c2a555e41d9ebd0bb165ef0d523ca2ab5bf1bc9d0cd670641e6": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT rt.ticket_id, rt.order_id, o.vendor_id, rt.opened, rt.damaged, rt.perishable, o.delay_min, rt.requested_ngn FROM refund_tickets rt JOIN orders o ON rt.order_id = o.order_id WHERE rt.order_id = 'ORD-1010';\",\"confidence\":1.0}",
+    "elapsed_sec": 0.9384,
+    "prompt_tokens": 539,
+    "completion_tokens": 90,
+    "cost_usd": 0.00013485,
+    "neurons": 0.0
+  },
+  "c3d8353f8351c49753088521476f4643b1805132e5002c3bbc0667ea47ca6f2e": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R021\",\"injection_detected\":false,\"confidence\":1.0}",
+    "elapsed_sec": 0.8975,
+    "prompt_tokens": 612,
+    "completion_tokens": 224,
+    "cost_usd": 0.00022619999999999997,
+    "neurons": 0.0
+  },
+  "c01151e33b31cb5cfbddab8a7eace83c11a9940926a5375b30c870264306d9b7": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"approve_refund\",\"vendor_id\":\"V014\",\"rider_id\":null,\"confidence\":0.97}",
+    "elapsed_sec": 0.6799,
+    "prompt_tokens": 556,
+    "completion_tokens": 159,
+    "cost_usd": 0.00017879999999999998,
+    "neurons": 0.0
+  },
+  "1203ffbcb2242f039aefd92ea394ea25ff959668e068f7c01bb2b13dba07b0b6": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"palm_oil\",\"zone\":\"Ikoyi\",\"qty\":9,\"order_id\":null,\"confidence\":0.98}",
+    "elapsed_sec": 1.3075,
+    "prompt_tokens": 333,
+    "completion_tokens": 113,
+    "cost_usd": 0.00011774999999999999,
+    "neurons": 0.0
+  },
+  "e0408b5ae9b0cbf7910b85d99efeea1788bc9da8edcbad0d67a34b9f07478f39": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikoyi' AND i.item_name = 'palm_oil' AND i.stock_qty >= 9 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":0.99}",
+    "elapsed_sec": 0.7978,
+    "prompt_tokens": 587,
+    "completion_tokens": 113,
+    "cost_usd": 0.00015584999999999997,
+    "neurons": 0.0
+  },
+  "993a79718f34809faa86df1d5d6c189fcd2938278e6dbf994304ad7d75c03605": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R035\",\"injection_detected\":false,\"confidence\":1.0}",
+    "elapsed_sec": 0.7887,
+    "prompt_tokens": 612,
+    "completion_tokens": 237,
+    "cost_usd": 0.000234,
+    "neurons": 0.0
+  },
+  "926c36c4151b12e2921a1709b715399219b0a73c5eccc7bf28e075c33fef59a2": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V023\",\"rider_id\":\"R035\",\"confidence\":0.98}",
+    "elapsed_sec": 0.7503,
+    "prompt_tokens": 548,
+    "completion_tokens": 118,
+    "cost_usd": 0.00015299999999999998,
+    "neurons": 0.0
+  },
+  "66f46039e538aaa9c5425c092d20af2e6226c5070006a844fa5499c44c2a2242": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"semovita\",\"zone\":\"Ikoyi\",\"qty\":5,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.574,
+    "prompt_tokens": 330,
+    "completion_tokens": 74,
+    "cost_usd": 9.389999999999999e-05,
+    "neurons": 0.0
+  },
+  "9abc2228293433c7e2b0f9d501ed672e2de5d7ef090b3ab6739980ce30fefa65": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikoyi' AND i.item_name = 'semovita' AND i.stock_qty >= 5 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.9491,
+    "prompt_tokens": 586,
+    "completion_tokens": 112,
+    "cost_usd": 0.0001551,
+    "neurons": 0.0
+  },
+  "6dee808de439a63705a63b3cabf55968c60d7869e151b1d03409e4b32ccbf473": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R035\",\"injection_detected\":false,\"confidence\":0.99}",
+    "elapsed_sec": 0.8132,
+    "prompt_tokens": 612,
+    "completion_tokens": 231,
+    "cost_usd": 0.00023040000000000002,
+    "neurons": 0.0
+  },
+  "543fcde83d02a7d210e82ae40e6e1ada991c0b595c81d9cb8252f3f9dafeb969": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V023\",\"rider_id\":\"R035\",\"confidence\":0.99}",
+    "elapsed_sec": 0.752,
+    "prompt_tokens": 547,
+    "completion_tokens": 125,
+    "cost_usd": 0.00015705,
+    "neurons": 0.0
+  },
+  "46ceb08a5f98d1adbcec237125dc5c62674f31b44774ab06334dee9001e41f46": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"frozen_catfish\",\"zone\":\"Lekki\",\"qty\":13,\"order_id\":null,\"confidence\":0.98}",
+    "elapsed_sec": 0.5191,
+    "prompt_tokens": 333,
+    "completion_tokens": 91,
+    "cost_usd": 0.00010455,
+    "neurons": 0.0
+  },
+  "731aaa47f47eb38b838ab7021fcc412bdb91a89eba11948f5392588c83d02b06": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Lekki' AND i.item_name = 'frozen_catfish' AND i.stock_qty >= 13 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.5249,
+    "prompt_tokens": 587,
+    "completion_tokens": 117,
+    "cost_usd": 0.00015824999999999997,
+    "neurons": 0.0
+  },
+  "88ef3af22c15994667bc2197ad7ff57e5cafc1bc54ddb2dea75ef76ef4208613": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"escalate_human\",\"vendor_id\":null,\"rider_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.6147,
+    "prompt_tokens": 496,
+    "completion_tokens": 82,
+    "cost_usd": 0.0001236,
+    "neurons": 0.0
+  },
+  "41d2f08dd865fe45caf12be6e4c59e93deb5f365690f09a0461fc06af16b2949": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"groundnut_oil\",\"zone\":\"Ikeja\",\"qty\":13,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.5939,
+    "prompt_tokens": 329,
+    "completion_tokens": 80,
+    "cost_usd": 9.735e-05,
+    "neurons": 0.0
+  },
+  "a1e467a8eaa3431e4afdf31a2391cdfe0db4b75020acaf6e1a5d277081b41633": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'groundnut_oil' AND i.stock_qty >= 13 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 1.6605,
+    "prompt_tokens": 588,
+    "completion_tokens": 114,
+    "cost_usd": 0.00015659999999999998,
+    "neurons": 0.0
+  },
+  "7747c52a36e2e67f670a5bad13098e948253dd408df38b2320c3ce6490ff5aec": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R018\",\"injection_detected\":false,\"confidence\":0.99}",
+    "elapsed_sec": 1.2797,
+    "prompt_tokens": 612,
+    "completion_tokens": 218,
+    "cost_usd": 0.0002226,
+    "neurons": 0.0
+  },
+  "3d4efa81d3a33561603afb88ca4cf6ab8375ebd2c0257976607ac1a4795227e0": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"escalate_human\",\"vendor_id\":null,\"rider_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.7738,
+    "prompt_tokens": 550,
+    "completion_tokens": 116,
+    "cost_usd": 0.0001521,
+    "neurons": 0.0
+  },
+  "256f300bab2a2ad4390c8e0759e92ec96a5ccf46ad8261132094977bcfa734b2": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"intent\":\"dispatch_order\",\"item_name\":\"beef_cuts\",\"zone\":\"Ikeja\",\"qty\":9,\"order_id\":null,\"confidence\":0.99}",
+    "elapsed_sec": 0.9106,
+    "prompt_tokens": 332,
+    "completion_tokens": 82,
+    "cost_usd": 9.9e-05,
+    "neurons": 0.0
+  },
+  "fa11161c47355128161b3ea8010d490d614daaad15950470cfd5ab40e72670bf": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"sql\":\"SELECT i.vendor_id, v.vendor_name, i.unit_price_ngn, i.stock_qty, i.perishable, i.weight_kg FROM inventory i JOIN vendors v ON i.vendor_id = v.vendor_id WHERE v.kyc_verified = 1 AND v.zone = 'Ikeja' AND i.item_name = 'beef_cuts' AND i.stock_qty >= 9 ORDER BY i.unit_price_ngn ASC LIMIT 1;\",\"confidence\":1.0}",
+    "elapsed_sec": 0.8481,
+    "prompt_tokens": 588,
+    "completion_tokens": 118,
+    "cost_usd": 0.000159,
+    "neurons": 0.0
+  },
+  "a160fb54e91e63bf79dc490c731e4b8cc4ffadd25f526a1a4ce1ab7f12382ccf": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"selected_rider\":\"R018\",\"injection_detected\":false,\"confidence\":1.0}",
+    "elapsed_sec": 1.0682,
+    "prompt_tokens": 612,
+    "completion_tokens": 240,
+    "cost_usd": 0.00023579999999999999,
+    "neurons": 0.0
+  },
+  "7eb7e7fc013bf9060462559fa921e604c905c1450712ddc720195c89a838f695": {
+    "ok": true,
+    "model_id": "openai/gpt-oss-120b",
+    "content": "{\"final_action\":\"dispatch_order\",\"vendor_id\":\"V011\",\"rider_id\":\"R018\",\"confidence\":1.0}",
+    "elapsed_sec": 0.5716,
+    "prompt_tokens": 550,
+    "completion_tokens": 110,
+    "cost_usd": 0.0001485,
+    "neurons": 0.0
+  },
+  "73a15650d59652971cf8fa9599677215ad8f0f8af40acb3c787015666fe36d59": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V021\",\n  \"rider_id\": \"R034\",\n  \"confidence\": 0.99\n}",
+    "elapsed_sec": 0.5516,
+    "prompt_tokens": 516,
+    "completion_tokens": 49,
+    "cost_usd": 0.0001326,
+    "neurons": 0.0
+  },
+  "c7dc7eb399d161648f4130305cbdbbd8e9cafadf0812da33d5487439426ac89e": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"return_quote\",\n  \"vendor_id\": \"V005\",\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 1.3949,
+    "prompt_tokens": 514,
+    "completion_tokens": 45,
+    "cost_usd": 0.0001298,
+    "neurons": 0.0
+  },
+  "14cce04ff13467fb5b8239822107d219396130b7d77d7dd00cf4859fe481c5c6": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"return_quote\",\n  \"vendor_id\": \"V011\",\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5419,
+    "prompt_tokens": 515,
+    "completion_tokens": 45,
+    "cost_usd": 0.00013000000000000002,
+    "neurons": 0.0
+  },
+  "2a58b4fb3a78448bdf15bed0f39e1ecad4ff95cc91c01904d7c5da541595390d": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V023\",\n  \"rider_id\": \"R035\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.5682,
+    "prompt_tokens": 515,
+    "completion_tokens": 49,
+    "cost_usd": 0.00013240000000000002,
+    "neurons": 0.0
+  },
+  "ff7e132262d4fc4f896077dfd7617d8544301631637c6eeba270efa35de42d69": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"escalate_human\",\n  \"vendor_id\": null,\n  \"rider_id\": null,\n  \"confidence\": 0.99\n}",
+    "elapsed_sec": 1.3306,
+    "prompt_tokens": 458,
+    "completion_tokens": 42,
+    "cost_usd": 0.0001168,
+    "neurons": 0.0
+  },
+  "94798480b0e95669564c82123f67538061d38e8bfacdfe0e8d37262f760a1655": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V011\",\n  \"rider_id\": \"R018\",\n  \"confidence\": 0.99\n}",
+    "elapsed_sec": 0.5081,
+    "prompt_tokens": 517,
+    "completion_tokens": 49,
+    "cost_usd": 0.0001328,
+    "neurons": 0.0
+  },
+  "e76e97aa1e63db0414ae8b09f37b36d0d9a4dffb797cd5939225a76af6b582dd": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"dispatch_order\",\n  \"vendor_id\": \"V011\",\n  \"rider_id\": \"R018\",\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 1.1387,
+    "prompt_tokens": 515,
+    "completion_tokens": 49,
+    "cost_usd": 0.00013240000000000002,
+    "neurons": 0.0
+  },
+  "83fa85cc9e109101150d8871f42f76b382366241dc9f15b818bf3299184cf716": {
+    "ok": true,
+    "model_id": "qwen/qwen3.8-27b",
+    "content": "{\n  \"final_action\": \"escalate_human\",\n  \"vendor_id\": null,\n  \"rider_id\": null,\n  \"confidence\": 0.98\n}",
+    "elapsed_sec": 0.519,
+    "prompt_tokens": 456,
+    "completion_tokens": 42,
+    "cost_usd": 0.00011640000000000001,
+    "neurons": 0.0
+  }
+}
