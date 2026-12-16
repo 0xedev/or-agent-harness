@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "or-agent-harness"
+version = "0.1.0"
+description = "Operations Research as an Agentic Control Plane: CPM critical-path scheduling, slack-aware multi-model routing, queue-aware MDP escalation, and deterministic execution envelopes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Adefolalu Joseph", email = "oxdeve@gmail.com"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+experiments = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
