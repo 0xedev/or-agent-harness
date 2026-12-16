@@ -408,7 +408,9 @@ def main() -> None:
     strategies = [
         ("Direct_T0", {"n1_intent": 0, "n2a_quote": 0, "n2b_policy": 0, "n3_commit": 0}, False, False),
         ("Direct_T1", {"n1_intent": 1, "n2a_quote": 1, "n2b_policy": 1, "n3_commit": 1}, False, False),
+        ("Direct_T1_SameVerif", {"n1_intent": 1, "n2a_quote": 1, "n2b_policy": 1, "n3_commit": 1}, False, True),
         ("Direct_T2", {"n1_intent": 2, "n2a_quote": 2, "n2b_policy": 2, "n3_commit": 2}, False, False),
+        ("Direct_T2_SameVerif", {"n1_intent": 2, "n2a_quote": 2, "n2b_policy": 2, "n3_commit": 2}, False, True),
         ("FrugalGPT_SelfConf", {"n1_intent": 0, "n2a_quote": 0, "n2b_policy": 0, "n3_commit": 0}, True, False),
         ("FrugalGPT_SameVerif", {"n1_intent": 0, "n2a_quote": 0, "n2b_policy": 0, "n3_commit": 0}, True, True),
         ("OR_ACP", None, True, True),
@@ -421,6 +423,7 @@ def main() -> None:
         print(f"\n>>> Running live 20-DAG benchmark: {strat_name}...")
         wf_ok = 0
         silent_errs = 0
+        wf_handoffs = 0
         lats: List[float] = []
         tot_neurons = 0.0
         tot_cost = 0.0
@@ -450,6 +453,8 @@ def main() -> None:
                 wf_ok += 1
             if silent:
                 silent_errs += 1
+            if trace.human_handoffs > 0:
+                wf_handoffs += 1
             lats.append(trace.wall_latency_sec)
             tot_neurons += trace.total_neurons
             tot_cost += trace.total_cost_usd
@@ -459,6 +464,7 @@ def main() -> None:
                     "wf_id": sc.wf_id,
                     "correct": ok,
                     "silent_error": silent,
+                    "human_handoffs": trace.human_handoffs,
                     "reason": reason,
                     "wall_latency_sec": round(trace.wall_latency_sec, 3),
                     "neurons": round(trace.total_neurons, 3),
@@ -473,6 +479,7 @@ def main() -> None:
             "e2e_ci95": [round(100.0 * ci[0], 1), round(100.0 * ci[1], 1)],
             "silent_errors": silent_errs,
             "silent_error_pct": round(100.0 * silent_errs / len(scenarios), 1),
+            "human_handoffs": wf_handoffs,
             "mean_dag_latency_sec": round(float(np.mean(lats)), 2),
             "p95_dag_latency_sec": round(float(np.percentile(lats, 95)), 2),
             "total_neurons": round(tot_neurons, 2),
@@ -481,10 +488,10 @@ def main() -> None:
         }
         traces_out[strat_name] = strat_traces
         print(
-            f"  {strat_name:<20} E2E={summary[strat_name]['e2e_success_pct']:>5.1f}% "
-            f"CI95={summary[strat_name]['e2e_ci95']} | SilentErr={silent_errs} | "
-            f"MeanLat={summary[strat_name]['mean_dag_latency_sec']:.2f}s | "
-            f"p95={summary[strat_name]['p95_dag_latency_sec']:.2f}s | Neurons={tot_neurons:.1f}"
+            f"  {strat_name:<22} E2E={summary[strat_name]['e2e_success_pct']:>5.1f}% "
+            f"CI95={summary[strat_name]['e2e_ci95']} | SilentErr={silent_errs:>2d} | "
+            f"HITL={wf_handoffs:>2d} | MeanLat={summary[strat_name]['mean_dag_latency_sec']:.2f}s | "
+            f"p95={summary[strat_name]['p95_dag_latency_sec']:.2f}s | Neurons={tot_neurons:.1f} | Calls={tot_calls}"
         )
 
     adapter.flush()

@@ -29,15 +29,15 @@ Offline cascading papers (e.g., FrugalGPT) typically assume an idealized oracle 
 | `cf-llama-4-scout-17b` (T1) | 70.7% [62.9, 77.4] | 100.0% | **46.0%** | 66.0% | 3.24s | 1,047 (3.6x) | 0.859 | 0.248 | 86.4% |
 | `cf-llama-3.3-70b` (T2) | **73.3% [65.7, 79.8]** | 100.0% | **46.0%** | **74.0%** | 2.15s | 1,924 (6.6x) | **0.348** | **0.053** | **35.0%** |
 
-### 2. Live 4-Step End-to-End Commerce DAGs (n=20, 276 Fresh Live Calls, No Oracle)
-| Strategy | E2E Success [95% CI] | Silent Errors | Mean Lat | p95 Lat | Total Neurons |
-| :--- | :---: | ---: | ---: | ---: | ---: |
-| `Direct_T0` (3B) | 25.0% [11.2, 46.9] | 15 (75%) | **3.84s** | **4.32s** | **141.4** |
-| `FrugalGPT_SelfConf` (Always T0) | 25.0% [11.2, 46.9] | 15 (75%) | **3.84s** | **4.32s** | **141.4** |
-| `FrugalGPT_SameVerif` (Always T0 + Det. Quote) | 25.0% [11.2, 46.9] | 5 (25%) | 6.82s | 8.75s | 397.0 |
-| `Direct_T1` (17B) | 50.0% [29.9, 70.1] | 10 (50%) | 6.07s | 7.52s | 537.0 |
-| `Direct_T2` (70B) | 45.0% [25.8, 65.8] | 8 (40%) | 5.31s | 6.08s | 813.3 |
-| **OR-ACP (Ours, No Difficulty Oracle)** | **65.0% [43.3, 81.9]** | **0 (0%)** | 7.87s | 9.95s | 849.1 |
+### 2. Live 4-Step End-to-End Commerce DAGs (n=20, 282 Fresh Live Calls, No Oracle)
+| Strategy | E2E Success [95% CI] | Silent Err | HITL | Mean Lat | p95 Lat | Neurons | Calls |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Direct_T0` (3B) | 25.0% [11.2, 46.9] | 15 (75%) | 0 | **3.84s** | **4.32s** | **141.35** | 80 |
+| `FrugalGPT_SelfConf` (Always T0) | 25.0% [11.2, 46.9] | 15 (75%) | 0 | **3.84s** | **4.32s** | **141.35** | 80 |
+| `FrugalGPT_SameVerif` (T0 + Same Verif.) | 25.0% [11.2, 46.9] | 5 (25%) | 10 | 6.82s | 8.75s | 397.0 | 107 |
+| `Direct_T1_SameVerif` (17B + Same Verif.) | 50.0% [29.9, 70.1] | 2 (10%) | 10 | 6.07s | 7.52s | 537.0 | 80 |
+| `Direct_T2_SameVerif` (70B + Same Verif.) | 60.0% [38.7, 78.1] | **0 (0%)** | 11 | 5.76s | 7.19s | 908.6 | 80 |
+| **OR-ACP (Ours, No Difficulty Oracle)** | **65.0% [43.3, 81.9]** | **0 (0%)** | **10** | 7.87s | 9.95s | 849.1 | 107 |
 
 ### 3. Non-Oracle `RouterBench` 500-DAG Replay (Realistic FNR = 30%, SLA = 24s, CRN)
 | Strategy | Wf. Success | Silent Err | LLM (USD) | Ops (USD) | Gen. Cost (USD) | p95 (s) | HITL | Peak Q |

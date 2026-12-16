@@ -81,13 +81,12 @@ def main() -> None:
     axes[1].set_ylim(0, max(108, max(v_vals) + 15))
     axes[1].grid(axis="y", linestyle="--", alpha=0.35)
 
-    # Panel C: Live 20 End-to-End 4-Step Commerce DAGs
+    # Panel C: Live 20 End-to-End 4-Step Commerce DAGs (apples-to-apples SameVerif baselines)
     d_order = [
-        ("Direct_T0", "Direct\nT0 (3B)", "#94a3b8"),
-        ("FrugalGPT_SelfConf", "Frugal\nSelfConf", "#0284c7"),
-        ("FrugalGPT_SameVerif", "Frugal\nSameVer", "#38bdf8"),
-        ("Direct_T1", "Direct\nT1 (17B)", "#f59e0b"),
-        ("Direct_T2", "Direct\nT2 (70B)", "#475569"),
+        ("FrugalGPT_SelfConf", "Frugal\nSelfConf", "#94a3b8"),
+        ("FrugalGPT_SameVerif", "Frugal\nSameVer", "#0284c7"),
+        ("Direct_T1_SameVerif", "Direct T1\nSameVer", "#f59e0b"),
+        ("Direct_T2_SameVerif", "Direct T2\nSameVer", "#475569"),
         ("OR_ACP", "OR-ACP\n(Ours)", "#059669"),
     ]
     dx = np.arange(len(d_order))

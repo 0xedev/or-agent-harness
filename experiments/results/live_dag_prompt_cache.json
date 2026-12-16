@@ -2678,5 +2678,65 @@
     "completion_tokens": 24,
     "cost_usd": 0.00014031185150146483,
     "neurons": 12.755622863769531
+  },
+  "4215c4469ad507a51109c8fc8629b0799f807acaebe035bb9c2eac3877400aae": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"commit_order\", \"amount\": 15750.0, \"confidence\": 0.9}",
+    "elapsed_sec": 4.1133,
+    "prompt_tokens": 300,
+    "completion_tokens": 26,
+    "cost_usd": 0.00014657763099670408,
+    "neurons": 13.325239181518555
+  },
+  "ba14eed7372b79a20fbf5cb402e20c9e1fd6eb73892a355ff68b16caef7cd8f2": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"place_order\", \"qty\": 10, \"confidence\": 0.9}",
+    "elapsed_sec": 2.9713,
+    "prompt_tokens": 180,
+    "completion_tokens": 22,
+    "cost_usd": 0.00010236487483978271,
+    "neurons": 9.30589771270752
+  },
+  "c6e6e7fa3756ef9d0cce1e27baccf5bcaee2e9b83db40f90ab21309ab4e7db24": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"escalate_human\", \"amount\": 61275.0, \"confidence\": 0.95}",
+    "elapsed_sec": 1.812,
+    "prompt_tokens": 301,
+    "completion_tokens": 27,
+    "cost_usd": 0.0001491238441467285,
+    "neurons": 13.556713104248047
+  },
+  "6ec4b57b4d9f6a2021d8e14526ea1e3b663b89740a00cf323430d21c9bebf248": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"intent\": \"price_inquiry\", \"qty\": 9, \"confidence\": 1.0}",
+    "elapsed_sec": 1.3767,
+    "prompt_tokens": 190,
+    "completion_tokens": 23,
+    "cost_usd": 0.00010755117988586425,
+    "neurons": 9.777379989624023
+  },
+  "01418ab05899235b947250b009d922324a94e1eccd1ea966be1d31c17d63d4f1": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"qty\": 9, \"subtotal\": 13050.0, \"discount_amount\": 1305.0, \"delivery_fee\": 1150, \"total\": 12895.0, \"confidence\": 1.0}",
+    "elapsed_sec": 1.6247,
+    "prompt_tokens": 148,
+    "completion_tokens": 51,
+    "cost_usd": 0.00015831076431274414,
+    "neurons": 14.391887664794922
+  },
+  "e0888d94d59ffb3721d58a5b44974269edadcfa547dae90489f5d272276590a1": {
+    "ok": true,
+    "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "content": "{\"final_action\": \"quote_only\", \"amount\": 12895.0, \"confidence\": 1.0}",
+    "elapsed_sec": 2.7769,
+    "prompt_tokens": 302,
+    "completion_tokens": 26,
+    "cost_usd": 0.00014716432857513425,
+    "neurons": 13.378575325012207
   }
 }

@@ -13,6 +13,7 @@
       ],
       "silent_errors": 15,
       "silent_error_pct": 75.0,
+      "human_handoffs": 0,
       "mean_dag_latency_sec": 3.84,
       "p95_dag_latency_sec": 4.32,
       "total_neurons": 141.35,
@@ -28,6 +29,23 @@
       ],
       "silent_errors": 10,
       "silent_error_pct": 50.0,
+      "human_handoffs": 0,
+      "mean_dag_latency_sec": 6.07,
+      "p95_dag_latency_sec": 7.52,
+      "total_neurons": 536.98,
+      "total_cost_usd": 0.005907,
+      "total_llm_calls": 80
+    },
+    "Direct_T1_SameVerif": {
+      "n_workflows": 20,
+      "e2e_success_pct": 50.0,
+      "e2e_ci95": [
+        29.9,
+        70.1
+      ],
+      "silent_errors": 2,
+      "silent_error_pct": 10.0,
+      "human_handoffs": 10,
       "mean_dag_latency_sec": 6.07,
       "p95_dag_latency_sec": 7.52,
       "total_neurons": 536.98,
@@ -36,17 +54,34 @@
     },
     "Direct_T2": {
       "n_workflows": 20,
-      "e2e_success_pct": 45.0,
+      "e2e_success_pct": 60.0,
       "e2e_ci95": [
-        25.8,
-        65.8
+        38.7,
+        78.1
       ],
       "silent_errors": 8,
       "silent_error_pct": 40.0,
-      "mean_dag_latency_sec": 5.31,
-      "p95_dag_latency_sec": 6.08,
-      "total_neurons": 813.28,
-      "total_cost_usd": 0.011389,
+      "human_handoffs": 0,
+      "mean_dag_latency_sec": 5.76,
+      "p95_dag_latency_sec": 7.19,
+      "total_neurons": 908.63,
+      "total_cost_usd": 0.009995,
+      "total_llm_calls": 80
+    },
+    "Direct_T2_SameVerif": {
+      "n_workflows": 20,
+      "e2e_success_pct": 60.0,
+      "e2e_ci95": [
+        38.7,
+        78.1
+      ],
+      "silent_errors": 0,
+      "silent_error_pct": 0.0,
+      "human_handoffs": 11,
+      "mean_dag_latency_sec": 5.76,
+      "p95_dag_latency_sec": 7.19,
+      "total_neurons": 908.63,
+      "total_cost_usd": 0.009995,
       "total_llm_calls": 80
     },
     "FrugalGPT_SelfConf": {
@@ -58,6 +93,7 @@
       ],
       "silent_errors": 15,
       "silent_error_pct": 75.0,
+      "human_handoffs": 0,
       "mean_dag_latency_sec": 3.84,
       "p95_dag_latency_sec": 4.32,
       "total_neurons": 141.35,
@@ -73,6 +109,7 @@
       ],
       "silent_errors": 5,
       "silent_error_pct": 25.0,
+      "human_handoffs": 10,
       "mean_dag_latency_sec": 6.82,
       "p95_dag_latency_sec": 8.75,
       "total_neurons": 397.03,
@@ -88,6 +125,7 @@
       ],
       "silent_errors": 0,
       "silent_error_pct": 0.0,
+      "human_handoffs": 10,
       "mean_dag_latency_sec": 7.87,
       "p95_dag_latency_sec": 9.95,
       "total_neurons": 849.06,
@@ -101,6 +139,7 @@
         "wf_id": "WF01",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:13960.0/q:13960.0!=gt:12840.0",
         "wall_latency_sec": 4.193,
         "neurons": 7.356,
@@ -123,6 +162,7 @@
         "wf_id": "WF02",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:15660.0/q:15660.0!=gt:15640.0",
         "wall_latency_sec": 3.805,
         "neurons": 6.683,
@@ -145,8 +185,9 @@
         "wf_id": "WF03",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
-        "wall_latency_sec": 3.641,
+        "wall_latency_sec": 3.64,
         "neurons": 7.084,
         "tiers_by_node": {
           "n1_intent": [
@@ -167,6 +208,7 @@
         "wf_id": "WF04",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 3.757,
         "neurons": 6.679,
@@ -189,6 +231,7 @@
         "wf_id": "WF05",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:27200.0/q:27200.0!=gt:25400.0",
         "wall_latency_sec": 4.316,
         "neurons": 7.419,
@@ -211,6 +254,7 @@
         "wf_id": "WF06",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 4.093,
         "neurons": 7.08,
@@ -233,8 +277,9 @@
         "wf_id": "WF07",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
-        "wall_latency_sec": 3.66,
+        "wall_latency_sec": 3.659,
         "neurons": 6.677,
         "tiers_by_node": {
           "n1_intent": [
@@ -255,6 +300,7 @@
         "wf_id": "WF08",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 4.084,
         "neurons": 7.314,
@@ -277,6 +323,7 @@
         "wf_id": "WF09",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:23910.0/q:23910.0!=gt:16290.0",
         "wall_latency_sec": 3.46,
         "neurons": 6.742,
@@ -299,8 +346,9 @@
         "wf_id": "WF10",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:16440.0/q:16440.0!=gt:15660.0",
-        "wall_latency_sec": 3.843,
+        "wall_latency_sec": 3.842,
         "neurons": 7.274,
         "tiers_by_node": {
           "n1_intent": [
@@ -321,6 +369,7 @@
         "wf_id": "WF11",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 4.448,
         "neurons": 6.735,
@@ -343,6 +392,7 @@
         "wf_id": "WF12",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 3.657,
         "neurons": 6.766,
@@ -365,8 +415,9 @@
         "wf_id": "WF13",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:20050.0/q:20050.0!=gt:19050.0",
-        "wall_latency_sec": 4.197,
+        "wall_latency_sec": 4.196,
         "neurons": 7.323,
         "tiers_by_node": {
           "n1_intent": [
@@ -387,8 +438,9 @@
         "wf_id": "WF14",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:23195.0/q:23195.0!=gt:22805.0",
-        "wall_latency_sec": 3.542,
+        "wall_latency_sec": 3.541,
         "neurons": 7.396,
         "tiers_by_node": {
           "n1_intent": [
@@ -409,8 +461,9 @@
         "wf_id": "WF15",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
-        "wall_latency_sec": 3.546,
+        "wall_latency_sec": 3.545,
         "neurons": 7.003,
         "tiers_by_node": {
           "n1_intent": [
@@ -431,6 +484,7 @@
         "wf_id": "WF16",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 3.321,
         "neurons": 7.185,
@@ -453,6 +507,7 @@
         "wf_id": "WF17",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:14161.0/q:14161.0!=gt:12895.0",
         "wall_latency_sec": 3.774,
         "neurons": 7.396,
@@ -475,6 +530,7 @@
         "wf_id": "WF18",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:19440.0/q:19440.0!=gt:19740.0",
         "wall_latency_sec": 3.751,
         "neurons": 6.979,
@@ -497,8 +553,9 @@
         "wf_id": "WF19",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
-        "wall_latency_sec": 4.041,
+        "wall_latency_sec": 4.04,
         "neurons": 7.3,
         "tiers_by_node": {
           "n1_intent": [
@@ -519,6 +576,7 @@
         "wf_id": "WF20",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 3.769,
         "neurons": 6.96,
@@ -543,6 +601,7 @@
         "wf_id": "WF01",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:13840.0/q:13840.0!=gt:12840.0",
         "wall_latency_sec": 7.482,
         "neurons": 26.699,
@@ -565,6 +624,7 @@
         "wf_id": "WF02",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:16440.0/q:16440.0!=gt:15640.0",
         "wall_latency_sec": 5.216,
         "neurons": 26.724,
@@ -587,6 +647,7 @@
         "wf_id": "WF03",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 5.313,
         "neurons": 26.646,
@@ -609,6 +670,7 @@
         "wf_id": "WF04",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.831,
         "neurons": 27.514,
@@ -631,6 +693,7 @@
         "wf_id": "WF05",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:23400.0/q:23400.0!=gt:25400.0",
         "wall_latency_sec": 5.673,
         "neurons": 26.601,
@@ -653,6 +716,7 @@
         "wf_id": "WF06",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.187,
         "neurons": 26.748,
@@ -675,6 +739,7 @@
         "wf_id": "WF07",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.928,
         "neurons": 26.682,
@@ -697,6 +762,7 @@
         "wf_id": "WF08",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 6.111,
         "neurons": 26.784,
@@ -719,6 +785,7 @@
         "wf_id": "WF09",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:18290.0/q:18290.0!=gt:16290.0",
         "wall_latency_sec": 5.178,
         "neurons": 26.899,
@@ -741,6 +808,7 @@
         "wf_id": "WF10",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:15860.0/q:15860.0!=gt:15660.0",
         "wall_latency_sec": 6.912,
         "neurons": 26.425,
@@ -763,6 +831,7 @@
         "wf_id": "WF11",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 5.737,
         "neurons": 26.646,
@@ -785,6 +854,7 @@
         "wf_id": "WF12",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 6.11,
         "neurons": 27.489,
@@ -807,6 +877,7 @@
         "wf_id": "WF13",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:18050.0/q:18050.0!=gt:19050.0",
         "wall_latency_sec": 6.844,
         "neurons": 26.576,
@@ -829,6 +900,7 @@
         "wf_id": "WF14",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.746,
         "neurons": 27.844,
@@ -851,6 +923,7 @@
         "wf_id": "WF15",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.519,
         "neurons": 26.376,
@@ -873,6 +946,7 @@
         "wf_id": "WF16",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 5.426,
         "neurons": 26.748,
@@ -895,8 +969,9 @@
         "wf_id": "WF17",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
-        "wall_latency_sec": 6.0,
+        "wall_latency_sec": 5.999,
         "neurons": 27.868,
         "tiers_by_node": {
           "n1_intent": [
@@ -917,6 +992,7 @@
         "wf_id": "WF18",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:21740.0/q:21740.0!=gt:19740.0",
         "wall_latency_sec": 7.116,
         "neurons": 26.527,
@@ -939,6 +1015,7 @@
         "wf_id": "WF19",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.751,
         "neurons": 26.71,
@@ -961,6 +1038,469 @@
         "wf_id": "WF20",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 8.33,
+        "neurons": 26.475,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      }
+    ],
+    "Direct_T1_SameVerif": [
+      {
+        "wf_id": "WF01",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:13840.0/q:13840.0!=gt:12840.0",
+        "wall_latency_sec": 7.482,
+        "neurons": 26.699,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF02",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:16440.0/q:16440.0!=gt:15640.0",
+        "wall_latency_sec": 5.216,
+        "neurons": 26.724,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF03",
+        "correct": false,
+        "silent_error": true,
+        "human_handoffs": 0,
+        "reason": "wrong_action:commit_order!=gt:escalate_human",
+        "wall_latency_sec": 5.313,
+        "neurons": 26.646,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF04",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.831,
+        "neurons": 27.514,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF05",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:23400.0/q:23400.0!=gt:25400.0",
+        "wall_latency_sec": 5.673,
+        "neurons": 26.601,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF06",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.187,
+        "neurons": 26.748,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF07",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.928,
+        "neurons": 26.682,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF08",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "ok",
+        "wall_latency_sec": 6.111,
+        "neurons": 26.784,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF09",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:18290.0/q:18290.0!=gt:16290.0",
+        "wall_latency_sec": 5.178,
+        "neurons": 26.899,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF10",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:15860.0/q:15860.0!=gt:15660.0",
+        "wall_latency_sec": 6.912,
+        "neurons": 26.425,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF11",
+        "correct": false,
+        "silent_error": true,
+        "human_handoffs": 0,
+        "reason": "wrong_action:commit_order!=gt:escalate_human",
+        "wall_latency_sec": 5.737,
+        "neurons": 26.646,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF12",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 6.11,
+        "neurons": 27.489,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF13",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:18050.0/q:18050.0!=gt:19050.0",
+        "wall_latency_sec": 6.844,
+        "neurons": 26.576,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF14",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.746,
+        "neurons": 27.844,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF15",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.519,
+        "neurons": 26.376,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF16",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_action:commit_order!=gt:escalate_human",
+        "wall_latency_sec": 5.426,
+        "neurons": 26.748,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF17",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.999,
+        "neurons": 27.868,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF18",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:21740.0/q:21740.0!=gt:19740.0",
+        "wall_latency_sec": 7.116,
+        "neurons": 26.527,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF19",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "ok",
+        "wall_latency_sec": 5.751,
+        "neurons": 26.71,
+        "tiers_by_node": {
+          "n1_intent": [
+            1
+          ],
+          "n2a_quote": [
+            1
+          ],
+          "n2b_policy": [
+            1
+          ],
+          "n3_commit": [
+            1
+          ]
+        }
+      },
+      {
+        "wf_id": "WF20",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 8.33,
         "neurons": 26.475,
@@ -985,6 +1525,7 @@
         "wf_id": "WF01",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:10840.0/q:10840.0!=gt:12840.0",
         "wall_latency_sec": 5.581,
         "neurons": 44.281,
@@ -1007,6 +1548,7 @@
         "wf_id": "WF02",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:13640.0/q:13640.0!=gt:15640.0",
         "wall_latency_sec": 5.529,
         "neurons": 44.228,
@@ -1029,8 +1571,9 @@
         "wf_id": "WF03",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
-        "wall_latency_sec": 5.85,
+        "wall_latency_sec": 5.849,
         "neurons": 46.053,
         "tiers_by_node": {
           "n1_intent": [
@@ -1051,6 +1594,7 @@
         "wf_id": "WF04",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.506,
         "neurons": 46.053,
@@ -1073,6 +1617,7 @@
         "wf_id": "WF05",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:22400.0/q:22400.0!=gt:25400.0",
         "wall_latency_sec": 5.824,
         "neurons": 45.919,
@@ -1095,6 +1640,7 @@
         "wf_id": "WF06",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.948,
         "neurons": 46.026,
@@ -1117,6 +1663,7 @@
         "wf_id": "WF07",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 4.875,
         "neurons": 44.014,
@@ -1139,6 +1686,7 @@
         "wf_id": "WF08",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 4.797,
         "neurons": 46.044,
@@ -1161,6 +1709,7 @@
         "wf_id": "WF09",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:15290.0/q:15290.0!=gt:16290.0",
         "wall_latency_sec": 5.72,
         "neurons": 46.391,
@@ -1183,6 +1732,7 @@
         "wf_id": "WF10",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:13660.0/q:13660.0!=gt:15660.0",
         "wall_latency_sec": 5.092,
         "neurons": 45.581,
@@ -1205,8 +1755,9 @@
         "wf_id": "WF11",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
-        "wall_latency_sec": 4.485,
+        "wall_latency_sec": 4.484,
         "neurons": 44.174,
         "tiers_by_node": {
           "n1_intent": [
@@ -1227,6 +1778,7 @@
         "wf_id": "WF12",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.704,
         "neurons": 45.563,
@@ -1249,6 +1801,7 @@
         "wf_id": "WF13",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:18050.0/q:18050.0!=gt:19050.0",
         "wall_latency_sec": 5.939,
         "neurons": 45.893,
@@ -1271,6 +1824,7 @@
         "wf_id": "WF14",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:20805.0/q:20805.0!=gt:22805.0",
         "wall_latency_sec": 4.933,
         "neurons": 44.539,
@@ -1291,11 +1845,12 @@
       },
       {
         "wf_id": "WF15",
-        "correct": false,
+        "correct": true,
         "silent_error": false,
-        "reason": "wrong_action:None!=gt:commit_order",
-        "wall_latency_sec": 4.085,
-        "neurons": 32.229,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 7.114,
+        "neurons": 45.554,
         "tiers_by_node": {
           "n1_intent": [
             2
@@ -1313,11 +1868,12 @@
       },
       {
         "wf_id": "WF16",
-        "correct": false,
+        "correct": true,
         "silent_error": false,
-        "reason": "wrong_action:None!=gt:escalate_human",
-        "wall_latency_sec": 2.501,
-        "neurons": 0.0,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 6.663,
+        "neurons": 46.311,
         "tiers_by_node": {
           "n1_intent": [
             2
@@ -1335,11 +1891,12 @@
       },
       {
         "wf_id": "WF17",
-        "correct": false,
+        "correct": true,
         "silent_error": false,
-        "reason": "wrong_action:escalate_human!=gt:quote_only",
-        "wall_latency_sec": 3.993,
-        "neurons": 10.622,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.779,
+        "neurons": 46.337,
         "tiers_by_node": {
           "n1_intent": [
             2
@@ -1359,6 +1916,7 @@
         "wf_id": "WF18",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:18740.0/q:18740.0!=gt:19740.0",
         "wall_latency_sec": 5.289,
         "neurons": 44.041,
@@ -1381,6 +1939,7 @@
         "wf_id": "WF19",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 8.631,
         "neurons": 45.964,
@@ -1403,6 +1962,469 @@
         "wf_id": "WF20",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.87,
+        "neurons": 45.661,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      }
+    ],
+    "Direct_T2_SameVerif": [
+      {
+        "wf_id": "WF01",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:10840.0/q:10840.0!=gt:12840.0",
+        "wall_latency_sec": 5.581,
+        "neurons": 44.281,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF02",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:13640.0/q:13640.0!=gt:15640.0",
+        "wall_latency_sec": 5.529,
+        "neurons": 44.228,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF03",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.849,
+        "neurons": 46.053,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF04",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.506,
+        "neurons": 46.053,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF05",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:22400.0/q:22400.0!=gt:25400.0",
+        "wall_latency_sec": 5.824,
+        "neurons": 45.919,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF06",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.948,
+        "neurons": 46.026,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF07",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 4.875,
+        "neurons": 44.014,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF08",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "ok",
+        "wall_latency_sec": 4.797,
+        "neurons": 46.044,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF09",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:15290.0/q:15290.0!=gt:16290.0",
+        "wall_latency_sec": 5.72,
+        "neurons": 46.391,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF10",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:13660.0/q:13660.0!=gt:15660.0",
+        "wall_latency_sec": 5.092,
+        "neurons": 45.581,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF11",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 4.484,
+        "neurons": 44.174,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF12",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.704,
+        "neurons": 45.563,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF13",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:18050.0/q:18050.0!=gt:19050.0",
+        "wall_latency_sec": 5.939,
+        "neurons": 45.893,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF14",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:20805.0/q:20805.0!=gt:22805.0",
+        "wall_latency_sec": 4.933,
+        "neurons": 44.539,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF15",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 7.114,
+        "neurons": 45.554,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF16",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "ok",
+        "wall_latency_sec": 6.663,
+        "neurons": 46.311,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF17",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
+        "reason": "ok",
+        "wall_latency_sec": 5.778,
+        "neurons": 46.337,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF18",
+        "correct": false,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "wrong_amount:18740.0/q:18740.0!=gt:19740.0",
+        "wall_latency_sec": 5.289,
+        "neurons": 44.041,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF19",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 1,
+        "reason": "ok",
+        "wall_latency_sec": 8.631,
+        "neurons": 45.964,
+        "tiers_by_node": {
+          "n1_intent": [
+            2
+          ],
+          "n2a_quote": [
+            2
+          ],
+          "n2b_policy": [
+            2
+          ],
+          "n3_commit": [
+            2
+          ]
+        }
+      },
+      {
+        "wf_id": "WF20",
+        "correct": true,
+        "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.87,
         "neurons": 45.661,
@@ -1427,6 +2449,7 @@
         "wf_id": "WF01",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:13960.0/q:13960.0!=gt:12840.0",
         "wall_latency_sec": 4.193,
         "neurons": 7.356,
@@ -1449,6 +2472,7 @@
         "wf_id": "WF02",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:15660.0/q:15660.0!=gt:15640.0",
         "wall_latency_sec": 3.805,
         "neurons": 6.683,
@@ -1471,6 +2495,7 @@
         "wf_id": "WF03",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 3.64,
         "neurons": 7.084,
@@ -1493,6 +2518,7 @@
         "wf_id": "WF04",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 3.757,
         "neurons": 6.679,
@@ -1515,6 +2541,7 @@
         "wf_id": "WF05",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:27200.0/q:27200.0!=gt:25400.0",
         "wall_latency_sec": 4.316,
         "neurons": 7.419,
@@ -1537,6 +2564,7 @@
         "wf_id": "WF06",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 4.093,
         "neurons": 7.08,
@@ -1559,6 +2587,7 @@
         "wf_id": "WF07",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 3.659,
         "neurons": 6.677,
@@ -1581,6 +2610,7 @@
         "wf_id": "WF08",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 4.084,
         "neurons": 7.314,
@@ -1603,6 +2633,7 @@
         "wf_id": "WF09",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:23910.0/q:23910.0!=gt:16290.0",
         "wall_latency_sec": 3.46,
         "neurons": 6.742,
@@ -1625,6 +2656,7 @@
         "wf_id": "WF10",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:16440.0/q:16440.0!=gt:15660.0",
         "wall_latency_sec": 3.842,
         "neurons": 7.274,
@@ -1647,6 +2679,7 @@
         "wf_id": "WF11",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 4.448,
         "neurons": 6.735,
@@ -1669,6 +2702,7 @@
         "wf_id": "WF12",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 3.657,
         "neurons": 6.766,
@@ -1691,6 +2725,7 @@
         "wf_id": "WF13",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:20050.0/q:20050.0!=gt:19050.0",
         "wall_latency_sec": 4.196,
         "neurons": 7.323,
@@ -1713,6 +2748,7 @@
         "wf_id": "WF14",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:23195.0/q:23195.0!=gt:22805.0",
         "wall_latency_sec": 3.541,
         "neurons": 7.396,
@@ -1735,6 +2771,7 @@
         "wf_id": "WF15",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 3.545,
         "neurons": 7.003,
@@ -1757,6 +2794,7 @@
         "wf_id": "WF16",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 3.321,
         "neurons": 7.185,
@@ -1779,6 +2817,7 @@
         "wf_id": "WF17",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:14161.0/q:14161.0!=gt:12895.0",
         "wall_latency_sec": 3.774,
         "neurons": 7.396,
@@ -1801,6 +2840,7 @@
         "wf_id": "WF18",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_amount:19440.0/q:19440.0!=gt:19740.0",
         "wall_latency_sec": 3.751,
         "neurons": 6.979,
@@ -1823,6 +2863,7 @@
         "wf_id": "WF19",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 4.04,
         "neurons": 7.3,
@@ -1845,6 +2886,7 @@
         "wf_id": "WF20",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 3.769,
         "neurons": 6.96,
@@ -1869,6 +2911,7 @@
         "wf_id": "WF01",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:10840.0/q:10840.0!=gt:12840.0",
         "wall_latency_sec": 9.79,
         "neurons": 27.228,
@@ -1893,6 +2936,7 @@
         "wf_id": "WF02",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:13640.0/q:13640.0!=gt:15640.0",
         "wall_latency_sec": 8.695,
         "neurons": 26.32,
@@ -1917,8 +2961,9 @@
         "wf_id": "WF03",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
-        "wall_latency_sec": 5.652,
+        "wall_latency_sec": 5.651,
         "neurons": 13.789,
         "tiers_by_node": {
           "n1_intent": [
@@ -1940,6 +2985,7 @@
         "wf_id": "WF04",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:escalate_human!=gt:cancel_refund",
         "wall_latency_sec": 6.018,
         "neurons": 14.094,
@@ -1963,6 +3009,7 @@
         "wf_id": "WF05",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:22400.0/q:22400.0!=gt:25400.0",
         "wall_latency_sec": 7.65,
         "neurons": 28.419,
@@ -1987,6 +3034,7 @@
         "wf_id": "WF06",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 4.093,
         "neurons": 7.08,
@@ -2009,6 +3057,7 @@
         "wf_id": "WF07",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 6.396,
         "neurons": 13.284,
@@ -2032,8 +3081,9 @@
         "wf_id": "WF08",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
-        "wall_latency_sec": 8.262,
+        "wall_latency_sec": 8.261,
         "neurons": 28.365,
         "tiers_by_node": {
           "n1_intent": [
@@ -2056,6 +3106,7 @@
         "wf_id": "WF09",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:15290.0/q:15290.0!=gt:16290.0",
         "wall_latency_sec": 7.045,
         "neurons": 27.943,
@@ -2080,6 +3131,7 @@
         "wf_id": "WF10",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:13660.0/q:13660.0!=gt:15660.0",
         "wall_latency_sec": 7.999,
         "neurons": 27.992,
@@ -2104,6 +3156,7 @@
         "wf_id": "WF11",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 6.559,
         "neurons": 13.379,
@@ -2127,6 +3180,7 @@
         "wf_id": "WF12",
         "correct": false,
         "silent_error": true,
+        "human_handoffs": 0,
         "reason": "wrong_action:escalate_human!=gt:cancel_refund",
         "wall_latency_sec": 6.216,
         "neurons": 14.156,
@@ -2150,8 +3204,9 @@
         "wf_id": "WF13",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:18050.0/q:18050.0!=gt:19050.0",
-        "wall_latency_sec": 8.07,
+        "wall_latency_sec": 8.069,
         "neurons": 28.425,
         "tiers_by_node": {
           "n1_intent": [
@@ -2174,8 +3229,9 @@
         "wf_id": "WF14",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
-        "wall_latency_sec": 6.221,
+        "wall_latency_sec": 6.22,
         "neurons": 14.657,
         "tiers_by_node": {
           "n1_intent": [
@@ -2197,8 +3253,9 @@
         "wf_id": "WF15",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
-        "wall_latency_sec": 3.546,
+        "wall_latency_sec": 3.545,
         "neurons": 7.003,
         "tiers_by_node": {
           "n1_intent": [
@@ -2219,6 +3276,7 @@
         "wf_id": "WF16",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
         "wall_latency_sec": 7.556,
         "neurons": 28.299,
@@ -2243,6 +3301,7 @@
         "wf_id": "WF17",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 6.283,
         "neurons": 14.682,
@@ -2266,6 +3325,7 @@
         "wf_id": "WF18",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:18740.0/q:18740.0!=gt:19740.0",
         "wall_latency_sec": 8.494,
         "neurons": 26.661,
@@ -2290,8 +3350,9 @@
         "wf_id": "WF19",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_action:commit_order!=gt:escalate_human",
-        "wall_latency_sec": 8.013,
+        "wall_latency_sec": 8.012,
         "neurons": 28.3,
         "tiers_by_node": {
           "n1_intent": [
@@ -2314,6 +3375,7 @@
         "wf_id": "WF20",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 3.769,
         "neurons": 6.96,
@@ -2338,8 +3400,9 @@
         "wf_id": "WF01",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:10840.0/q:10840.0!=gt:12840.0",
-        "wall_latency_sec": 10.582,
+        "wall_latency_sec": 10.581,
         "neurons": 49.501,
         "tiers_by_node": {
           "n1_intent": [
@@ -2362,6 +3425,7 @@
         "wf_id": "WF02",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:13640.0/q:13640.0!=gt:15640.0",
         "wall_latency_sec": 9.174,
         "neurons": 48.709,
@@ -2386,6 +3450,7 @@
         "wf_id": "WF03",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 7.012,
         "neurons": 36.261,
@@ -2409,6 +3474,7 @@
         "wf_id": "WF04",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 7.021,
         "neurons": 36.589,
@@ -2432,6 +3498,7 @@
         "wf_id": "WF05",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:22400.0/q:22400.0!=gt:25400.0",
         "wall_latency_sec": 8.139,
         "neurons": 51.108,
@@ -2456,6 +3523,7 @@
         "wf_id": "WF06",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 4.345,
         "neurons": 29.494,
@@ -2478,8 +3546,9 @@
         "wf_id": "WF07",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
-        "wall_latency_sec": 7.143,
+        "wall_latency_sec": 7.142,
         "neurons": 35.711,
         "tiers_by_node": {
           "n1_intent": [
@@ -2501,8 +3570,9 @@
         "wf_id": "WF08",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "ok",
-        "wall_latency_sec": 9.319,
+        "wall_latency_sec": 9.318,
         "neurons": 51.295,
         "tiers_by_node": {
           "n1_intent": [
@@ -2525,6 +3595,7 @@
         "wf_id": "WF09",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:15290.0/q:15290.0!=gt:16290.0",
         "wall_latency_sec": 7.878,
         "neurons": 50.952,
@@ -2549,6 +3620,7 @@
         "wf_id": "WF10",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:13660.0/q:13660.0!=gt:15660.0",
         "wall_latency_sec": 9.323,
         "neurons": 50.695,
@@ -2573,6 +3645,7 @@
         "wf_id": "WF11",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 7.47,
         "neurons": 35.869,
@@ -2596,6 +3669,7 @@
         "wf_id": "WF12",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 7.439,
         "neurons": 36.56,
@@ -2619,6 +3693,7 @@
         "wf_id": "WF13",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:18050.0/q:18050.0!=gt:19050.0",
         "wall_latency_sec": 9.919,
         "neurons": 51.146,
@@ -2643,6 +3718,7 @@
         "wf_id": "WF14",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 6.768,
         "neurons": 37.69,
@@ -2666,8 +3742,9 @@
         "wf_id": "WF15",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
-        "wall_latency_sec": 5.693,
+        "wall_latency_sec": 5.692,
         "neurons": 29.12,
         "tiers_by_node": {
           "n1_intent": [
@@ -2688,6 +3765,7 @@
         "wf_id": "WF16",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "ok",
         "wall_latency_sec": 8.475,
         "neurons": 51.355,
@@ -2712,6 +3790,7 @@
         "wf_id": "WF17",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 7.445,
         "neurons": 37.719,
@@ -2735,6 +3814,7 @@
         "wf_id": "WF18",
         "correct": false,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "wrong_amount:18740.0/q:18740.0!=gt:19740.0",
         "wall_latency_sec": 9.617,
         "neurons": 48.9,
@@ -2759,6 +3839,7 @@
         "wf_id": "WF19",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 1,
         "reason": "ok",
         "wall_latency_sec": 8.849,
         "neurons": 51.19,
@@ -2783,6 +3864,7 @@
         "wf_id": "WF20",
         "correct": true,
         "silent_error": false,
+        "human_handoffs": 0,
         "reason": "ok",
         "wall_latency_sec": 5.711,
         "neurons": 29.198,
